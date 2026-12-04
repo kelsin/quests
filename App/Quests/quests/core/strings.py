@@ -9,12 +9,17 @@ ENGLISH = "English"
 
 def _fields(text: str) -> "frozenset | None":
     try:
-        return frozenset(f for _, f, _, _ in string.Formatter().parse(text) if f is not None)
+        parsed = list(string.Formatter().parse(text))
     except ValueError:
         return None
+    if any("{" in (spec or "") for _, _, spec, _ in parsed):
+        return None
+    return frozenset(f for _, f, _, _ in parsed if f is not None)
 
 
 def _read(lang_dir: str, name: str) -> dict:
+    if "/" in name or "\\" in name or ".." in name or os.path.isabs(name):
+        return {}
     try:
         with open(os.path.join(lang_dir, name + ".json"), encoding="utf-8") as f:
             data = json.load(f)
@@ -49,8 +54,12 @@ class Strings:
 
     def get(self, key: str, **kw) -> str:
         text = self._translated.get(key)
-        if text is None:
-            text = self._english.get(key)
+        if text is not None:
+            try:
+                return text.format(**kw)
+            except (KeyError, IndexError, ValueError):
+                pass
+        text = self._english.get(key)
         if text is None:
             return key
         return text.format(**kw)

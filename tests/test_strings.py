@@ -7,7 +7,8 @@ import pytest
 from quests.core.strings import Strings
 
 LANG_DIR = Strings.DEFAULT_DIR
-ENGLISH = json.load(open(os.path.join(LANG_DIR, "English.json"), encoding="utf-8"))
+with open(os.path.join(LANG_DIR, "English.json"), encoding="utf-8") as _f:
+    ENGLISH = json.load(_f)
 
 
 def write(tmp_path, name, content):
@@ -40,6 +41,19 @@ def test_mismatched_placeholders_fall_back(tmp_path):
     s = Strings.load(d, "Fake")
     assert s.get("minLeft", mins=3) == "3 min left"
     assert s.get("gameLeft", count=1) == "1 game left"
+
+
+@pytest.mark.parametrize("bad", ["{mins:{count}} x", "{mins:zz} x"])
+def test_unformattable_translation_falls_back(tmp_path, bad):
+    d = write(tmp_path, "Fake", json.dumps({"minLeft": bad}))
+    assert Strings.load(d, "Fake").get("minLeft", mins=3) == "3 min left"
+
+
+@pytest.mark.parametrize("name", ["../x", "a/b", "a\\b", "..", "/etc/x"])
+def test_unsafe_language_name_is_english(tmp_path, name):
+    d = write(tmp_path, "Fake", json.dumps({"start": "Inicio"}))
+    (tmp_path.parent / "x.json").write_text(json.dumps({"start": "Escaped"}), encoding="utf-8")
+    assert Strings.load(d, name).get("start") == "Start"
 
 
 def test_non_string_value_ignored(tmp_path):
