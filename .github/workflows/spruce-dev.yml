@@ -15,7 +15,7 @@ jobs:
         run: |
           git clone --depth 1 --filter=blob:none --sparse --branch Development \
             https://github.com/spruceUI/spruceOS.git "$RUNNER_TEMP/spruceOS"
-          git -C "$RUNNER_TEMP/spruceOS" sparse-checkout set App/PyUI Themes Saves
+          git -C "$RUNNER_TEMP/spruceOS" sparse-checkout set --no-cone /App/PyUI/ /Themes/ /Saves/ "/Emu/*/config.json"
           echo "spruceOS Development at $(git -C "$RUNNER_TEMP/spruceOS" rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - uses: astral-sh/setup-uv@v6
         with:

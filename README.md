@@ -38,8 +38,12 @@ uv run pytest                                                  # unit tests
 uv run python scripts/smoke.py --spruce ~/src/spruceOS         # headless PyUI smoke test
 ```
 
-The smoke test opens Apps, then Quests, then presses B, and fails on an app error in
-`pyui.log` or if the screens do not change. Screenshots land in `.scratch/smoke/shots/`.
+The smoke test builds a card with fixture ROMs (6 GBA, 1 SFC, 1 MD) and seeds a
+`play_time` quest plus a 1900 s play session. It opens Apps, then Quests, dismisses the
+completion confirm, opens the `play_time` row's game suggestion, then backs out. It fails
+on an app error in `pyui.log`, a missing `Quests:` marker (completed, board, suggest,
+closed), a history file without one `play_time` record, or screens that do not change. Screenshots (`apps`, `board`, `suggest`, `back`) land in
+`.scratch/smoke/shots/`.
 
 ## CI
 

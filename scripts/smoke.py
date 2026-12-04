@@ -9,14 +9,23 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from PIL import Image, ImageChops
 
 REPO = Path(__file__).resolve().parent.parent
+# Apps > Quests, dismiss the seeded play_time completion, view the board, open that
+# row's suggestion, back to the board, back out of the app.
 SCRIPT = (
-    "right,right,a,wait:6,shot:apps,down,down,a,wait:6,shot:quests,b,wait:6,shot:back"
+    "right,right,a,wait:6,shot:apps,down,down,a,wait:6,a,wait:3,shot:board,"
+    "a,wait:6,shot:suggest,b,wait:3,b,wait:6,shot:back"
 )
+# Fixture ROMs (empty files). These systems have no BIOS requirement and PyUI lists
+# them as active on DESKTOP once they have ROMs (checked by spiking
+# get_active_systems): GBA gets 6 games (system_time needs a system with >= 5),
+# SFC and MD one each (variety/sampler want several systems).
+FIXTURE_ROMS = {"GBA": ("gba", 6), "SFC": ("sfc", 1), "MD": ("md", 1)}
 WORK_MARKER = ".spruce-quests-smoke"
 TOP_BAR = 60  # rows holding the clock, which changes between shots
 
@@ -51,7 +60,7 @@ def main():
     work.mkdir(parents=True)
     (work / WORK_MARKER).touch()
 
-    sd, data, shots = work / "sd", work / "data", work / "shots"
+    sd, data, shots, roms = work / "sd", work / "data", work / "shots", work / "Roms"
     subprocess.run(
         [str(REPO / "scripts" / "make-sdcard.sh"), str(spruce), str(sd)], check=True
     )
@@ -63,6 +72,27 @@ def main():
     config_out.parent.mkdir(parents=True)
     config_out.write_text(json.dumps(config, indent=2))
 
+    # The folder must be named Roms: game ids are the path after "Roms/".
+    for system, (ext, count) in FIXTURE_ROMS.items():
+        (roms / system).mkdir(parents=True)
+        for n in range(1, count + 1):
+            (roms / system / f"Game {system} {n}.{ext}").touch()
+
+    # A play_time quest assigned 2 h ago and a 1900 s session an hour ago: it is
+    # complete when the app opens. Both files live in the work dir's data folder.
+    now = int(time.time())
+    quests_state = data / "Saves/spruce-quests.json"
+    quests_state.write_text(json.dumps({
+        "version": 1,
+        "slots": {"play_time": {"type": "play_time", "assigned_at": now - 7200}},
+    }))
+    session = "Roms/GBA/Game GBA 1.gba"
+    activity = data / "Saves/spruce/activity.jsonl"
+    activity.write_text("".join(
+        json.dumps({"ts": ts, "event": event, "app": session, "pid": 1}) + "\n"
+        for ts, event in ((now - 3600, "START"), (now - 3600 + 1900, "STOP"))
+    ))
+
     try:
         result = subprocess.run(
             [
@@ -71,6 +101,7 @@ def main():
                 "--headless",
                 "--res", "640x480",
                 "--sdcard", str(sd),
+                "--roms", str(roms),
                 "--data", str(data),
                 "--out", str(shots),
                 "--script", SCRIPT,
@@ -82,7 +113,7 @@ def main():
     if result.returncode != 0:
         fail(f"desktop.py exited with {result.returncode}")
 
-    pngs = {name: shots / f"{name}.png" for name in ("apps", "quests", "back")}
+    pngs = {name: shots / f"{name}.png" for name in ("apps", "board", "suggest", "back")}
     for name, path in pngs.items():
         if not path.is_file():
             fail(f"missing screenshot {path}")
@@ -92,16 +123,30 @@ def main():
     failed = re.search(r"^.*App quests\.app:run in .* failed.*$", log, re.M)
     if failed:
         fail(f"app failed: {failed.group(0)}")
-    for marker in ("Quests: opened", "Quests: closed"):
+    for marker in (
+        "Quests: opened",
+        "Quests: completed play_time",
+        "Quests: board 4",
+        "Quests: suggest ",
+        "Quests: closed",
+    ):
         if marker not in log:
             fail(f"{log_path} lacks {marker!r}")
 
-    if same_below_bar(pngs["quests"], pngs["apps"]):
-        fail("quests.png is identical to apps.png below the top bar")
+    history_path = data / "Saves/spruce-quests-history.jsonl"
+    history = history_path.read_text() if history_path.is_file() else ""
+    lines = [line for line in history.splitlines() if line.strip()]
+    if len(lines) != 1 or json.loads(lines[0]).get("type") != "play_time":
+        fail(f"{history_path} should hold one play_time record, got: {history!r}")
+
+    if same_below_bar(pngs["board"], pngs["apps"]):
+        fail("board.png is identical to apps.png below the top bar")
+    if same_below_bar(pngs["suggest"], pngs["board"]):
+        fail("suggest.png is identical to board.png: A did not open a suggestion")
     # PyUI keeps the selection on Quests when returning, so back.png can't be
-    # compared to apps.png; it must at least have left the Quests screen.
-    if same_below_bar(pngs["back"], pngs["quests"]):
-        fail("back.png is identical to quests.png: B did not leave the app")
+    # compared to apps.png; it must at least have left the Quests screens.
+    if same_below_bar(pngs["back"], pngs["board"]):
+        fail("back.png is identical to board.png: B did not leave the app")
 
     print("SMOKE OK")
 
