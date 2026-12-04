@@ -15,8 +15,13 @@ four quests at a time and marks them done from on-device play data. It is a nati
 - **Completion**: only play that started after a quest was assigned counts, and every quest is
   credited independently. Quests are evaluated when the app opens; finished ones show a
   confirm screen and are replaced by a new quest.
-- **Suggestion and launch**: A on a quest suggests a game (X for another, A to start, B to
-  go back) and launches it through PyUI.
+- **Suggestion and launch**: A on a quest suggests a game and launches it through PyUI. The
+  suggestion screen buttons are A Start, X Another and B Back. Folder-launched games (PSP,
+  EasyRPG, CoCo) count as one game.
+- **Languages**: screen text comes from `App/Quests/quests/res/lang/<Language>.json`, picked by
+  spruce's language setting with per-string English fallback. The 28 non-English files are
+  machine-translated and unreviewed: corrections welcome. Edit the JSON; keys and
+  `{placeholders}` must match `English.json` (tests check this).
 - **Not supported yet**: returning to the app after a game. Quests exits when a game starts.
 
 State is kept in `<Saves>/spruce-quests.json`; each completed quest is appended to

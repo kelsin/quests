@@ -16,6 +16,12 @@ and spruce file paths: `docs/spruce-notes.md`.
   `system_time`, `game_time`, `bonus`); targets are constants in `model.py`; only play that
   started after a quest's assignment counts; each quest credits independently (one session can
   count toward several quests).
+- All user-facing text goes through `Strings` keys in `App/Quests/quests/res/lang/English.json`.
+  Add each new key to every language file; tests enforce matching keys and placeholders.
+- Folder-launched games (PSP, EasyRPG, CoCo) log the inner launch file. `fold_id` in
+  `core/model.py` folds `Roms/<SYS>/.../<dir>/<launch_file>` to the folder id, using launch files
+  keyed by ROM folder name (`Library.launch_files()`); apply it to intervals (`fold_intervals`)
+  and recents.
 - Quest state lives in `Saves/spruce-quests.json`, as nested JSON (no composite string keys).
 - Quest completion is evaluated retroactively when the app opens: the app is not running
   during play, so count log sessions after the quest's assignment time.
