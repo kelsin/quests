@@ -43,6 +43,8 @@ def main():
 
     spruce = args.spruce.expanduser().resolve()
     work = args.work.resolve()
+    if work.exists() and not work.is_dir():
+        fail(f"{work} exists and is not a directory")
     if work.exists() and any(work.iterdir()) and not (work / WORK_MARKER).exists():
         fail(f"{work} is not empty and was not created by smoke.py; refusing to delete it")
     shutil.rmtree(work, ignore_errors=True)

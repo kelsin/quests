@@ -13,8 +13,8 @@ if [ $# -ne 2 ]; then
 fi
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
-spruce=$(cd "$1" && pwd)
-out=$2
+spruce=$(cd "$1" && pwd -P)
+out_arg=${2%/}
 
 if [ ! -f "$spruce/App/PyUI/main-ui/desktop.py" ]; then
     echo "error: $spruce/App/PyUI/main-ui/desktop.py not found; is $spruce a spruceOS checkout?" >&2
@@ -22,8 +22,20 @@ if [ ! -f "$spruce/App/PyUI/main-ui/desktop.py" ]; then
 fi
 
 marker=.spruce-quests-sdcard
-mkdir -p "$out"
-out=$(cd "$out" && pwd)
+if [ -L "$out_arg" ]; then
+    echo "error: out-dir $out_arg is a symlink; refusing" >&2
+    exit 1
+fi
+if [ -d "$out_arg" ]; then
+    out=$(cd "$out_arg" && pwd -P)
+else
+    parent=$(dirname "$out_arg")
+    if [ ! -d "$parent" ]; then
+        echo "error: parent of out-dir $out_arg does not exist" >&2
+        exit 1
+    fi
+    out=$(cd "$parent" && pwd -P)/$(basename "$out_arg")
+fi
 
 case "$out/" in
     "$spruce"/* )
@@ -37,11 +49,12 @@ case "$spruce/" in
         exit 1
         ;;
 esac
-if [ -n "$(find "$out" -mindepth 1 -maxdepth 1)" ] && [ ! -f "$out/$marker" ]; then
+if [ -d "$out" ] && [ -n "$(find "$out" -mindepth 1 -maxdepth 1)" ] && [ ! -f "$out/$marker" ]; then
     echo "error: $out is not empty and was not built by make-sdcard.sh; refusing to delete it" >&2
     exit 1
 fi
 
+mkdir -p "$out"
 # Empty it without removing the directory itself.
 find "$out" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
 touch "$out/$marker"
