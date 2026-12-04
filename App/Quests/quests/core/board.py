@@ -20,6 +20,7 @@ from .model import (
     Quest,
 )
 from .progress import Progress, evaluate
+from .strings import Strings
 
 _TIME_TARGETS = {
     "play_time": PLAY_TIME_S,
@@ -147,31 +148,30 @@ def _minutes(seconds: int) -> int:
     return -(-seconds // 60)
 
 
-def _plural(n: int, noun: str) -> str:
-    return f"{n} {noun}" if n == 1 else f"{n} {noun}s"
-
-
-def describe(quest: Quest, progress: Progress) -> "tuple[str, str]":
+def describe(quest: Quest, progress: Progress, strings: "Strings | None" = None) -> "tuple[str, str]":
+    strings = strings or Strings.english(Strings.DEFAULT_DIR)
     t = quest.type
     if t == "variety":
-        title = f"Play {VARIETY_COUNT} games, {VARIETY_PER_GAME_S // 60} min each"
+        title = strings.get("questVariety", count=VARIETY_COUNT, mins=VARIETY_PER_GAME_S // 60)
     elif t == "sampler":
-        title = f"Play {SAMPLER_COUNT} systems, {SAMPLER_PER_GAME_S // 60} min each"
+        title = strings.get("questSampler", count=SAMPLER_COUNT, mins=SAMPLER_PER_GAME_S // 60)
     else:
         mins = _minutes(_TIME_TARGETS[t])
         if t == "play_time":
-            title = f"Play any game for {mins} min"
+            title = strings.get("questPlayTime", mins=mins)
         elif t == "system_time":
-            title = f"Play {mins} min of {quest.system_label or quest.system}"
+            title = strings.get("questSystemTime", mins=mins, system=quest.system_label or quest.system)
         elif t == "game_time":
-            title = f"Play {quest.title} for {mins} min"
+            title = strings.get("questGameTime", title=quest.title, mins=mins)
         elif t == "comeback":
-            title = f"Play a game you haven't in {COMEBACK_ABSENCE_S // 86400} days for {mins} min"
+            title = strings.get("questComeback", days=COMEBACK_ABSENCE_S // 86400, mins=mins)
         else:
-            title = f"Play a game you've never played for {mins} min"
+            title = strings.get("questNewGame", mins=mins)
     if progress.done:
-        return title, "Done"
+        return title, strings.get("done")
     if progress.remaining_count is not None:
+        count = progress.remaining_count
         noun = "game" if t == "variety" else "system"
-        return title, f"{_plural(progress.remaining_count, noun)} left"
-    return title, f"{_minutes(progress.remaining_s or 0)} min left"
+        key = f"{noun}Left" if count == 1 else f"{noun}sLeft"
+        return title, strings.get(key, count=count)
+    return title, strings.get("minLeft", mins=_minutes(progress.remaining_s or 0))

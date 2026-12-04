@@ -1,0 +1,23 @@
+{
+  "title": "Quests",
+  "noQuest": "No quest available",
+  "questComplete": "Quest complete",
+  "start": "Start",
+  "another": "Another",
+  "back": "Back",
+  "promptHint": "A: Start  X: Another  B: Back",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Done",
+  "minLeft": "{mins} min left",
+  "gameLeft": "{count} game left",
+  "gamesLeft": "{count} games left",
+  "systemLeft": "{count} system left",
+  "systemsLeft": "{count} systems left",
+  "questPlayTime": "Play any game for {mins} min",
+  "questSystemTime": "Play {mins} min of {system}",
+  "questGameTime": "Play {title} for {mins} min",
+  "questVariety": "Play {count} games, {mins} min each",
+  "questSampler": "Play {count} systems, {mins} min each",
+  "questComeback": "Play a game you haven't in {days} days for {mins} min",
+  "questNewGame": "Play a game you've never played for {mins} min"
+}
