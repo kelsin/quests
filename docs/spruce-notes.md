@@ -61,7 +61,31 @@ start after a quest's assignment time.
 
 ## Own state
 
-`Saves/spruce-quests.json`, nested JSON.
+`Saves/spruce-quests.json`, nested JSON; completed quests are appended to
+`Saves/spruce-quests-history.jsonl`.
+
+## Launching games from a native app
+
+`quests/ui/library.py` mirrors `RomsMenuCommon.run_game`: `RecentsManager.add_game(rom)`, then
+`Device.get_device().run_game(rom)`; if that returns a game thread,
+`InGameMenuListener().game_launched(thread, rom)`, `Controller.clear_input_queue()`, and
+`Display.reinitialize()`. Quests then exits (returning to the app after a game is not supported).
+Untested on hardware.
+
+## Game catalog and display names
+
+- Systems come from `get_game_system_utils().get_active_systems()`; each system's games from
+  `get_rom_select_options_builder().build_rom_list(system, include, subfolder=...)`, recursing
+  into subfolders. The game id is the path from the last `Roms/` on.
+- Titles come from `builder.resolve_display_name(rom)`; the system label from
+  `GameSystem.display_name`. The activity log has only paths, so titles exist only for catalog games.
+- PyUI caches rom lists under `Saves/cache`; a stale cache gave an empty catalog in testing.
+
+## Desktop mode does not launch games
+
+`desktop.py`'s `run_game` logs "Desktop: not launching ..." and returns `None`, so the launch
+path is only partly exercisable there. The rom folder must be named `Roms` (matching
+`game_id`), and the smoke card needs `Emu/*/config.json` (a sparse checkout is enough).
 
 ## Why a separate repo
 
@@ -88,9 +112,9 @@ tests unreleased code, so rare false alarms or misses against released builds ar
 
 ## Test SD card and desktop.py
 
-- The test SD card holds only `App/PyUI`, `App/Quests`, `Themes` and `Saves` (from
-  `scripts/make-sdcard.sh`; `Themes` is copied so PyUI's in-place theme conversion for unusual
-  `--res` never writes into the spruce checkout, the rest are symlinks); no `Emu/` or `spruce/` is needed.
+- The test SD card holds `App/PyUI`, `App/Quests`, `Themes`, `Saves` and `Emu` (from
+  `scripts/make-sdcard.sh`; `Themes` and `Saves` are copied so PyUI's in-place theme conversion for unusual
+  `--res` never writes into the spruce checkout, the rest are symlinks); no `spruce/` is needed.
 - The Apps list is then Activity Tracker, Boxart Scraper, Quests (sorted by label), so the smoke
   path is `right,right,a` (Apps) then `down,down,a` (Quests). `scripts/smoke.py` hard-codes this.
 - Native apps run under `desktop.py`. PyUI logs only WARNING and above unless

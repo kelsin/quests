@@ -1,17 +1,21 @@
 # spruce-quests
 
 Native PyUI app "Quests" for spruceOS handhelds: assigns quests and completes them from
-on-device play data. Currently a skeleton (empty screen + activity log reader). Background
+on-device play data. Background
 and spruce file paths: `docs/spruce-notes.md`.
 
 ## Rules
 
-- Only `App/Quests/quests/app.py` may import PyUI modules (`views`, `controller`, `menus`,
-  `utils`, ...). PyUI internals are unstable; one adapter keeps breakage in one place, and the
-  daily CI (`spruce-dev.yml`) is the tripwire. `quests/core` is stdlib only; push CI fails if `quests/core` is missing or
+- Only `App/Quests/quests/app.py` and `App/Quests/quests/ui/**` may import PyUI modules (`views`,
+  `controller`, `menus`, `utils`, ...). PyUI internals are unstable; keeping them in the adapter
+  layer limits breakage, and the daily CI (`spruce-dev.yml`) is the tripwire. `quests/core` is stdlib only; push CI fails if `quests/core` is missing or
   any file in it starts a line with `import`/`from` of a PyUI top-level package name.
 - Read `activity.jsonl` ourselves (`quests/core/activity.py`). Never import PyUI's `ActivityLog`
   and never write to `activity.jsonl` or any other spruce-owned file.
+- Quest rules (`quests/core/model.py`, `progress.py`, `assign.py`): 4 slots (`play_time`,
+  `system_time`, `game_time`, `bonus`); targets are constants in `model.py`; only play that
+  started after a quest's assignment counts; each quest credits independently (one session can
+  count toward several quests).
 - Quest state lives in `Saves/spruce-quests.json`, as nested JSON (no composite string keys).
 - Quest completion is evaluated retroactively when the app opens: the app is not running
   during play, so count log sessions after the quest's assignment time.
