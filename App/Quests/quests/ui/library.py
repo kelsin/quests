@@ -2,7 +2,9 @@
 
 import os
 
+from controller.controller import Controller
 from devices.device import Device
+from menus.games.in_game_menu_listener import InGameMenuListener
 from menus.games.utils.recents_manager import RecentsManager
 from menus.games.utils.rom_select_options_builder import get_rom_select_options_builder
 from display.display import Display
@@ -67,5 +69,8 @@ class Library:
         self.catalog()
         rom = self._roms[game.game]
         RecentsManager.add_game(rom)
-        Device.get_device().run_game(rom)
+        game_thread = Device.get_device().run_game(rom)
+        if game_thread is not None:
+            InGameMenuListener().game_launched(game_thread, rom)
+            Controller.clear_input_queue()
         Display.reinitialize()
