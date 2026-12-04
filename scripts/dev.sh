@@ -1,5 +1,7 @@
 #!/bin/sh
-# Usage: dev.sh [spruce-checkout=~/src/spruceOS] [desktop.py args...]
+# Usage: dev.sh [spruce-checkout=~/src/spruceOS [desktop.py args...]]
+# desktop.py args are only forwarded after the checkout path, e.g.
+#   dev.sh ~/src/spruceOS --res 1280x720
 set -eu
 
 repo=$(cd "$(dirname "$0")/.." && pwd)

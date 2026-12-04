@@ -27,8 +27,9 @@ scripts/dev.sh [spruce-checkout]         # windowed PyUI desktop with Quests ins
 uv run python scripts/render_icon.py     # regenerate App/Quests/quests.png
 ```
 
-`scripts/dev.sh` builds a symlink SD card under `.scratch/dev/` (`scripts/make-sdcard.sh`)
-and runs spruce's `desktop.py` against it. Extra arguments go to `desktop.py`.
+`scripts/dev.sh` builds a test SD card under `.scratch/dev/` (`scripts/make-sdcard.sh`; symlinks,
+except `Themes` which is copied) and runs spruce's `desktop.py` against it. Extra arguments go to
+`desktop.py` but only after the checkout path: `scripts/dev.sh ~/src/spruceOS --res 1280x720`.
 
 ## Test
 
@@ -48,9 +49,13 @@ The smoke test opens Apps, then Quests, then presses B, and fails on an app erro
   sparse-clones `spruceUI/spruceOS@Development` and runs the smoke test. Screenshots and
   `pyui.log` are uploaded as an artifact.
 
-A red daily run with a green push CI means spruce `Development` changed something the app
-depends on (PyUI internals are not a stable API). Look at the uploaded `pyui.log` and
+A red daily run can mean spruce `Development` changed something the app depends on (PyUI
+internals are not a stable API) or that our own app change broke it: push CI does not run the
+smoke test. Run `scripts/smoke.py` locally to tell which. Look at the uploaded `pyui.log` and
 screenshots, then fix `App/Quests/quests/app.py`, the one module that imports PyUI.
+
+GitHub disables scheduled workflows after 60 days without repo activity; re-enable the daily
+run from the Actions tab.
 
 ## Layout
 

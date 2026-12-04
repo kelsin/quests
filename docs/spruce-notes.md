@@ -88,8 +88,9 @@ tests unreleased code, so rare false alarms or misses against released builds ar
 
 ## Test SD card and desktop.py
 
-- The test SD card holds only `App/PyUI`, `App/Quests`, `Themes` and `Saves` (symlinks from
-  `scripts/make-sdcard.sh`); no `Emu/` or `spruce/` is needed.
+- The test SD card holds only `App/PyUI`, `App/Quests`, `Themes` and `Saves` (from
+  `scripts/make-sdcard.sh`; `Themes` is copied so PyUI's in-place theme conversion for unusual
+  `--res` never writes into the spruce checkout, the rest are symlinks); no `Emu/` or `spruce/` is needed.
 - The Apps list is then Activity Tracker, Boxart Scraper, Quests (sorted by label), so the smoke
   path is `right,right,a` (Apps) then `down,down,a` (Quests). `scripts/smoke.py` hard-codes this.
 - Native apps run under `desktop.py`. PyUI logs only WARNING and above unless

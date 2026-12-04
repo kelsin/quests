@@ -8,7 +8,8 @@ and spruce file paths: `docs/spruce-notes.md`.
 
 - Only `App/Quests/quests/app.py` may import PyUI modules (`views`, `controller`, `menus`,
   `utils`, ...). PyUI internals are unstable; one adapter keeps breakage in one place, and the
-  daily CI (`spruce-dev.yml`) is the tripwire. `quests/core` is stdlib only; push CI greps for violations.
+  daily CI (`spruce-dev.yml`) is the tripwire. `quests/core` is stdlib only; push CI fails if `quests/core` is missing or
+  any file in it starts a line with `import`/`from` of a PyUI top-level package name.
 - Read `activity.jsonl` ourselves (`quests/core/activity.py`). Never import PyUI's `ActivityLog`
   and never write to `activity.jsonl` or any other spruce-owned file.
 - Quest state lives in `Saves/spruce-quests.json`, as nested JSON (no composite string keys).

@@ -17,6 +17,7 @@ REPO = Path(__file__).resolve().parent.parent
 SCRIPT = (
     "right,right,a,wait:6,shot:apps,down,down,a,wait:6,shot:quests,b,wait:6,shot:back"
 )
+WORK_MARKER = ".spruce-quests-smoke"
 TOP_BAR = 60  # rows holding the clock, which changes between shots
 
 
@@ -42,8 +43,11 @@ def main():
 
     spruce = args.spruce.expanduser().resolve()
     work = args.work.resolve()
+    if work.exists() and any(work.iterdir()) and not (work / WORK_MARKER).exists():
+        fail(f"{work} is not empty and was not created by smoke.py; refusing to delete it")
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
+    (work / WORK_MARKER).touch()
 
     sd, data, shots = work / "sd", work / "data", work / "shots"
     subprocess.run(
