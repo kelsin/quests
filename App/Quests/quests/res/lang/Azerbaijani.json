@@ -1,0 +1,23 @@
+{
+  "title": "Tapşırıqlar",
+  "noQuest": "Tapşırıq yoxdur",
+  "questComplete": "Tapşırıq tamamlandı",
+  "start": "Başla",
+  "another": "Başqa oyun",
+  "back": "Geri",
+  "promptHint": "A: Başla  X: Başqa oyun  B: Geri",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Bitdi",
+  "minLeft": "{mins} dəq qalıb",
+  "gameLeft": "{count} oyun qalıb",
+  "gamesLeft": "{count} oyun qalıb",
+  "systemLeft": "{count} sistem qalıb",
+  "systemsLeft": "{count} sistem qalıb",
+  "questPlayTime": "İstənilən oyunu {mins} dəq oyna",
+  "questSystemTime": "{system} oyna: {mins} dəq",
+  "questGameTime": "{title} oyunu {mins} dəq oyna",
+  "questVariety": "{count} oyun oyna, hər biri {mins} dəq",
+  "questSampler": "{count} sistem oyna, hər biri {mins} dəq",
+  "questComeback": "{days} gündür oynamadığın oyunu {mins} dəq oyna",
+  "questNewGame": "Heç oynamadığın oyunu {mins} dəq oyna"
+}

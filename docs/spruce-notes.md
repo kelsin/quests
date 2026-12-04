@@ -81,6 +81,22 @@ Untested on hardware.
   `GameSystem.display_name`. The activity log has only paths, so titles exist only for catalog games.
 - PyUI caches rom lists under `Saves/cache`; a stale cache gave an empty catalog in testing.
 
+## Bottom-bar hints, language, folder games
+
+- `View.set_bottom_bar_hints_provider(provider)` with `BottomBarHint(ControllerInput, text)`
+  (`menus/common/bottom_bar.py`). A callable provider receives the selected option; Quests passes
+  a list. Custom hints render only when `Theme.show_bottom_bar()`,
+  `Theme.show_bottom_bar_buttons()` and `Theme.context_buttons_enabled()` are all true and no
+  `bottom_bar_text` is passed. `fit_hint_count(keep=2)` drops trailing hints beyond the first two
+  when the labels are too wide for the screen (long translations), which is why the quest
+  description keeps the hint text.
+- `PyUiConfig.get_language()` returns the language file stem (e.g. `English`), used to pick
+  `quests/res/lang/<stem>.json`.
+- `game_system_config.subfolder_launch_file()` names the file inside a folder-launched game: PSP
+  `EBOOT.PBP`, EASYRPG `RPG_RT.ldb`, COCO `xroar`. The Games menu adds the folder to recents and
+  runs the inner file, so the activity log records the inner file. Quests mirrors this and folds
+  the id back to the folder. Untested on hardware.
+
 ## Desktop mode does not launch games
 
 `desktop.py`'s `run_game` logs "Desktop: not launching ..." and returns `None`, so the launch

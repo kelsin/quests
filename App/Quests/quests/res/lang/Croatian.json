@@ -1,0 +1,23 @@
+{
+  "title": "Zadaci",
+  "noQuest": "Nema dostupnog zadatka",
+  "questComplete": "Zadatak dovršen",
+  "start": "Započni",
+  "another": "Druga igra",
+  "back": "Natrag",
+  "promptHint": "A: Započni  X: Druga igra  B: Natrag",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Gotovo",
+  "minLeft": "Preostalo: {mins} min",
+  "gameLeft": "Preostalo igara: {count}",
+  "gamesLeft": "Preostalo igara: {count}",
+  "systemLeft": "Preostalo sustava: {count}",
+  "systemsLeft": "Preostalo sustava: {count}",
+  "questPlayTime": "Igraj bilo koju igru {mins} min",
+  "questSystemTime": "Igraj {system} {mins} min",
+  "questGameTime": "Igraj {title} {mins} min",
+  "questVariety": "Odigraj {count} igara, po {mins} min",
+  "questSampler": "Odigraj {count} sustava, po {mins} min",
+  "questComeback": "Igraj igru koju nisi igrao/la {days} dana, {mins} min",
+  "questNewGame": "Igraj igru koju još nisi igrao/la, {mins} min"
+}

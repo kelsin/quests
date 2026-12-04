@@ -1,7 +1,9 @@
 """Quest data model and constants. Stdlib only."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import NamedTuple
+
+from .activity import Interval
 
 PLAY_TIME_S = 1800
 SYSTEM_TIME_S = 1200
@@ -78,3 +80,35 @@ def game_id(path: str) -> str | None:
     if idx >= 0:
         return path[idx + 1 :]
     return path if path.startswith("Roms/") else None
+
+
+def fold_id(gid: str, launch_files: "dict[str, str]") -> str:
+    """Fold a folder-launched game's logged file id to its folder id.
+
+    'Roms/<SYS>/.../<dir>/<launch_file>' becomes 'Roms/<SYS>/.../<dir>' when
+    launch_files maps <SYS> to <launch_file>. At least one directory must sit
+    between <SYS> and the file, so 'Roms/<SYS>/<launch_file>' is left alone.
+    """
+    parts = gid.split("/")
+    if len(parts) < 4 or parts[0] != "Roms":
+        return gid
+    if launch_files.get(parts[1]) != parts[-1]:
+        return gid
+    return "/".join(parts[:-1])
+
+
+def fold_intervals(intervals, launch_files: "dict[str, str]") -> "list[Interval]":
+    """Apply fold_id to every 'Roms/' interval; other apps pass through unchanged."""
+    return [
+        iv._replace(app=fold_id(iv.app, launch_files)) if iv.app.startswith("Roms/") else iv
+        for iv in intervals
+    ]
+
+
+def fold_quest(quest: Quest, launch_files: "dict[str, str]") -> Quest:
+    """Fold a saved quest's game and prior_recents ids (v0.1.0 saved inner files)."""
+    game = fold_id(quest.game, launch_files) if quest.game else quest.game
+    recents = tuple(fold_id(r, launch_files) for r in quest.prior_recents)
+    if game == quest.game and recents == quest.prior_recents:
+        return quest
+    return replace(quest, game=game, prior_recents=recents)

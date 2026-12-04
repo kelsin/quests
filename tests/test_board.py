@@ -4,6 +4,7 @@ from quests.core.activity import Interval
 from quests.core.board import Completion, describe, refresh
 from quests.core.model import SLOTS, Game, Quest
 from quests.core.progress import Progress
+from quests.core.strings import Strings
 
 NOW = 10_000_000
 
@@ -125,6 +126,16 @@ def test_describe_texts():
         "Play a game you haven't in 30 days for 20 min")
     assert describe(Quest(type="new_game", assigned_at=0), p(remaining_s=1200))[0] == (
         "Play a game you've never played for 20 min")
+
+
+def test_describe_uses_given_strings(tmp_path):
+    import json
+
+    (tmp_path / "English.json").write_text(
+        json.dumps({"questPlayTime": "Juega {mins} min", "minLeft": "{mins} min restantes"}), encoding="utf-8")
+    s = Strings.load(str(tmp_path), None)
+    prog = Progress(done=False, remaining_s=600, remaining_count=None, credited={})
+    assert describe(Quest(type="play_time", assigned_at=0), prog, s) == ("Juega 30 min", "10 min restantes")
 
 
 def test_tiny_library_no_crash():

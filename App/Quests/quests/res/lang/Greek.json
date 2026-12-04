@@ -1,0 +1,23 @@
+{
+  "title": "Αποστολές",
+  "noQuest": "Καμία διαθέσιμη αποστολή",
+  "questComplete": "Αποστολή ολοκληρώθηκε",
+  "start": "Έναρξη",
+  "another": "Άλλο παιχνίδι",
+  "back": "Πίσω",
+  "promptHint": "A: Έναρξη  X: Άλλο παιχνίδι  B: Πίσω",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Ολοκληρώθηκε",
+  "minLeft": "Απομένουν {mins} λεπτά",
+  "gameLeft": "Απομένει {count} παιχνίδι",
+  "gamesLeft": "Απομένουν {count} παιχνίδια",
+  "systemLeft": "Απομένει {count} σύστημα",
+  "systemsLeft": "Απομένουν {count} συστήματα",
+  "questPlayTime": "Παίξε οποιοδήποτε παιχνίδι για {mins} λεπτά",
+  "questSystemTime": "Παίξε {system} για {mins} λεπτά",
+  "questGameTime": "Παίξε {title} για {mins} λεπτά",
+  "questVariety": "Παίξε {count} παιχνίδια, {mins} λεπτά το καθένα",
+  "questSampler": "Παίξε {count} συστήματα, {mins} λεπτά το καθένα",
+  "questComeback": "Παίξε για {mins} λεπτά ένα παιχνίδι που δεν έπαιξες για {days} μέρες",
+  "questNewGame": "Παίξε για {mins} λεπτά ένα παιχνίδι που δεν έχεις ξαναπαίξει"
+}

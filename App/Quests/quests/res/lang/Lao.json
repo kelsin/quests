@@ -1,0 +1,23 @@
+{
+  "title": "ພາລະກິດ",
+  "noQuest": "ບໍ່ມີພາລະກິດ",
+  "questComplete": "ພາລະກິດສຳເລັດ",
+  "start": "ເລີ່ມ",
+  "another": "ເກມອື່ນ",
+  "back": "ກັບຄືນ",
+  "promptHint": "A: ເລີ່ມ  X: ເກມອື່ນ  B: ກັບຄືນ",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "ສຳເລັດ",
+  "minLeft": "ເຫຼືອ {mins} ນາທີ",
+  "gameLeft": "ເຫຼືອ {count} ເກມ",
+  "gamesLeft": "ເຫຼືອ {count} ເກມ",
+  "systemLeft": "ເຫຼືອ {count} ລະບົບ",
+  "systemsLeft": "ເຫຼືອ {count} ລະບົບ",
+  "questPlayTime": "ຫຼິ້ນເກມໃດກໍໄດ້ {mins} ນາທີ",
+  "questSystemTime": "ຫຼິ້ນ {system} {mins} ນາທີ",
+  "questGameTime": "ຫຼິ້ນ {title} {mins} ນາທີ",
+  "questVariety": "ຫຼິ້ນ {count} ເກມ ເກມລະ {mins} ນາທີ",
+  "questSampler": "ຫຼິ້ນ {count} ລະບົບ ລະບົບລະ {mins} ນາທີ",
+  "questComeback": "ຫຼິ້ນເກມທີ່ບໍ່ໄດ້ຫຼິ້ນ {days} ມື້ {mins} ນາທີ",
+  "questNewGame": "ຫຼິ້ນເກມທີ່ບໍ່ເຄີຍຫຼິ້ນ {mins} ນາທີ"
+}

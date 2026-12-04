@@ -2,17 +2,17 @@ import random
 import time
 
 from utils.logger import PyUiLogger
+from utils.py_ui_config import PyUiConfig
 
 from .core.activity import read_intervals
 from .core.board import describe, refresh
-from .core.model import SLOTS
+from .core.model import SLOTS, fold_intervals, fold_quest
 from .core.progress import evaluate
+from .core.strings import Strings
 from .core.store import append_history, load_state, save_state
 from .core.suggest import suggest
 from .ui import screens
 from .ui.library import Library, paths
-
-NO_QUEST = ("No quest available", "")
 
 
 def _log():
@@ -35,15 +35,23 @@ def _append(history_path, record):
         _log().warning(f"Quests: could not append history: {e}")
 
 
-def _rows(slots, intervals, now):
+def _strings():
+    try:
+        return Strings.load(Strings.DEFAULT_DIR, PyUiConfig.get_language())
+    except Exception as e:
+        _log().warning(f"Quests: could not load strings, using English: {e}")
+        return Strings.english(Strings.DEFAULT_DIR)
+
+
+def _rows(slots, intervals, now, strings):
     rows = []
     for slot in SLOTS:
         quest = slots.get(slot)
-        rows.append(describe(quest, evaluate(quest, intervals, now)) if quest else NO_QUEST)
+        rows.append(describe(quest, evaluate(quest, intervals, now), strings) if quest else (strings.get("noQuest"), ""))
     return rows
 
 
-def _pick_game(quest, intervals, library, now, rng):
+def _pick_game(quest, intervals, library, now, rng, strings):
     """Returns the game to launch, or None to go back to the board."""
     exclude = frozenset()
     asked_other = False
@@ -55,7 +63,7 @@ def _pick_game(quest, intervals, library, now, rng):
         _log().info(f"Quests: suggest {game.game} launch_now={suggestion.launch_now}")
         if suggestion.launch_now and not asked_other:
             return game
-        choice = screens.prompt_suggestion(game)
+        choice = screens.prompt_suggestion(strings, game)
         if choice == "start":
             return game
         if choice == "back":
@@ -68,11 +76,14 @@ def run():
     _log().info("Quests: opened")
     rng = random.Random()
     library = Library()
+    strings = _strings()
     activity_path, state_path, history_path = paths()
 
     now = int(time.time())
-    intervals = read_intervals(activity_path)
-    slots, completions = refresh(load_state(state_path), intervals, library.catalog, library.recents, now, rng, library.systems)
+    intervals = fold_intervals(read_intervals(activity_path), library.launch_files())
+    launch_files = library.launch_files()
+    loaded = {slot: fold_quest(q, launch_files) for slot, q in load_state(state_path).items()}
+    slots, completions = refresh(loaded, intervals, library.catalog, library.recents, now, rng, library.systems)
     # State first: if it can't be saved, skip history so the completion isn't appended
     # again on every open.
     saved = _save(state_path, slots)
@@ -81,24 +92,28 @@ def run():
         if saved:
             _append(history_path, completion.record)
     for completion in completions:
-        title, _ = describe(completion.quest, completion.progress)
-        screens.confirm_completion("Quest complete", title)
+        title, _ = describe(completion.quest, completion.progress, strings)
+        screens.confirm_completion(strings, strings.get("questComplete"), title)
 
     index = 0
     while True:
         _log().info(f"Quests: board {len(slots)}")
-        index = screens.show_board(_rows(slots, intervals, now), index)
+        index = screens.show_board(strings, _rows(slots, intervals, now, strings), index)
         if index is None:
             break
         quest = slots.get(SLOTS[index])
         if quest is None:
             continue
-        game = _pick_game(quest, intervals, library, now, rng)
+        game = _pick_game(quest, intervals, library, now, rng, strings)
         if game is None:
             continue
-        _save(state_path, slots)
+        if saved:
+            _save(state_path, slots)
+        else:
+            _log().warning("Quests: state could not be saved at open; skipping pre-launch save")
         _log().info(f"Quests: launching {game.game}")
-        library.launch(game)
-        break
+        if library.launch(game):
+            break
+        _log().warning(f"Quests: could not launch {game.game}; back to board")
 
     _log().info("Quests: closed")

@@ -1,0 +1,23 @@
+{
+  "title": "クエスト",
+  "noQuest": "利用できるクエストはありません",
+  "questComplete": "クエスト達成",
+  "start": "スタート",
+  "another": "別のゲーム",
+  "back": "戻る",
+  "promptHint": "A: スタート  X: 別のゲーム  B: 戻る",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "完了",
+  "minLeft": "残り{mins}分",
+  "gameLeft": "残り{count}ゲーム",
+  "gamesLeft": "残り{count}ゲーム",
+  "systemLeft": "残り{count}機種",
+  "systemsLeft": "残り{count}機種",
+  "questPlayTime": "好きなゲームを{mins}分遊ぶ",
+  "questSystemTime": "{system}を{mins}分遊ぶ",
+  "questGameTime": "{title}を{mins}分遊ぶ",
+  "questVariety": "{count}ゲームを各{mins}分遊ぶ",
+  "questSampler": "{count}機種を各{mins}分遊ぶ",
+  "questComeback": "{days}日遊んでいないゲームを{mins}分遊ぶ",
+  "questNewGame": "未プレイのゲームを{mins}分遊ぶ"
+}
