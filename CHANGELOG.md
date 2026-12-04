@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/kelsin/spruce-quests/compare/v0.1.0...v0.1.1) (2026-12-04)
+
+
+### :bug: Bug Fixes
+
+* suggestion hints, translations, folder-launched games ([#4](https://github.com/kelsin/spruce-quests/issues/4)) ([ed94180](https://github.com/kelsin/spruce-quests/commit/ed941808afe970123d8eeac8bf9c5a2411560c47))
+
 ## 0.1.0 (2026-12-04)
 
 
