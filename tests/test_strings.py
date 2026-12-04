@@ -49,10 +49,25 @@ def test_unformattable_translation_falls_back(tmp_path, bad):
     assert Strings.load(d, "Fake").get("minLeft", mins=3) == "3 min left"
 
 
-@pytest.mark.parametrize("name", ["../x", "a/b", "a\\b", "..", "/etc/x"])
-def test_unsafe_language_name_is_english(tmp_path, name):
-    d = write(tmp_path, "Fake", json.dumps({"start": "Inicio"}))
-    (tmp_path.parent / "x.json").write_text(json.dumps({"start": "Escaped"}), encoding="utf-8")
+@pytest.mark.parametrize("kind", ["parent", "slash", "backslash", "dotdot", "absolute"])
+def test_unsafe_language_name_is_english(tmp_path, kind):
+    lang = tmp_path / "lang"
+    lang.mkdir()
+    d = write(lang, "Fake", json.dumps({"start": "Inicio"}))
+    sentinel = json.dumps({"start": "Escaped"})
+    # Each name resolves to a real sentinel file under tmp_path if the guard were removed.
+    if kind == "parent":
+        name, target = "../x", tmp_path / "x.json"
+    elif kind == "slash":
+        name, target = "a/b", lang / "a" / "b.json"
+    elif kind == "backslash":
+        name, target = "a\\b", lang / "a\\b.json"
+    elif kind == "dotdot":
+        name, target = "..", lang / "...json"
+    else:
+        name, target = str(tmp_path / "abs"), tmp_path / "abs.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(sentinel, encoding="utf-8")
     assert Strings.load(d, name).get("start") == "Start"
 
 
