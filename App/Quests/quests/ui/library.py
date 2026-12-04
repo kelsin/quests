@@ -9,6 +9,7 @@ from menus.games.utils.recents_manager import RecentsManager
 from menus.games.utils.rom_info import RomInfo
 from menus.games.utils.rom_select_options_builder import get_rom_select_options_builder
 from display.display import Display
+from utils.logger import PyUiLogger
 from utils.py_ui_config import PyUiConfig
 
 from ..core.model import Game, fold_id, game_id
@@ -94,16 +95,24 @@ class Library:
         ids = (fold_id(i, launch_files) for i in (game_id(r.rom_file_path) for r in RecentsManager.get_recents()) if i)
         return frozenset(i for i in ids if i)
 
-    def launch(self, game: Game) -> None:
+    def launch(self, game: Game) -> bool:
+        """Launch the game; False (nothing launched) if a folder game's launch file is gone."""
         self.catalog()
         rom = self._roms[game.game]
-        RecentsManager.add_game(rom)
         if os.path.isdir(rom.rom_file_path):
             # Mirrors roms_menu_common.launched_via_special_case: run the folder's launch file.
             launch_file = rom.game_system.game_system_config.subfolder_launch_file()
-            rom = RomInfo(rom.game_system, os.path.join(rom.rom_file_path, launch_file))
+            target = os.path.join(rom.rom_file_path, launch_file) if launch_file else None
+            if not target or not os.path.isfile(target):
+                PyUiLogger.get_logger().warning(f"Quests: launch file missing for {game.game}")
+                return False
+            RecentsManager.add_game(rom)
+            rom = RomInfo(rom.game_system, target)
+        else:
+            RecentsManager.add_game(rom)
         game_thread = Device.get_device().run_game(rom)
         if game_thread is not None:
             InGameMenuListener().game_launched(game_thread, rom)
             Controller.clear_input_queue()
         Display.reinitialize()
+        return True
