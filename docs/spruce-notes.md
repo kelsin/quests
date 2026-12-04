@@ -85,8 +85,11 @@ Untested on hardware.
 
 - `View.set_bottom_bar_hints_provider(provider)` with `BottomBarHint(ControllerInput, text)`
   (`menus/common/bottom_bar.py`). A callable provider receives the selected option; Quests passes
-  a list. Custom hints render only when the theme has context buttons enabled
-  (`Theme.context_buttons_enabled()`).
+  a list. Custom hints render only when `Theme.show_bottom_bar()`,
+  `Theme.show_bottom_bar_buttons()` and `Theme.context_buttons_enabled()` are all true and no
+  `bottom_bar_text` is passed. `fit_hint_count(keep=2)` drops trailing hints beyond the first two
+  when the labels are too wide for the screen (long translations), which is why the quest
+  description keeps the hint text.
 - `PyUiConfig.get_language()` returns the language file stem (e.g. `English`), used to pick
   `quests/res/lang/<stem>.json`.
 - `game_system_config.subfolder_launch_file()` names the file inside a folder-launched game: PSP
