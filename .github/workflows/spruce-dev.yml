@@ -1,0 +1,29 @@
+name: spruce Development smoke
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sparse clone spruceOS Development
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse --branch Development \
+            https://github.com/spruceUI/spruceOS.git "$RUNNER_TEMP/spruceOS"
+          git -C "$RUNNER_TEMP/spruceOS" sparse-checkout set App/PyUI Themes Saves
+          echo "spruceOS Development at $(git -C "$RUNNER_TEMP/spruceOS" rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.10"
+      - run: uv sync
+      - run: uv run python scripts/smoke.py --spruce "$RUNNER_TEMP/spruceOS" --work "$RUNNER_TEMP/smoke"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke
+          path: |
+            ${{ runner.temp }}/smoke/shots
+            ${{ runner.temp }}/smoke/data/logs
