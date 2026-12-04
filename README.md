@@ -28,6 +28,9 @@ The launch path is untested on real hardware.
 Copy the `App/Quests` folder to the `App/` folder of the SD card, so it ends up as
 `/mnt/SDCARD/App/Quests`. spruce updates leave apps it does not know about alone.
 
+Each [release](https://github.com/kelsin/spruce-quests/releases) has a `quests.zip` asset
+holding `App/Quests/` as it sits on the card: unzip it at the root of the SD card.
+
 ## Develop
 
 Requires [uv](https://docs.astral.sh/uv/) and a local spruceOS checkout (default `~/src/spruceOS`).
@@ -76,6 +79,11 @@ screenshots, then fix `App/Quests/quests/app.py` or `App/Quests/quests/ui/`, the
 
 GitHub disables scheduled workflows after 60 days without repo activity; re-enable the daily
 run from the Actions tab.
+
+- **Releases** (`.github/workflows/release-please.yml`): release-please keeps a release PR open
+  from the conventional commits on `main`; merging it tags `vX.Y.Z`, writes `CHANGELOG.md` and
+  `version.txt`, and attaches `quests.zip` (built by `scripts/package.py`). PR titles must be
+  conventional commits (`.github/workflows/pr-title.yml`), since squash merges use them.
 
 ## Layout
 
