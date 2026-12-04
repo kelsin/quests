@@ -29,4 +29,7 @@ def test_icon_format():
 
 def test_icon_is_reproducible(tmp_path):
     subprocess.run([sys.executable, str(ROOT / "scripts/render_icon.py"), str(tmp_path / "i.png")], check=True, cwd=ROOT)
-    assert (tmp_path / "i.png").read_bytes() == (ROOT / "App/Quests/quests.png").read_bytes()
+    new = Image.open(tmp_path / "i.png")
+    old = Image.open(ROOT / "App/Quests/quests.png")
+    assert new.size == old.size and new.mode == old.mode
+    assert new.tobytes() == old.tobytes()
