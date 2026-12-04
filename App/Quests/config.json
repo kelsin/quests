@@ -1,0 +1,7 @@
+{
+  "label": "Quests",
+  "icon": "quests.png",
+  "pyuiEntry": "quests.app:run",
+  "description": "Quests from your play history",
+  "hideInSimpleMode": false
+}
