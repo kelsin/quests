@@ -4,7 +4,7 @@ import random
 
 from .activity import Interval
 from .model import BONUS_TYPES, MIN_SYSTEM_GAMES, Game, Quest, game_id
-from .progress import comeback_eligible, never_played_before
+from .progress import History
 
 
 def _pick(rng: random.Random, options: list, previous_value, key=lambda x: x):
@@ -22,6 +22,7 @@ def _game_quest(qtype: str, g: Game, now: int, **kw) -> Quest:
 
 def _bonus_type(catalog, intervals, recents, now, rng, previous):
     prior = _prior(intervals, recents)
+    hist = History(intervals, now)
     eligible = []
     for t in BONUS_TYPES:
         if t == "variety":
@@ -29,9 +30,9 @@ def _bonus_type(catalog, intervals, recents, now, rng, previous):
         elif t == "sampler":
             ok = len({g.system for g in catalog}) >= 3
         elif t == "comeback":
-            ok = any(comeback_eligible(g.game, intervals, now) for g in catalog)
+            ok = any(hist.comeback_eligible(g.game) for g in catalog)
         else:
-            ok = any(never_played_before(g.game, intervals, now, prior) for g in catalog)
+            ok = any(hist.never_played_before(g.game, prior) for g in catalog)
         if ok:
             eligible.append(t)
     if not eligible:

@@ -41,15 +41,33 @@ def last_played(intervals: "list[Interval]") -> "dict[str, int]":
     return out
 
 
+class History:
+    """One pass over the intervals logged before `assigned_at`, for O(1) per-game checks."""
+
+    def __init__(self, intervals: "list[Interval]", assigned_at: int):
+        self.assigned_at = assigned_at
+        self.last_stop: dict = {}
+        for i in intervals:
+            if i.start >= assigned_at:
+                continue
+            g = game_id(i.app)
+            if g is not None and i.stop > self.last_stop.get(g, 0):
+                self.last_stop[g] = i.stop
+
+    def comeback_eligible(self, game: str) -> bool:
+        stop = self.last_stop.get(game)
+        return stop is not None and stop <= self.assigned_at - COMEBACK_ABSENCE_S
+
+    def never_played_before(self, game: str, prior_recents) -> bool:
+        return game not in prior_recents and game not in self.last_stop
+
+
 def comeback_eligible(game: str, intervals, assigned_at: int) -> bool:
-    stops = [i.stop for i in intervals if i.start < assigned_at and game_id(i.app) == game]
-    return bool(stops) and max(stops) <= assigned_at - COMEBACK_ABSENCE_S
+    return History(intervals, assigned_at).comeback_eligible(game)
 
 
 def never_played_before(game: str, intervals, assigned_at: int, prior_recents) -> bool:
-    if game in prior_recents:
-        return False
-    return not any(i.start < assigned_at and game_id(i.app) == game for i in intervals)
+    return History(intervals, assigned_at).never_played_before(game, prior_recents)
 
 
 def credited(quest: Quest, intervals: "list[Interval]", now: int) -> "dict[str, int]":
@@ -68,13 +86,11 @@ def credited(quest: Quest, intervals: "list[Interval]", now: int) -> "dict[str, 
     if t == "game_time":
         return {g: s for g, s in per_game.items() if g == quest.game}
     if t == "comeback":
-        return {g: s for g, s in per_game.items() if comeback_eligible(g, intervals, quest.assigned_at)}
+        hist = History(intervals, quest.assigned_at)
+        return {g: s for g, s in per_game.items() if hist.comeback_eligible(g)}
     if t == "new_game":
-        return {
-            g: s
-            for g, s in per_game.items()
-            if never_played_before(g, intervals, quest.assigned_at, quest.prior_recents)
-        }
+        hist = History(intervals, quest.assigned_at)
+        return {g: s for g, s in per_game.items() if hist.never_played_before(g, quest.prior_recents)}
     return per_game
 
 

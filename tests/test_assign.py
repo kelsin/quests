@@ -70,3 +70,29 @@ def test_nothing_eligible_bonus_returns_none():
     cat = games(2)
     ivs = [Interval(g.game, NOW - 100, NOW - 50) for g in cat]
     assert run("bonus", cat, ivs) is None
+
+
+def test_bonus_comeback_positive():
+    cat = games(2)
+    stale = Interval(cat[0].game, NOW - 40 * 86400, NOW - 40 * 86400 + 600)
+    fresh = Interval(cat[1].game, NOW - 100, NOW - 50)
+    types = {run("bonus", cat, [stale, fresh], seed=s).type for s in range(40)}
+    assert types == {"comeback"}
+
+
+def test_bonus_comeback_not_when_recent():
+    cat = games(2)
+    ivs = [Interval(g.game, NOW - 10 * 86400, NOW - 10 * 86400 + 600) for g in cat]
+    assert run("bonus", cat, ivs) is None
+
+
+def test_bonus_eligibility_scales():
+    import time
+
+    cat = games(3000)
+    old = NOW - 60 * 86400
+    ivs = [Interval(cat[i % 3000].game, old + i, old + i + 5) for i in range(5000)]
+    t = time.perf_counter()
+    q = run("bonus", cat, ivs)
+    assert q is not None
+    assert time.perf_counter() - t < 1.0

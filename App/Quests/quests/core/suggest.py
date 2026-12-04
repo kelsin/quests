@@ -3,7 +3,7 @@
 from typing import NamedTuple
 
 from .model import SAMPLER_PER_GAME_S, VARIETY_PER_GAME_S, Game, Quest
-from .progress import _system, comeback_eligible, credited, last_played, never_played_before
+from .progress import History, _system, credited, last_played
 
 
 class Suggestion(NamedTuple):
@@ -42,13 +42,10 @@ def _candidates(quest, cr, intervals, catalog):
     if t == "sampler":
         done = {_system(g) for g, s in cr.items() if s >= SAMPLER_PER_GAME_S}
         return [x for x in catalog if _system(x.game) not in done]
+    hist = History(intervals, quest.assigned_at)
     if t == "comeback":
-        return [x for x in catalog if comeback_eligible(x.game, intervals, quest.assigned_at)]
-    return [
-        x
-        for x in catalog
-        if never_played_before(x.game, intervals, quest.assigned_at, quest.prior_recents)
-    ]
+        return [x for x in catalog if hist.comeback_eligible(x.game)]
+    return [x for x in catalog if hist.never_played_before(x.game, quest.prior_recents)]
 
 
 def suggest(

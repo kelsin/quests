@@ -102,3 +102,16 @@ def test_partial_game_missing_from_catalog_falls_back():
     ivs = [iv("Roms/GBA/gone.gba", 500)]
     s = suggest(q("play_time"), ivs, [A, B], NOW, rng())
     assert s.game in (A, B) and not s.launch_now
+
+
+def test_comeback_suggest_scales():
+    import time
+
+    cat = [Game(f"Roms/GBA/g{i}.gba", "GBA", f"G{i}", "GBA") for i in range(3000)]
+    old = ASSIGNED - 60 * DAY
+    ivs = [Interval(cat[i % 3000].game, old + i, old + i + 5) for i in range(5000)]
+    quest = q("comeback")
+    t = time.perf_counter()
+    s = suggest(quest, ivs, cat, NOW, random.Random(1))
+    assert s is not None and s.game in cat
+    assert time.perf_counter() - t < 1.0
