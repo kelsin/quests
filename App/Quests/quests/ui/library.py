@@ -31,8 +31,11 @@ class Library:
         self._games: "list[Game] | None" = None
         self._roms: dict = {}
 
-    def _include(self, name, path, display_name=""):
-        return not os.path.isdir(path)
+    @staticmethod
+    def _include(name, path, display_name=""):
+        # build_rom_list applies this filter to folder entries too; rejecting them
+        # would stop _collect from ever recursing into subfolders.
+        return True
 
     def _collect(self, system, directory=None) -> list:
         builder = get_rom_select_options_builder()
@@ -45,21 +48,29 @@ class Library:
                 out.append(rom)
         return out
 
+    def _scan(self, names=None) -> "list[Game]":
+        """Games of the active systems, or only those whose ROM folder is in `names`."""
+        builder = get_rom_select_options_builder()
+        games = []
+        for system in Device.get_device().get_game_system_utils().get_active_systems():
+            if names is not None and not any(os.path.basename(p) in names for p in system.folder_paths):
+                continue
+            for rom in self._collect(system):
+                gid = game_id(rom.rom_file_path)
+                if gid is None or gid.count("/") < 2:
+                    continue
+                self._roms[gid] = rom
+                games.append(Game(gid, gid.split("/")[1], builder.resolve_display_name(rom), system.display_name))
+        return games
+
     def catalog(self) -> "list[Game]":
         if self._games is None:
-            builder = get_rom_select_options_builder()
-            games = []
-            for system in Device.get_device().get_game_system_utils().get_active_systems():
-                for rom in self._collect(system):
-                    gid = game_id(rom.rom_file_path)
-                    if gid is None or gid.count("/") < 2:
-                        continue
-                    self._roms[gid] = rom
-                    games.append(
-                        Game(gid, gid.split("/")[1], builder.resolve_display_name(rom), system.display_name)
-                    )
-            self._games = games
+            self._games = self._scan()
         return self._games
+
+    def systems(self, names) -> "list[Game]":
+        """Games of just the named ROM folders (not cached)."""
+        return self._scan(frozenset(names))
 
     def recents(self) -> frozenset:
         ids = (game_id(r.rom_file_path) for r in RecentsManager.get_recents())

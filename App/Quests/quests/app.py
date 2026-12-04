@@ -24,6 +24,8 @@ def _save(state_path, slots):
         save_state(state_path, slots)
     except OSError as e:
         _log().warning(f"Quests: could not save state: {e}")
+        return False
+    return True
 
 
 def _append(history_path, record):
@@ -70,18 +72,22 @@ def run():
 
     now = int(time.time())
     intervals = read_intervals(activity_path)
-    slots, completions = refresh(load_state(state_path), intervals, library.catalog, library.recents, now, rng)
+    slots, completions = refresh(load_state(state_path), intervals, library.catalog, library.recents, now, rng, library.systems)
+    # State first: if it can't be saved, skip history so the completion isn't appended
+    # again on every open.
+    saved = _save(state_path, slots)
     for completion in completions:
         _log().info(f"Quests: completed {completion.quest.type}")
-        _append(history_path, completion.record)
-    _save(state_path, slots)
+        if saved:
+            _append(history_path, completion.record)
     for completion in completions:
         title, _ = describe(completion.quest, completion.progress)
         screens.confirm_completion("Quest complete", title)
 
+    index = 0
     while True:
         _log().info(f"Quests: board {len(slots)}")
-        index = screens.show_board(_rows(slots, intervals, now))
+        index = screens.show_board(_rows(slots, intervals, now), index)
         if index is None:
             break
         quest = slots.get(SLOTS[index])

@@ -13,12 +13,12 @@ def _title():
     return Language.label("questsTitle", "Quests")
 
 
-def _wait(options, inputs):
+def _wait(options, inputs, selected_index=0):
     view = ViewCreator.create_view(
         view_type=ViewType.ICON_AND_DESC,
         top_bar_text=_title(),
         options=options,
-        selected_index=0,
+        selected_index=selected_index,
     )
     while True:
         selected = view.get_selection(inputs)
@@ -33,9 +33,9 @@ def confirm_completion(title: str, summary: str) -> None:
     )
 
 
-def show_board(rows: "list[tuple[str, str]]") -> "int | None":
+def show_board(rows: "list[tuple[str, str]]", selected_index: int = 0) -> "int | None":
     options = [GridOrListEntry(primary_text=t, description=d or None, value=i) for i, (t, d) in enumerate(rows)]
-    selected = _wait(options, [ControllerInput.A, ControllerInput.B])
+    selected = _wait(options, [ControllerInput.A, ControllerInput.B], selected_index)
     return selected.get_index() if selected.get_input() == ControllerInput.A else None
 
 

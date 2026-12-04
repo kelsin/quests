@@ -61,6 +61,14 @@ def _record(quest: Quest, progress: Progress, now: int) -> dict:
     }
 
 
+def _named_system(quest: Quest) -> "str | None":
+    if quest.type == "system_time":
+        return quest.system
+    if quest.game and quest.game.count("/") >= 2:
+        return quest.game.split("/")[1]
+    return quest.system
+
+
 def refresh(
     slots: "dict[str, Quest]",
     intervals,
@@ -68,7 +76,10 @@ def refresh(
     recents_fn: "Callable[[], frozenset[str]]",
     now: int,
     rng,
+    systems_fn: "Callable[[frozenset], list[Game]] | None" = None,
 ) -> "tuple[dict[str, Quest], list[Completion]]":
+    """systems_fn(names) lists only the games in those systems; it keeps the vanished-quest
+    check from scanning the whole library. Without it that check filters catalog_fn()."""
     cache: dict = {}
 
     def catalog():
@@ -100,11 +111,16 @@ def refresh(
             out[slot] = quest
 
     kept = {s for s in out if out[s] is slots.get(s)}
-    if any(out[s].type in ("game_time", "system_time") for s in kept):
-        cat = catalog()
-        ids = {g.game for g in cat}
+    named = {s: _named_system(out[s]) for s in kept if out[s].type in ("game_time", "system_time")}
+    if named:
+        names = frozenset(n for n in named.values() if n)
+        listing = systems_fn(names) if systems_fn else [g for g in catalog() if g.system in names]
+        # An unreadable card lists nothing; that must not look like every quest vanishing.
+        if not listing and not catalog():
+            kept = set()
+        ids = {g.game for g in listing}
         per_system: dict = {}
-        for g in cat:
+        for g in listing:
             per_system[g.system] = per_system.get(g.system, 0) + 1
         for slot in SLOTS:
             if slot not in kept:

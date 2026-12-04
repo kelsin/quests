@@ -136,3 +136,34 @@ def test_tiny_library_no_crash():
 def test_empty_library_no_crash():
     (slots, comps), _, _ = run({}, [])
     assert slots == {} and comps == []
+
+
+def test_empty_catalog_keeps_named_quests():
+    cat_quest = Quest(type="game_time", assigned_at=NOW - 100, game="Roms/GBA/g0.gba", system="GBA")
+    sys_quest = Quest(type="system_time", assigned_at=NOW - 100, system="GBA")
+    kept = {"game_time": cat_quest, "system_time": sys_quest}
+    (slots, comps), _, _ = run(kept, [])
+    assert slots == kept and comps == []
+
+
+def test_systems_fn_limits_vanished_check():
+    q = Quest(type="game_time", assigned_at=NOW - 100, game="Roms/GBA/g0.gba", system="GBA")
+    seen = []
+
+    def systems_fn(names):
+        seen.append(names)
+        return [g for g in big_catalog() if g.system in names]
+
+    cat = Counter(big_catalog())
+    (slots, _) = refresh({"game_time": q}, [], cat, Counter(frozenset()), NOW, random.Random(1), systems_fn)
+    assert seen == [frozenset({"GBA"})] and cat.calls == 1  # catalog only to fill empty slots
+    assert slots["game_time"] == q
+
+
+def test_systems_fn_vanished_system_reassigned():
+    q = Quest(type="system_time", assigned_at=NOW - 100, system="PS")
+    (slots, _) = refresh(
+        {"system_time": q}, [], lambda: big_catalog(), lambda: frozenset(), NOW, random.Random(1),
+        lambda names: [],
+    )
+    assert slots["system_time"].system != "PS"
