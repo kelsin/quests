@@ -43,6 +43,9 @@ uv run python scripts/render_icon.py     # regenerate App/Quests/quests.png
 except `Themes` which is copied) and runs spruce's `desktop.py` against it. Extra arguments go to
 `desktop.py` but only after the checkout path: `scripts/dev.sh ~/src/spruceOS --res 1280x720`.
 
+With no ROMs the board shows "No quest available" in every row; pass `--roms <dir>` (a folder
+named `Roms` with `<SYSTEM>/` subfolders, e.g. `scripts/dev.sh ~/src/spruceOS --roms ~/Roms`).
+
 ## Test
 
 ```sh
@@ -80,7 +83,7 @@ run from the Actions tab.
 App/Quests/              the app, copied to the SD card
   config.json            app registration for PyUI
   quests.png             icon, rendered by scripts/render_icon.py
-  quests/app.py          entry point and screen flow; imports PyUI only via ui/
+  quests/app.py          entry point and screen flow; imports PyUI (utils.logger) and ui/
   quests/ui/             PyUI screens and game library (imports PyUI)
   quests/core/           PyUI-free logic (activity reader, quest rules, state)
 scripts/                 dev.sh, make-sdcard.sh, smoke.py, render_icon.py

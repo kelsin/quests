@@ -70,8 +70,11 @@ class Quest:
 
 
 def game_id(path: str) -> str | None:
-    """Roms-relative id from any path containing 'Roms/' (last occurrence), else None."""
-    idx = path.rfind("Roms/")
-    if idx < 0:
-        return None
-    return path[idx:]
+    """Roms-relative id from a path with a 'Roms' directory (last one), else None.
+
+    'Roms/' must start the path or follow a '/', so '.../MyRoms/x' is not a match.
+    """
+    idx = path.rfind("/Roms/")
+    if idx >= 0:
+        return path[idx + 1 :]
+    return path if path.startswith("Roms/") else None

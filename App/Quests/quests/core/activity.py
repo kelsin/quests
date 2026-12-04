@@ -42,7 +42,7 @@ def read_intervals(path: "str | os.PathLike") -> "list[Interval]":
     try:
         with open(path, "rb") as f:
             data = f.read()
-    except FileNotFoundError:
+    except OSError:
         return []
     events = [e for e in map(_parse, data.splitlines()) if e]
     events.sort(key=lambda e: e[0])  # stable: ties keep file order

@@ -90,7 +90,7 @@ path is only partly exercisable there. The rom folder must be named `Roms` (matc
 ## Why a separate repo
 
 Own release cadence, and no upstream review of a design-opinionated feature. The cost is
-coupling to unstable PyUI internals, hence the adapter rule (only `quests/app.py` imports PyUI)
+coupling to unstable PyUI internals, hence the adapter rule (only `quests/app.py` and `quests/ui/` import PyUI)
 and the daily CI against spruce `Development`.
 
 To upstream later, add the `Quests` folder to `APP_DELETE_LIST` in `App/-Updater/delete_files.sh`
@@ -105,7 +105,7 @@ of content. Themes may ship per-resolution copies at `icons_<res>/app/<icon>.png
 
 ## CI target
 
-Daily CI uses a shallow sparse clone of `spruceUI/spruceOS@Development` (`App/PyUI Themes Saves`,
+Daily CI uses a shallow sparse clone of `spruceUI/spruceOS@Development` (`App/PyUI Themes Saves` plus `Emu/*/config.json`,
 tens of MB, includes `desktop.py`) rather than the latest nightly 7z (about 1.7 GB per download,
 needs selective extraction and caching, and nightlies are triggered manually). Trade-off: it
 tests unreleased code, so rare false alarms or misses against released builds are accepted.

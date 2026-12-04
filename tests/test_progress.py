@@ -120,3 +120,13 @@ def test_independent_crediting():
 def test_last_played():
     ivs = [Interval(A, 1, 5), Interval(A, 6, 9), Interval(B, 2, 3), Interval("PyUI", 1, 99)]
     assert last_played(ivs) == {A: 9, B: 3}
+
+
+def test_game_id_needs_roms_directory():
+    from quests.core.model import game_id
+
+    assert game_id("Roms/GBA/a.gba") == "Roms/GBA/a.gba"
+    assert game_id("/mnt/SDCARD/Roms/GBA/Sub/x.gba") == "Roms/GBA/Sub/x.gba"
+    assert game_id("/mnt/SDCARD/Roms/PORTS/MyRoms/x") == "Roms/PORTS/MyRoms/x"
+    assert game_id("MyRoms/GBA/a.gba") is None
+    assert game_id("PyUI") is None
