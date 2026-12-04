@@ -6,11 +6,12 @@ from controller.controller import Controller
 from devices.device import Device
 from menus.games.in_game_menu_listener import InGameMenuListener
 from menus.games.utils.recents_manager import RecentsManager
+from menus.games.utils.rom_info import RomInfo
 from menus.games.utils.rom_select_options_builder import get_rom_select_options_builder
 from display.display import Display
 from utils.py_ui_config import PyUiConfig
 
-from ..core.model import Game, game_id
+from ..core.model import Game, fold_id, game_id
 
 _DEFAULT_ACTIVITY_LOG = "/mnt/SDCARD/Saves/spruce/activity.jsonl"
 
@@ -30,6 +31,7 @@ class Library:
     def __init__(self):
         self._games: "list[Game] | None" = None
         self._roms: dict = {}
+        self._launch_files: "dict[str, str] | None" = None
 
     @staticmethod
     def _include(name, path, display_name=""):
@@ -42,7 +44,10 @@ class Library:
         out = []
         for entry in builder.build_rom_list(system, self._include, subfolder=directory):
             rom = entry.get_value()
-            if os.path.isdir(rom.rom_file_path):
+            launch_file = rom.game_system.game_system_config.subfolder_launch_file()
+            if os.path.isdir(rom.rom_file_path) and launch_file and os.path.isfile(os.path.join(rom.rom_file_path, launch_file)):
+                out.append(rom)
+            elif os.path.isdir(rom.rom_file_path):
                 out.extend(self._collect(system, rom.rom_file_path))
             else:
                 out.append(rom)
@@ -72,14 +77,31 @@ class Library:
         """Games of just the named ROM folders (not cached)."""
         return self._scan(frozenset(names))
 
+    def launch_files(self) -> "dict[str, str]":
+        """ROM folder name -> launch file, for active systems that launch a folder."""
+        if self._launch_files is None:
+            found = {}
+            for system in Device.get_device().get_game_system_utils().get_active_systems():
+                launch_file = system.game_system_config.subfolder_launch_file()
+                if launch_file:
+                    for folder in system.folder_paths:
+                        found[os.path.basename(folder)] = launch_file
+            self._launch_files = found
+        return self._launch_files
+
     def recents(self) -> frozenset:
-        ids = (game_id(r.rom_file_path) for r in RecentsManager.get_recents())
+        launch_files = self.launch_files()
+        ids = (fold_id(i, launch_files) for i in (game_id(r.rom_file_path) for r in RecentsManager.get_recents()) if i)
         return frozenset(i for i in ids if i)
 
     def launch(self, game: Game) -> None:
         self.catalog()
         rom = self._roms[game.game]
         RecentsManager.add_game(rom)
+        if os.path.isdir(rom.rom_file_path):
+            # Mirrors roms_menu_common.launched_via_special_case: run the folder's launch file.
+            launch_file = rom.game_system.game_system_config.subfolder_launch_file()
+            rom = RomInfo(rom.game_system, os.path.join(rom.rom_file_path, launch_file))
         game_thread = Device.get_device().run_game(rom)
         if game_thread is not None:
             InGameMenuListener().game_launched(game_thread, rom)
