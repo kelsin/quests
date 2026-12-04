@@ -1,0 +1,80 @@
+"""Quest data model and constants. Stdlib only."""
+
+from dataclasses import dataclass
+from typing import NamedTuple
+
+PLAY_TIME_S = 1800
+SYSTEM_TIME_S = 1200
+GAME_TIME_S = 600
+VARIETY_COUNT = 3
+VARIETY_PER_GAME_S = 600
+SAMPLER_COUNT = 3
+SAMPLER_PER_GAME_S = 600
+COMEBACK_S = 1200
+COMEBACK_ABSENCE_S = 2592000
+NEW_GAME_S = 1200
+MIN_SYSTEM_GAMES = 5
+
+SLOTS = ("play_time", "system_time", "game_time", "bonus")
+BONUS_TYPES = ("variety", "sampler", "comeback", "new_game")
+QUEST_TYPES = SLOTS[:3] + BONUS_TYPES
+
+
+class Game(NamedTuple):
+    game: str  # Roms-relative id
+    system: str
+    title: str
+    system_label: str
+
+
+@dataclass(frozen=True)
+class Quest:
+    type: str
+    assigned_at: int
+    system: str | None = None
+    system_label: str | None = None
+    game: str | None = None
+    title: str | None = None
+    prior_recents: tuple[str, ...] = ()
+
+    def to_json(self) -> dict:
+        d = {"type": self.type, "assigned_at": self.assigned_at}
+        for key in ("system", "system_label", "game", "title"):
+            value = getattr(self, key)
+            if value is not None:
+                d[key] = value
+        if self.prior_recents:
+            d["prior_recents"] = list(self.prior_recents)
+        return d
+
+    @staticmethod
+    def from_json(d: dict) -> "Quest":
+        if not isinstance(d, dict):
+            raise ValueError("quest must be an object")
+        qtype = d.get("type")
+        if qtype not in QUEST_TYPES:
+            raise ValueError(f"bad quest type: {qtype!r}")
+        assigned_at = d.get("assigned_at")
+        if isinstance(assigned_at, bool) or not isinstance(assigned_at, int):
+            raise ValueError("assigned_at must be an int")
+        strs = {}
+        for key in ("system", "system_label", "game", "title"):
+            value = d.get(key)
+            if value is not None and not isinstance(value, str):
+                raise ValueError(f"{key} must be a string")
+            strs[key] = value
+        recents = d.get("prior_recents", [])
+        if not isinstance(recents, list) or not all(isinstance(r, str) for r in recents):
+            raise ValueError("prior_recents must be a list of strings")
+        return Quest(type=qtype, assigned_at=assigned_at, prior_recents=tuple(recents), **strs)
+
+
+def game_id(path: str) -> str | None:
+    """Roms-relative id from a path with a 'Roms' directory (last one), else None.
+
+    'Roms/' must start the path or follow a '/', so '.../MyRoms/x' is not a match.
+    """
+    idx = path.rfind("/Roms/")
+    if idx >= 0:
+        return path[idx + 1 :]
+    return path if path.startswith("Roms/") else None

@@ -1,0 +1,87 @@
+"""The game library and file locations, read through PyUI."""
+
+import os
+
+from controller.controller import Controller
+from devices.device import Device
+from menus.games.in_game_menu_listener import InGameMenuListener
+from menus.games.utils.recents_manager import RecentsManager
+from menus.games.utils.rom_select_options_builder import get_rom_select_options_builder
+from display.display import Display
+from utils.py_ui_config import PyUiConfig
+
+from ..core.model import Game, game_id
+
+_DEFAULT_ACTIVITY_LOG = "/mnt/SDCARD/Saves/spruce/activity.jsonl"
+
+
+def paths() -> "tuple[str, str, str]":
+    """(activity log, state file, history file)."""
+    activity = PyUiConfig.get_activity_log_path() or _DEFAULT_ACTIVITY_LOG
+    saves = os.path.dirname(os.path.dirname(activity))
+    return (
+        activity,
+        os.path.join(saves, "spruce-quests.json"),
+        os.path.join(saves, "spruce-quests-history.jsonl"),
+    )
+
+
+class Library:
+    def __init__(self):
+        self._games: "list[Game] | None" = None
+        self._roms: dict = {}
+
+    @staticmethod
+    def _include(name, path, display_name=""):
+        # build_rom_list applies this filter to folder entries too; rejecting them
+        # would stop _collect from ever recursing into subfolders.
+        return True
+
+    def _collect(self, system, directory=None) -> list:
+        builder = get_rom_select_options_builder()
+        out = []
+        for entry in builder.build_rom_list(system, self._include, subfolder=directory):
+            rom = entry.get_value()
+            if os.path.isdir(rom.rom_file_path):
+                out.extend(self._collect(system, rom.rom_file_path))
+            else:
+                out.append(rom)
+        return out
+
+    def _scan(self, names=None) -> "list[Game]":
+        """Games of the active systems, or only those whose ROM folder is in `names`."""
+        builder = get_rom_select_options_builder()
+        games = []
+        for system in Device.get_device().get_game_system_utils().get_active_systems():
+            if names is not None and not any(os.path.basename(p) in names for p in system.folder_paths):
+                continue
+            for rom in self._collect(system):
+                gid = game_id(rom.rom_file_path)
+                if gid is None or gid.count("/") < 2:
+                    continue
+                self._roms[gid] = rom
+                games.append(Game(gid, gid.split("/")[1], builder.resolve_display_name(rom), system.display_name))
+        return games
+
+    def catalog(self) -> "list[Game]":
+        if self._games is None:
+            self._games = self._scan()
+        return self._games
+
+    def systems(self, names) -> "list[Game]":
+        """Games of just the named ROM folders (not cached)."""
+        return self._scan(frozenset(names))
+
+    def recents(self) -> frozenset:
+        ids = (game_id(r.rom_file_path) for r in RecentsManager.get_recents())
+        return frozenset(i for i in ids if i)
+
+    def launch(self, game: Game) -> None:
+        self.catalog()
+        rom = self._roms[game.game]
+        RecentsManager.add_game(rom)
+        game_thread = Device.get_device().run_game(rom)
+        if game_thread is not None:
+            InGameMenuListener().game_launched(game_thread, rom)
+            Controller.clear_input_queue()
+        Display.reinitialize()

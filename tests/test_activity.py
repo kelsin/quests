@@ -85,3 +85,13 @@ def test_apps_interleaved(tmp_path):
     assert sorted(read_intervals(p)) == sorted(
         [Interval("PyUI", 0, 80), Interval(g, 10, 70)]
     )
+
+
+def test_unreadable_path_returns_empty(tmp_path):
+    assert read_intervals(tmp_path) == []  # a directory: IsADirectoryError
+    p = write(tmp_path, ev(100, "START"), ev(160, "STOP"))
+    p.chmod(0)
+    try:
+        assert read_intervals(p) == []
+    finally:
+        p.chmod(0o644)

@@ -1,8 +1,10 @@
 #!/bin/sh
 # Usage: make-sdcard.sh <spruce-checkout> <out-dir>
-# Builds a minimal SD-card tree for desktop.py: App/PyUI and Saves are symlinks
-# (desktop.py treats the card as read-only), Themes is a copy (PyUI may convert
-# themes in place for unusual --res), App/Quests is a symlink to this repo.
+# Builds a minimal SD-card tree for desktop.py: App/PyUI and Emu are symlinks
+# (desktop.py treats the card as read-only; Emu is only read for system configs),
+# Themes and Saves are copies (PyUI may convert themes in place for unusual --res,
+# and nothing may ever write through to the spruce checkout), App/Quests is a
+# symlink to this repo. Emu is skipped if the checkout has none.
 # <out-dir> is deleted and rebuilt, so it must be empty, absent, or a card this
 # script built earlier (marked by .spruce-quests-sdcard).
 set -eu
@@ -62,5 +64,8 @@ mkdir -p "$out/App"
 
 ln -s "$spruce/App/PyUI" "$out/App/PyUI"
 cp -R "$spruce/Themes" "$out/Themes"
-ln -s "$spruce/Saves" "$out/Saves"
+cp -R "$spruce/Saves" "$out/Saves"
+if [ -d "$spruce/Emu" ]; then
+    ln -s "$spruce/Emu" "$out/Emu"
+fi
 ln -s "$repo/App/Quests" "$out/App/Quests"

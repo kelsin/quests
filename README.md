@@ -3,13 +3,25 @@
 [![CI](https://github.com/kelsin/spruce-quests/actions/workflows/ci.yml/badge.svg)](https://github.com/kelsin/spruce-quests/actions/workflows/ci.yml)
 [![spruce Development smoke](https://github.com/kelsin/spruce-quests/actions/workflows/spruce-dev.yml/badge.svg)](https://github.com/kelsin/spruce-quests/actions/workflows/spruce-dev.yml)
 
-"Quests" is an app for [spruceOS](https://github.com/spruceUI/spruceOS) handhelds. The goal is
-to assign quests ("play X for 30 minutes", "play 3 SNES games this week") and mark them done
-from on-device play data. This is the skeleton: an empty Quests screen (B returns), an icon,
-a reader for spruce's play log, and CI that keeps the app working against spruce `Development`.
-No quest types exist yet.
+"Quests" is an app for [spruceOS](https://github.com/spruceUI/spruceOS) handhelds. It gives you
+four quests at a time and marks them done from on-device play data. It is a native PyUI app
+(`pyuiEntry`), so it runs inside PyUI's own process.
 
-It is a native PyUI app (`pyuiEntry`), so it runs inside PyUI's own process.
+- **Slots and types**: `play_time` (any game, 30 min), `system_time` (a system with at least 5
+  games, 20 min), `game_time` (one game, 10 min) and a `bonus` slot that is one of `variety`
+  (3 games, 10 min each), `sampler` (3 systems, 10 min each), `comeback` (a game not played in
+  30 days, 20 min) or `new_game` (a never-played game, 20 min).
+- **Board**: the Quests screen lists the four slots with time or count left.
+- **Completion**: only play that started after a quest was assigned counts, and every quest is
+  credited independently. Quests are evaluated when the app opens; finished ones show a
+  confirm screen and are replaced by a new quest.
+- **Suggestion and launch**: A on a quest suggests a game (X for another, A to start, B to
+  go back) and launches it through PyUI.
+- **Not supported yet**: returning to the app after a game. Quests exits when a game starts.
+
+State is kept in `<Saves>/spruce-quests.json`; each completed quest is appended to
+`<Saves>/spruce-quests-history.jsonl`. Play data is read from spruce's `activity.jsonl`.
+The launch path is untested on real hardware.
 
 ## Install
 
@@ -31,6 +43,9 @@ uv run python scripts/render_icon.py     # regenerate App/Quests/quests.png
 except `Themes` which is copied) and runs spruce's `desktop.py` against it. Extra arguments go to
 `desktop.py` but only after the checkout path: `scripts/dev.sh ~/src/spruceOS --res 1280x720`.
 
+With no ROMs the board shows "No quest available" in every row; pass `--roms <dir>` (a folder
+named `Roms` with `<SYSTEM>/` subfolders, e.g. `scripts/dev.sh ~/src/spruceOS --roms ~/Roms`).
+
 ## Test
 
 ```sh
@@ -38,8 +53,13 @@ uv run pytest                                                  # unit tests
 uv run python scripts/smoke.py --spruce ~/src/spruceOS         # headless PyUI smoke test
 ```
 
-The smoke test opens Apps, then Quests, then presses B, and fails on an app error in
-`pyui.log` or if the screens do not change. Screenshots land in `.scratch/smoke/shots/`.
+The smoke test builds a card with fixture ROMs (6 GBA, 1 SFC, 1 MD; desktop mode does not
+launch games) and seeds a
+`play_time` quest plus a 1900 s play session. It opens Apps, then Quests, dismisses the
+completion confirm, opens the `play_time` row's game suggestion, then backs out. It fails
+on an app error in `pyui.log`, a missing `Quests:` marker (completed, board, suggest,
+closed), a history file without one `play_time` record, or screens that do not change. Screenshots (`apps`, `board`, `suggest`, `back`) land in
+`.scratch/smoke/shots/`.
 
 ## CI
 
@@ -52,7 +72,7 @@ The smoke test opens Apps, then Quests, then presses B, and fails on an app erro
 A red daily run can mean spruce `Development` changed something the app depends on (PyUI
 internals are not a stable API) or that our own app change broke it: push CI does not run the
 smoke test. Run `scripts/smoke.py` locally to tell which. Look at the uploaded `pyui.log` and
-screenshots, then fix `App/Quests/quests/app.py`, the one module that imports PyUI.
+screenshots, then fix `App/Quests/quests/app.py` or `App/Quests/quests/ui/`, the only code that imports PyUI.
 
 GitHub disables scheduled workflows after 60 days without repo activity; re-enable the daily
 run from the Actions tab.
@@ -63,8 +83,9 @@ run from the Actions tab.
 App/Quests/              the app, copied to the SD card
   config.json            app registration for PyUI
   quests.png             icon, rendered by scripts/render_icon.py
-  quests/app.py          entry point; the only module that imports PyUI
-  quests/core/           PyUI-free logic (activity.jsonl reader)
+  quests/app.py          entry point and screen flow; imports PyUI (utils.logger) and ui/
+  quests/ui/             PyUI screens and game library (imports PyUI)
+  quests/core/           PyUI-free logic (activity reader, quest rules, state)
 scripts/                 dev.sh, make-sdcard.sh, smoke.py, render_icon.py
 tests/                   pytest for quests/core and the app folder
 .github/workflows/       ci.yml, spruce-dev.yml
