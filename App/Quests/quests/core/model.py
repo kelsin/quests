@@ -1,6 +1,6 @@
 """Quest data model and constants. Stdlib only."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import NamedTuple
 
 from .activity import Interval
@@ -103,3 +103,12 @@ def fold_intervals(intervals, launch_files: "dict[str, str]") -> "list[Interval]
         iv._replace(app=fold_id(iv.app, launch_files)) if iv.app.startswith("Roms/") else iv
         for iv in intervals
     ]
+
+
+def fold_quest(quest: Quest, launch_files: "dict[str, str]") -> Quest:
+    """Fold a saved quest's game and prior_recents ids (v0.1.0 saved inner files)."""
+    game = fold_id(quest.game, launch_files) if quest.game else quest.game
+    recents = tuple(fold_id(r, launch_files) for r in quest.prior_recents)
+    if game == quest.game and recents == quest.prior_recents:
+        return quest
+    return replace(quest, game=game, prior_recents=recents)

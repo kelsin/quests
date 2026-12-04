@@ -6,7 +6,7 @@ from utils.py_ui_config import PyUiConfig
 
 from .core.activity import read_intervals
 from .core.board import describe, refresh
-from .core.model import SLOTS, fold_intervals
+from .core.model import SLOTS, fold_intervals, fold_quest
 from .core.progress import evaluate
 from .core.strings import Strings
 from .core.store import append_history, load_state, save_state
@@ -81,7 +81,9 @@ def run():
 
     now = int(time.time())
     intervals = fold_intervals(read_intervals(activity_path), library.launch_files())
-    slots, completions = refresh(load_state(state_path), intervals, library.catalog, library.recents, now, rng, library.systems)
+    launch_files = library.launch_files()
+    loaded = {slot: fold_quest(q, launch_files) for slot, q in load_state(state_path).items()}
+    slots, completions = refresh(loaded, intervals, library.catalog, library.recents, now, rng, library.systems)
     # State first: if it can't be saved, skip history so the completion isn't appended
     # again on every open.
     saved = _save(state_path, slots)
@@ -110,7 +112,8 @@ def run():
         else:
             _log().warning("Quests: state could not be saved at open; skipping pre-launch save")
         _log().info(f"Quests: launching {game.game}")
-        library.launch(game)
-        break
+        if library.launch(game):
+            break
+        _log().warning(f"Quests: could not launch {game.game}; back to board")
 
     _log().info("Quests: closed")
