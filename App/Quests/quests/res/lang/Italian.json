@@ -1,0 +1,23 @@
+{
+  "title": "Missioni",
+  "noQuest": "Nessuna missione disponibile",
+  "questComplete": "Missione completata",
+  "start": "Inizia",
+  "another": "Un'altra",
+  "back": "Indietro",
+  "promptHint": "A: Inizia  X: Un'altra  B: Indietro",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Fatto",
+  "minLeft": "Mancano {mins} min",
+  "gameLeft": "Manca {count} gioco",
+  "gamesLeft": "Mancano {count} giochi",
+  "systemLeft": "Manca {count} sistema",
+  "systemsLeft": "Mancano {count} sistemi",
+  "questPlayTime": "Gioca a un gioco qualsiasi per {mins} min",
+  "questSystemTime": "Gioca a {system} per {mins} min",
+  "questGameTime": "Gioca a {title} per {mins} min",
+  "questVariety": "Gioca a {count} giochi, {mins} min ciascuno",
+  "questSampler": "Gioca su {count} sistemi, {mins} min ciascuno",
+  "questComeback": "Gioca per {mins} min a un gioco che non giochi da {days} giorni",
+  "questNewGame": "Gioca per {mins} min a un gioco mai giocato"
+}

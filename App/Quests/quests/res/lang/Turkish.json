@@ -1,0 +1,23 @@
+{
+  "title": "Görevler",
+  "noQuest": "Uygun görev yok",
+  "questComplete": "Görev tamamlandı",
+  "start": "Başlat",
+  "another": "Başka",
+  "back": "Geri",
+  "promptHint": "A: Başlat  X: Başka  B: Geri",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Bitti",
+  "minLeft": "{mins} dk kaldı",
+  "gameLeft": "{count} oyun kaldı",
+  "gamesLeft": "{count} oyun kaldı",
+  "systemLeft": "{count} sistem kaldı",
+  "systemsLeft": "{count} sistem kaldı",
+  "questPlayTime": "Herhangi bir oyunu {mins} dk oyna",
+  "questSystemTime": "{system} sistemini {mins} dk oyna",
+  "questGameTime": "{title} oyununu {mins} dk oyna",
+  "questVariety": "{count} oyun oyna, her biri {mins} dk",
+  "questSampler": "{count} sistem oyna, her biri {mins} dk",
+  "questComeback": "{days} gündür oynamadığın bir oyunu {mins} dk oyna",
+  "questNewGame": "Hiç oynamadığın bir oyunu {mins} dk oyna"
+}

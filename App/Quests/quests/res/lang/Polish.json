@@ -1,0 +1,23 @@
+{
+  "title": "Zadania",
+  "noQuest": "Brak dostępnych zadań",
+  "questComplete": "Zadanie ukończone",
+  "start": "Start",
+  "another": "Inne",
+  "back": "Wstecz",
+  "promptHint": "A: Start  X: Inne  B: Wstecz",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Gotowe",
+  "minLeft": "Zostało: {mins} min",
+  "gameLeft": "Gier do końca: {count}",
+  "gamesLeft": "Gier do końca: {count}",
+  "systemLeft": "Systemów do końca: {count}",
+  "systemsLeft": "Systemów do końca: {count}",
+  "questPlayTime": "Graj w dowolną grę przez {mins} min",
+  "questSystemTime": "Graj w {system} przez {mins} min",
+  "questGameTime": "Graj w {title} przez {mins} min",
+  "questVariety": "Zagraj w {count} gier, po {mins} min",
+  "questSampler": "Zagraj na {count} systemach, po {mins} min",
+  "questComeback": "Zagraj {mins} min w grę, w którą nie grano od {days} dni",
+  "questNewGame": "Zagraj {mins} min w grę, w którą jeszcze nie grano"
+}

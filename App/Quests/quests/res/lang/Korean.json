@@ -1,0 +1,23 @@
+{
+  "title": "퀘스트",
+  "noQuest": "사용 가능한 퀘스트 없음",
+  "questComplete": "퀘스트 완료",
+  "start": "시작",
+  "another": "다른 퀘스트",
+  "back": "뒤로",
+  "promptHint": "A: 시작  X: 다른 퀘스트  B: 뒤로",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "완료",
+  "minLeft": "{mins}분 남음",
+  "gameLeft": "게임 {count}개 남음",
+  "gamesLeft": "게임 {count}개 남음",
+  "systemLeft": "시스템 {count}개 남음",
+  "systemsLeft": "시스템 {count}개 남음",
+  "questPlayTime": "아무 게임이나 {mins}분 플레이",
+  "questSystemTime": "{system} {mins}분 플레이",
+  "questGameTime": "{title} {mins}분 플레이",
+  "questVariety": "게임 {count}개를 각 {mins}분씩 플레이",
+  "questSampler": "시스템 {count}개를 각 {mins}분씩 플레이",
+  "questComeback": "{days}일간 안 한 게임을 {mins}분 플레이",
+  "questNewGame": "한 번도 안 한 게임을 {mins}분 플레이"
+}

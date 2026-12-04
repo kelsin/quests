@@ -1,0 +1,23 @@
+{
+  "title": "क्वेस्ट",
+  "noQuest": "कोई क्वेस्ट उपलब्ध नहीं",
+  "questComplete": "क्वेस्ट पूरा हुआ",
+  "start": "शुरू करें",
+  "another": "दूसरा",
+  "back": "वापस",
+  "promptHint": "A: शुरू करें  X: दूसरा  B: वापस",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "हो गया",
+  "minLeft": "{mins} मिनट बाकी",
+  "gameLeft": "{count} गेम बाकी",
+  "gamesLeft": "{count} गेम बाकी",
+  "systemLeft": "{count} सिस्टम बाकी",
+  "systemsLeft": "{count} सिस्टम बाकी",
+  "questPlayTime": "कोई भी गेम {mins} मिनट खेलें",
+  "questSystemTime": "{system} {mins} मिनट खेलें",
+  "questGameTime": "{title} {mins} मिनट खेलें",
+  "questVariety": "{count} गेम खेलें, हर एक {mins} मिनट",
+  "questSampler": "{count} सिस्टम खेलें, हर एक {mins} मिनट",
+  "questComeback": "{days} दिन से न खेला गया गेम {mins} मिनट खेलें",
+  "questNewGame": "कभी न खेला गया गेम {mins} मिनट खेलें"
+}

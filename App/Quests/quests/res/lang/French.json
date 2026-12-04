@@ -1,0 +1,23 @@
+{
+  "title": "Quêtes",
+  "noQuest": "Aucune quête disponible",
+  "questComplete": "Quête terminée",
+  "start": "Démarrer",
+  "another": "Autre",
+  "back": "Retour",
+  "promptHint": "A : Démarrer  X : Autre  B : Retour",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Terminé",
+  "minLeft": "Il reste {mins} min",
+  "gameLeft": "Il reste {count} jeu",
+  "gamesLeft": "Il reste {count} jeux",
+  "systemLeft": "Il reste {count} système",
+  "systemsLeft": "Il reste {count} systèmes",
+  "questPlayTime": "Jouez à n'importe quel jeu {mins} min",
+  "questSystemTime": "Jouez {mins} min sur {system}",
+  "questGameTime": "Jouez à {title} {mins} min",
+  "questVariety": "Jouez à {count} jeux, {mins} min chacun",
+  "questSampler": "Jouez à {count} systèmes, {mins} min chacun",
+  "questComeback": "Jouez {mins} min à un jeu délaissé depuis {days} jours",
+  "questNewGame": "Jouez {mins} min à un jeu jamais lancé"
+}

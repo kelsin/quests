@@ -1,0 +1,23 @@
+{
+  "title": "Mga Quest",
+  "noQuest": "Walang available na quest",
+  "questComplete": "Tapos na ang quest",
+  "start": "Simulan",
+  "another": "Iba pa",
+  "back": "Bumalik",
+  "promptHint": "A: Simulan  X: Iba pa  B: Bumalik",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Tapos na",
+  "minLeft": "{mins} min na lang",
+  "gameLeft": "{count} laro na lang",
+  "gamesLeft": "{count} laro na lang",
+  "systemLeft": "{count} sistema na lang",
+  "systemsLeft": "{count} sistema na lang",
+  "questPlayTime": "Maglaro ng kahit anong laro nang {mins} min",
+  "questSystemTime": "Maglaro ng {system} nang {mins} min",
+  "questGameTime": "Laruin ang {title} nang {mins} min",
+  "questVariety": "Maglaro ng {count} laro, {mins} min bawat isa",
+  "questSampler": "Maglaro ng {count} sistema, {mins} min bawat isa",
+  "questComeback": "Maglaro ng larong hindi mo nalaro sa loob ng {days} araw nang {mins} min",
+  "questNewGame": "Maglaro ng larong hindi mo pa nalalaro nang {mins} min"
+}

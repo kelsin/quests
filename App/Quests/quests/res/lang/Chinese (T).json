@@ -1,0 +1,23 @@
+{
+  "title": "任務",
+  "noQuest": "暫無任務",
+  "questComplete": "任務完成",
+  "start": "開始",
+  "another": "換一個",
+  "back": "返回",
+  "promptHint": "A: 開始  X: 換一個  B: 返回",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "完成",
+  "minLeft": "剩餘 {mins} 分鐘",
+  "gameLeft": "還剩 {count} 個遊戲",
+  "gamesLeft": "還剩 {count} 個遊戲",
+  "systemLeft": "還剩 {count} 個系統",
+  "systemsLeft": "還剩 {count} 個系統",
+  "questPlayTime": "任意遊戲玩 {mins} 分鐘",
+  "questSystemTime": "玩 {system} {mins} 分鐘",
+  "questGameTime": "玩 {title} {mins} 分鐘",
+  "questVariety": "玩 {count} 個遊戲，每個 {mins} 分鐘",
+  "questSampler": "玩 {count} 個系統，每個 {mins} 分鐘",
+  "questComeback": "玩一個 {days} 天沒玩過的遊戲 {mins} 分鐘",
+  "questNewGame": "玩一個從未玩過的遊戲 {mins} 分鐘"
+}

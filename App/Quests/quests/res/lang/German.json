@@ -1,0 +1,23 @@
+{
+  "title": "Aufgaben",
+  "noQuest": "Keine Aufgabe verfügbar",
+  "questComplete": "Aufgabe erledigt",
+  "start": "Starten",
+  "another": "Andere",
+  "back": "Zurück",
+  "promptHint": "A: Starten  X: Andere  B: Zurück",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Fertig",
+  "minLeft": "Noch {mins} Min.",
+  "gameLeft": "Noch {count} Spiel",
+  "gamesLeft": "Noch {count} Spiele",
+  "systemLeft": "Noch {count} System",
+  "systemsLeft": "Noch {count} Systeme",
+  "questPlayTime": "Spiele ein beliebiges Spiel {mins} Min.",
+  "questSystemTime": "Spiele {system} {mins} Min.",
+  "questGameTime": "Spiele {title} {mins} Min.",
+  "questVariety": "Spiele {count} Spiele, je {mins} Min.",
+  "questSampler": "Spiele {count} Systeme, je {mins} Min.",
+  "questComeback": "Spiele {mins} Min. ein Spiel, das du {days} Tage nicht gespielt hast",
+  "questNewGame": "Spiele {mins} Min. ein Spiel, das du noch nie gespielt hast"
+}

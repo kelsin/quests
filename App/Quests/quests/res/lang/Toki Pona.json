@@ -1,0 +1,23 @@
+{
+  "title": "tenpo pali",
+  "noQuest": "tenpo pali li lon ala",
+  "questComplete": "tenpo pali li pini",
+  "start": "open",
+  "another": "ante",
+  "back": "tawa monsi",
+  "promptHint": "A: open  X: ante  B: tawa monsi",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "pini",
+  "minLeft": "tenpo mun {mins} li lon",
+  "gameLeft": "musi {count} li lon",
+  "gamesLeft": "musi {count} li lon",
+  "systemLeft": "ilo musi {count} li lon",
+  "systemsLeft": "ilo musi {count} li lon",
+  "questPlayTime": "o musi e musi ale lon tenpo {mins}",
+  "questSystemTime": "o musi e {system} lon tenpo {mins}",
+  "questGameTime": "o musi e {title} lon tenpo {mins}",
+  "questVariety": "o musi e musi {count}, tenpo {mins} lon musi ale",
+  "questSampler": "o musi e ilo musi {count}, tenpo {mins} lon ilo ale",
+  "questComeback": "o musi e musi pi musi ala lon tenpo suno {days}, lon tenpo {mins}",
+  "questNewGame": "o musi e musi sin lon tenpo {mins}"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "ภารกิจ",
+  "noQuest": "ไม่มีภารกิจ",
+  "questComplete": "ภารกิจสำเร็จ",
+  "start": "เริ่ม",
+  "another": "อันอื่น",
+  "back": "กลับ",
+  "promptHint": "A: เริ่ม  X: อันอื่น  B: กลับ",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "เสร็จสิ้น",
+  "minLeft": "เหลือ {mins} นาที",
+  "gameLeft": "เหลืออีก {count} เกม",
+  "gamesLeft": "เหลืออีก {count} เกม",
+  "systemLeft": "เหลืออีก {count} ระบบ",
+  "systemsLeft": "เหลืออีก {count} ระบบ",
+  "questPlayTime": "เล่นเกมใดก็ได้ {mins} นาที",
+  "questSystemTime": "เล่น {system} {mins} นาที",
+  "questGameTime": "เล่น {title} {mins} นาที",
+  "questVariety": "เล่น {count} เกม เกมละ {mins} นาที",
+  "questSampler": "เล่น {count} ระบบ ระบบละ {mins} นาที",
+  "questComeback": "เล่นเกมที่ไม่ได้เล่นมา {days} วัน {mins} นาที",
+  "questNewGame": "เล่นเกมที่ไม่เคยเล่น {mins} นาที"
+}

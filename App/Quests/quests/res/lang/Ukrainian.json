@@ -1,0 +1,23 @@
+{
+  "title": "Завдання",
+  "noQuest": "Немає доступних завдань",
+  "questComplete": "Завдання виконано",
+  "start": "Почати",
+  "another": "Інше",
+  "back": "Назад",
+  "promptHint": "A: Почати  X: Інше  B: Назад",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Готово",
+  "minLeft": "Залишилось: {mins} хв",
+  "gameLeft": "Ігор залишилось: {count}",
+  "gamesLeft": "Ігор залишилось: {count}",
+  "systemLeft": "Систем залишилось: {count}",
+  "systemsLeft": "Систем залишилось: {count}",
+  "questPlayTime": "Грайте в будь-яку гру {mins} хв",
+  "questSystemTime": "Грайте в {system} {mins} хв",
+  "questGameTime": "Грайте в {title} {mins} хв",
+  "questVariety": "Зіграйте в {count} ігор по {mins} хв",
+  "questSampler": "Зіграйте на {count} системах по {mins} хв",
+  "questComeback": "Грайте {mins} хв у гру, у яку не грали {days} дн.",
+  "questNewGame": "Грайте {mins} хв у гру, у яку ще не грали"
+}

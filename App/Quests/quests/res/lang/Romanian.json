@@ -1,0 +1,23 @@
+{
+  "title": "Misiuni",
+  "noQuest": "Nicio misiune disponibilă",
+  "questComplete": "Misiune îndeplinită",
+  "start": "Start",
+  "another": "Alta",
+  "back": "Înapoi",
+  "promptHint": "A: Start  X: Alta  B: Înapoi",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Gata",
+  "minLeft": "Mai sunt {mins} min",
+  "gameLeft": "Mai este {count} joc",
+  "gamesLeft": "Mai sunt {count} jocuri",
+  "systemLeft": "Mai este {count} sistem",
+  "systemsLeft": "Mai sunt {count} sisteme",
+  "questPlayTime": "Joacă orice joc {mins} min",
+  "questSystemTime": "Joacă {system} {mins} min",
+  "questGameTime": "Joacă {title} {mins} min",
+  "questVariety": "Joacă {count} jocuri, câte {mins} min",
+  "questSampler": "Joacă {count} sisteme, câte {mins} min",
+  "questComeback": "Joacă {mins} min un joc pe care nu l-ai jucat de {days} zile",
+  "questNewGame": "Joacă {mins} min un joc pe care nu l-ai mai jucat"
+}

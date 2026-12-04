@@ -1,0 +1,23 @@
+{
+  "title": "Missions",
+  "noQuest": "No hi ha cap missió",
+  "questComplete": "Missió completada",
+  "start": "Comença",
+  "another": "Una altra",
+  "back": "Enrere",
+  "promptHint": "A: Comença  X: Una altra  B: Enrere",
+  "promptDesc": "{system}  |  {hint}",
+  "done": "Fet",
+  "minLeft": "Queden {mins} min",
+  "gameLeft": "Queda {count} joc",
+  "gamesLeft": "Queden {count} jocs",
+  "systemLeft": "Queda {count} sistema",
+  "systemsLeft": "Queden {count} sistemes",
+  "questPlayTime": "Juga a qualsevol joc {mins} min",
+  "questSystemTime": "Juga {mins} min a {system}",
+  "questGameTime": "Juga a {title} {mins} min",
+  "questVariety": "Juga a {count} jocs, {mins} min cadascun",
+  "questSampler": "Juga a {count} sistemes, {mins} min cadascun",
+  "questComeback": "Juga {mins} min a un joc que fa {days} dies que no toques",
+  "questNewGame": "Juga {mins} min a un joc que no has jugat mai"
+}
