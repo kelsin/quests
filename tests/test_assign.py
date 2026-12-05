@@ -1,7 +1,9 @@
 import random
 
+import pytest
+
 from quests.core.activity import Interval
-from quests.core.assign import assign
+from quests.core.assign import assign, choices
 from quests.core.model import SLOTS, Game, Quest
 
 NOW = 10_000_000
@@ -96,3 +98,35 @@ def test_bonus_eligibility_scales():
     q = run("bonus", cat, ivs)
     assert q is not None
     assert time.perf_counter() - t < 1.0
+
+
+def ch(slot, catalog, previous=None):
+    return choices(slot, catalog, [], frozenset(), NOW, previous)
+
+
+def test_choices_system_time_lists_systems_with_five_games():
+    cat = games(5) + games(1, "SFC", "Super Nintendo")
+    assert ch("system_time", cat) == ["GBA"]
+
+
+def test_choices_avoid_previous_game():
+    cat = games(2)
+    prev = Quest(type="game_time", assigned_at=1, game=cat[0].game)
+    assert ch("game_time", cat, prev) == [cat[1].game]
+
+
+def test_choices_single_game_keeps_previous():
+    cat = games(1)
+    prev = Quest(type="game_time", assigned_at=1, game=cat[0].game)
+    assert ch("game_time", cat, prev) == [cat[0].game]
+
+
+def test_choices_empty_catalog_is_empty():
+    for slot in SLOTS:
+        assert ch(slot, []) == []
+
+
+def test_choices_play_time_and_unknown_slot():
+    assert ch("play_time", games(1)) == ["play_time"]
+    with pytest.raises(ValueError):
+        ch("nope", games(1))

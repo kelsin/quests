@@ -3,14 +3,14 @@
 import random
 
 from .activity import Interval
-from .model import BONUS_TYPES, MIN_SYSTEM_GAMES, Game, Quest, game_id
+from .model import BONUS_TYPES, MIN_SYSTEM_GAMES, SLOTS, Game, Quest, game_id
 from .progress import History
 
 
-def _pick(rng: random.Random, options: list, previous_value, key=lambda x: x):
-    """Random choice from options, avoiding previous_value when another exists."""
-    others = [o for o in options if key(o) != previous_value]
-    return rng.choice(others or options)
+def _avoiding(options: list, previous_value) -> list:
+    """options without previous_value, unless that leaves nothing."""
+    others = [o for o in options if o != previous_value]
+    return others or options
 
 
 def _game_quest(qtype: str, g: Game, now: int, **kw) -> Quest:
@@ -20,8 +20,8 @@ def _game_quest(qtype: str, g: Game, now: int, **kw) -> Quest:
     )
 
 
-def _bonus_type(catalog, intervals, recents, now, rng, previous):
-    prior = _prior(intervals, recents)
+def _eligible_bonus(catalog, intervals, recents, now) -> list:
+    prior_ = prior(intervals, recents)
     hist = History(intervals, now)
     eligible = []
     for t in BONUS_TYPES:
@@ -32,17 +32,44 @@ def _bonus_type(catalog, intervals, recents, now, rng, previous):
         elif t == "comeback":
             ok = any(hist.comeback_eligible(g.game) for g in catalog)
         else:
-            ok = any(hist.never_played_before(g.game, prior) for g in catalog)
+            ok = any(hist.never_played_before(g.game, prior_) for g in catalog)
         if ok:
             eligible.append(t)
-    if not eligible:
-        return None, prior
-    return _pick(rng, eligible, previous.type if previous else None), prior
+    return eligible
 
 
-def _prior(intervals, recents) -> frozenset:
+def prior(intervals, recents) -> frozenset:
     logged = {game_id(i.app) for i in intervals}
     return frozenset(r for r in (game_id(x) or x for x in recents) if r not in logged)
+
+
+def choices(
+    slot: str,
+    catalog: "list[Game]",
+    intervals: "list[Interval]",
+    recents: "frozenset[str]",
+    now: int,
+    previous: "Quest | None" = None,
+) -> "list[str]":
+    """The values assign() picks from, after the avoid-previous filter."""
+    if slot not in SLOTS:
+        raise ValueError(f"unknown slot: {slot!r}")
+    if not catalog:
+        return []
+    catalog = sorted(catalog)
+    if slot == "play_time":
+        return ["play_time"]
+    if slot == "system_time":
+        counts: dict = {}
+        for g in catalog:
+            counts[g.system] = counts.get(g.system, 0) + 1
+        systems = sorted(s for s, n in counts.items() if n >= MIN_SYSTEM_GAMES)
+        return _avoiding(systems, previous.system if previous else None)
+    if slot == "game_time":
+        return _avoiding([g.game for g in catalog], previous.game if previous else None)
+    return _avoiding(
+        _eligible_bonus(catalog, intervals, recents, now), previous.type if previous else None
+    )
 
 
 def assign(
@@ -54,30 +81,20 @@ def assign(
     rng: random.Random,
     previous: "Quest | None" = None,
 ) -> "Quest | None":
-    if not catalog:
+    opts = choices(slot, catalog, intervals, recents, now, previous)
+    if not opts:
         return None
-    catalog = sorted(catalog)
+    pick = rng.choice(opts)
     if slot == "play_time":
         return Quest(type="play_time", assigned_at=now)
+    catalog = sorted(catalog)
     if slot == "system_time":
-        by_system: dict = {}
-        for g in catalog:
-            by_system.setdefault(g.system, []).append(g)
-        systems = sorted(s for s, gs in by_system.items() if len(gs) >= MIN_SYSTEM_GAMES)
-        if not systems:
-            return None
-        s = _pick(rng, systems, previous.system if previous else None)
-        return Quest(
-            type="system_time", assigned_at=now, system=s, system_label=by_system[s][0].system_label
-        )
+        label = next(g.system_label for g in catalog if g.system == pick)
+        return Quest(type="system_time", assigned_at=now, system=pick, system_label=label)
     if slot == "game_time":
-        g = _pick(rng, catalog, previous.game if previous else None, key=lambda x: x.game)
-        return _game_quest("game_time", g, now)
-    if slot == "bonus":
-        qtype, prior = _bonus_type(catalog, intervals, recents, now, rng, previous)
-        if qtype is None:
-            return None
-        if qtype == "new_game":
-            return Quest(type=qtype, assigned_at=now, prior_recents=tuple(sorted(prior)))
-        return Quest(type=qtype, assigned_at=now)
-    raise ValueError(f"unknown slot: {slot!r}")
+        return _game_quest("game_time", next(g for g in catalog if g.game == pick), now)
+    if pick == "new_game":
+        return Quest(
+            type=pick, assigned_at=now, prior_recents=tuple(sorted(prior(intervals, recents)))
+        )
+    return Quest(type=pick, assigned_at=now)
