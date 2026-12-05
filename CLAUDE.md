@@ -34,6 +34,17 @@ and spruce file paths: `docs/spruce-notes.md`.
 - Commit messages and PR titles are conventional commits (`feat:`, `fix:`, ...): release-please
   builds versions and the changelog from them. Never hand-edit `version.txt` or `CHANGELOG.md`.
 
+## Android
+
+`android/` is a separate, self-contained Gradle project (Kotlin, Compose); nothing in `App/Quests`
+imports from it or the reverse. Its `core` package is plain Kotlin (no `android.*`/`androidx.*`
+imports) and implements `rules/`; CI greps for violations.
+
+```sh
+source android/scripts/env.sh                 # JDK 17 + Android SDK, this shell only
+cd android && ./gradlew testDebugUnitTest
+```
+
 ## Commands
 
 ```sh

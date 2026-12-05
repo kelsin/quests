@@ -105,6 +105,7 @@ App/Quests/              the app, copied to the SD card
   quests/ui/             PyUI screens and game library (imports PyUI)
   quests/core/           PyUI-free logic (activity reader, quest rules, state)
 rules/                   quest rules: RULES.md, rules.json constants, conformance cases/
+android/                  separate Gradle project: Kotlin/Compose Android port
 scripts/                 dev.sh, make-sdcard.sh, smoke.py, render_icon.py, gen_rules.py
 tests/                   pytest for quests/core and the app folder
 .github/workflows/       ci.yml, spruce-dev.yml
