@@ -1,0 +1,66 @@
+{
+ "cases": [
+  {
+   "name": "fold_psp_folder",
+   "kind": "fold_id",
+   "input": "Roms/PSP/Games/Foo/EBOOT.PBP",
+   "launch_files": {
+    "PSP": "EBOOT.PBP",
+    "EASYRPG": "RPG_RT.ldb",
+    "COCO": "xroar"
+   },
+   "expect": "Roms/PSP/Games/Foo"
+  },
+  {
+   "name": "fold_nested_easyrpg",
+   "kind": "fold_id",
+   "input": "Roms/EASYRPG/A/B/Game/RPG_RT.ldb",
+   "launch_files": {
+    "PSP": "EBOOT.PBP",
+    "EASYRPG": "RPG_RT.ldb",
+    "COCO": "xroar"
+   },
+   "expect": "Roms/EASYRPG/A/B/Game"
+  },
+  {
+   "name": "fold_direct_child_untouched",
+   "kind": "fold_id",
+   "input": "Roms/PSP/EBOOT.PBP",
+   "launch_files": {
+    "PSP": "EBOOT.PBP",
+    "EASYRPG": "RPG_RT.ldb",
+    "COCO": "xroar"
+   },
+   "expect": "Roms/PSP/EBOOT.PBP"
+  },
+  {
+   "name": "fold_other_system_untouched",
+   "kind": "fold_id",
+   "input": "Roms/GBA/Foo/EBOOT.PBP",
+   "launch_files": {
+    "PSP": "EBOOT.PBP",
+    "EASYRPG": "RPG_RT.ldb",
+    "COCO": "xroar"
+   },
+   "expect": "Roms/GBA/Foo/EBOOT.PBP"
+  },
+  {
+   "name": "fold_plain_rom_untouched",
+   "kind": "fold_id",
+   "input": "Roms/GBA/a.gba",
+   "launch_files": {
+    "PSP": "EBOOT.PBP",
+    "EASYRPG": "RPG_RT.ldb",
+    "COCO": "xroar"
+   },
+   "expect": "Roms/GBA/a.gba"
+  },
+  {
+   "name": "fold_empty_table_noop",
+   "kind": "fold_id",
+   "input": "Roms/PSP/Games/Foo/EBOOT.PBP",
+   "launch_files": {},
+   "expect": "Roms/PSP/Games/Foo/EBOOT.PBP"
+  }
+ ]
+}

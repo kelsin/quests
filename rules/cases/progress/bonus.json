@@ -1,0 +1,370 @@
+{
+ "cases": [
+  {
+   "name": "variety_needs_600_each",
+   "quest": {
+    "type": "variety",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GB/c.gb",
+     9000100,
+     9000699
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": null,
+    "remaining_count": 1,
+    "credited": {
+     "Roms/GBA/a.gba": 600,
+     "Roms/GBA/b.gba": 600,
+     "Roms/GB/c.gb": 599
+    }
+   }
+  },
+  {
+   "name": "variety_done",
+   "quest": {
+    "type": "variety",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GB/c.gb",
+     9000100,
+     9000700
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": null,
+    "remaining_count": 0,
+    "credited": {
+     "Roms/GBA/a.gba": 600,
+     "Roms/GBA/b.gba": 600,
+     "Roms/GB/c.gb": 600
+    }
+   }
+  },
+  {
+   "name": "sampler_counts_systems",
+   "quest": {
+    "type": "sampler",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GB/c.gb",
+     9000100,
+     9000700
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": null,
+    "remaining_count": 1,
+    "credited": {
+     "Roms/GBA/a.gba": 600,
+     "Roms/GBA/b.gba": 600,
+     "Roms/GB/c.gb": 600
+    }
+   }
+  },
+  {
+   "name": "sampler_done",
+   "quest": {
+    "type": "sampler",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GB/c.gb",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/NES/d.nes",
+     9000100,
+     9000700
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": null,
+    "remaining_count": 0,
+    "credited": {
+     "Roms/GBA/a.gba": 600,
+     "Roms/GB/c.gb": 600,
+     "Roms/NES/d.nes": 600
+    }
+   }
+  },
+  {
+   "name": "comeback_needs_30_day_absence",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     5544000,
+     6321600
+    ],
+    [
+     "Roms/GBA/b.gba",
+     5544000,
+     6494400
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001300
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 1200
+    }
+   }
+  },
+  {
+   "name": "comeback_latest_pre_assignment_stop_counts",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     5544000,
+     6321600
+    ],
+    [
+     "Roms/GBA/a.gba",
+     8136000,
+     8222400
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null,
+    "credited": {}
+   }
+  },
+  {
+   "name": "comeback_exactly_30_days_eligible",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     6321600,
+     6408000
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 1200
+    }
+   }
+  },
+  {
+   "name": "comeback_just_under_30_days_not_eligible",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     6321600,
+     6408001
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null,
+    "credited": {}
+   }
+  },
+  {
+   "name": "comeback_single_game_threshold",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     5544000,
+     5544060
+    ],
+    [
+     "Roms/GBA/b.gba",
+     5544000,
+     5544060
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000800
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9000800
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 500,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 700,
+     "Roms/GBA/b.gba": 700
+    }
+   }
+  },
+  {
+   "name": "new_game_excludes_logged_and_prior_recents",
+   "quest": {
+    "type": "new_game",
+    "assigned_at": 9000000,
+    "prior_recents": [
+     "Roms/GB/c.gb"
+    ]
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     8999500,
+     8999900
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001300
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9001300
+    ],
+    [
+     "Roms/GB/c.gb",
+     9000100,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/b.gba": 1200
+    }
+   }
+  },
+  {
+   "name": "new_game_done",
+   "quest": {
+    "type": "new_game",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/b.gba": 1200
+    }
+   }
+  }
+ ]
+}

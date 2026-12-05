@@ -1,0 +1,52 @@
+{
+ "cases": [
+  {
+   "name": "empty_catalog_play_time",
+   "slot": "play_time",
+   "catalog": [],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": []
+   }
+  },
+  {
+   "name": "empty_catalog_system_time",
+   "slot": "system_time",
+   "catalog": [],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": []
+   }
+  },
+  {
+   "name": "empty_catalog_game_time",
+   "slot": "game_time",
+   "catalog": [],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": []
+   }
+  },
+  {
+   "name": "empty_catalog_bonus",
+   "slot": "bonus",
+   "catalog": [],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": []
+   }
+  }
+ ]
+}

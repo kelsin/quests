@@ -1,0 +1,40 @@
+{
+ "cases": [
+  {
+   "name": "game_id_absolute",
+   "kind": "game_id",
+   "input": "/mnt/SDCARD/Roms/GBA/Sub/x.gba",
+   "expect": "Roms/GBA/Sub/x.gba"
+  },
+  {
+   "name": "game_id_relative",
+   "kind": "game_id",
+   "input": "Roms/GBA/a.gba",
+   "expect": "Roms/GBA/a.gba"
+  },
+  {
+   "name": "game_id_last_roms_wins",
+   "kind": "game_id",
+   "input": "/mnt/SDCARD/Roms/PORTS/Roms/x",
+   "expect": "Roms/x"
+  },
+  {
+   "name": "game_id_myroms_not_matched",
+   "kind": "game_id",
+   "input": "MyRoms/GBA/a.gba",
+   "expect": null
+  },
+  {
+   "name": "game_id_inner_myroms_kept",
+   "kind": "game_id",
+   "input": "/mnt/SDCARD/Roms/PORTS/MyRoms/x",
+   "expect": "Roms/PORTS/MyRoms/x"
+  },
+  {
+   "name": "game_id_non_rom_app",
+   "kind": "game_id",
+   "input": "PyUI",
+   "expect": null
+  }
+ ]
+}

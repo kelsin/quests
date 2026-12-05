@@ -1,0 +1,380 @@
+{
+ "cases": [
+  {
+   "name": "play_time",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": 1080,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questPlayTime",
+     "args": {
+      "mins": 30
+     }
+    },
+    "status": {
+     "key": "minLeft",
+     "args": {
+      "mins": 18
+     }
+    }
+   }
+  },
+  {
+   "name": "play_time_rounds_up",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": 61,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questPlayTime",
+     "args": {
+      "mins": 30
+     }
+    },
+    "status": {
+     "key": "minLeft",
+     "args": {
+      "mins": 2
+     }
+    }
+   }
+  },
+  {
+   "name": "play_time_exact_minute",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": 60,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questPlayTime",
+     "args": {
+      "mins": 30
+     }
+    },
+    "status": {
+     "key": "minLeft",
+     "args": {
+      "mins": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "system_time",
+   "quest": {
+    "type": "system_time",
+    "assigned_at": 9000000,
+    "system": "GBA",
+    "system_label": "Game Boy Advance"
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questSystemTime",
+     "args": {
+      "mins": 20,
+      "system": "Game Boy Advance"
+     }
+    },
+    "status": {
+     "key": "minLeft",
+     "args": {
+      "mins": 20
+     }
+    }
+   }
+  },
+  {
+   "name": "system_time_label_falls_back_to_system",
+   "quest": {
+    "type": "system_time",
+    "assigned_at": 9000000,
+    "system": "GBA"
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questSystemTime",
+     "args": {
+      "mins": 20,
+      "system": "GBA"
+     }
+    },
+    "status": {
+     "key": "minLeft",
+     "args": {
+      "mins": 20
+     }
+    }
+   }
+  },
+  {
+   "name": "game_time",
+   "quest": {
+    "type": "game_time",
+    "assigned_at": 9000000,
+    "game": "Roms/GBA/a.gba",
+    "title": "Kirby"
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": 600,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questGameTime",
+     "args": {
+      "title": "Kirby",
+      "mins": 10
+     }
+    },
+    "status": {
+     "key": "minLeft",
+     "args": {
+      "mins": 10
+     }
+    }
+   }
+  },
+  {
+   "name": "variety",
+   "quest": {
+    "type": "variety",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": null,
+    "remaining_count": 2
+   },
+   "expect": {
+    "title": {
+     "key": "questVariety",
+     "args": {
+      "count": 3,
+      "mins": 10
+     }
+    },
+    "status": {
+     "key": "gamesLeft",
+     "args": {
+      "count": 2
+     }
+    }
+   }
+  },
+  {
+   "name": "variety_plural",
+   "quest": {
+    "type": "variety",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": null,
+    "remaining_count": 3
+   },
+   "expect": {
+    "title": {
+     "key": "questVariety",
+     "args": {
+      "count": 3,
+      "mins": 10
+     }
+    },
+    "status": {
+     "key": "gamesLeft",
+     "args": {
+      "count": 3
+     }
+    }
+   }
+  },
+  {
+   "name": "variety_singular",
+   "quest": {
+    "type": "variety",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": null,
+    "remaining_count": 1
+   },
+   "expect": {
+    "title": {
+     "key": "questVariety",
+     "args": {
+      "count": 3,
+      "mins": 10
+     }
+    },
+    "status": {
+     "key": "gameLeft",
+     "args": {
+      "count": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "sampler",
+   "quest": {
+    "type": "sampler",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": null,
+    "remaining_count": 2
+   },
+   "expect": {
+    "title": {
+     "key": "questSampler",
+     "args": {
+      "count": 3,
+      "mins": 10
+     }
+    },
+    "status": {
+     "key": "systemsLeft",
+     "args": {
+      "count": 2
+     }
+    }
+   }
+  },
+  {
+   "name": "sampler_singular",
+   "quest": {
+    "type": "sampler",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": null,
+    "remaining_count": 1
+   },
+   "expect": {
+    "title": {
+     "key": "questSampler",
+     "args": {
+      "count": 3,
+      "mins": 10
+     }
+    },
+    "status": {
+     "key": "systemLeft",
+     "args": {
+      "count": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "comeback",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questComeback",
+     "args": {
+      "days": 30,
+      "mins": 20
+     }
+    },
+    "status": {
+     "key": "minLeft",
+     "args": {
+      "mins": 20
+     }
+    }
+   }
+  },
+  {
+   "name": "new_game",
+   "quest": {
+    "type": "new_game",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questNewGame",
+     "args": {
+      "mins": 20
+     }
+    },
+    "status": {
+     "key": "minLeft",
+     "args": {
+      "mins": 20
+     }
+    }
+   }
+  },
+  {
+   "name": "done",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "progress": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null
+   },
+   "expect": {
+    "title": {
+     "key": "questPlayTime",
+     "args": {
+      "mins": 30
+     }
+    },
+    "status": {
+     "key": "done",
+     "args": {}
+    }
+   }
+  }
+ ]
+}

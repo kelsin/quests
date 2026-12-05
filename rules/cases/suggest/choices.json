@@ -1,0 +1,673 @@
+{
+ "cases": [
+  {
+   "name": "game_time_single_candidate",
+   "quest": {
+    "type": "game_time",
+    "assigned_at": 9000000,
+    "game": "Roms/GBA/b.gba"
+   },
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/GBA/b.gba"
+    ]
+   }
+  },
+  {
+   "name": "play_time_no_play_all_candidates",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/GB/c.gb",
+     "Roms/GBA/a.gba",
+     "Roms/GBA/b.gba",
+     "Roms/NES/d.nes"
+    ]
+   }
+  },
+  {
+   "name": "in_progress_preferred",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000200
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9001000,
+     9001500
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": "Roms/GBA/b.gba",
+    "candidates": [
+     "Roms/GB/c.gb",
+     "Roms/GBA/a.gba",
+     "Roms/GBA/b.gba",
+     "Roms/NES/d.nes"
+    ]
+   }
+  },
+  {
+   "name": "in_progress_tie_breaks_on_recent",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9005000,
+     9005300
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9000400
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": "Roms/GBA/a.gba",
+    "candidates": [
+     "Roms/GB/c.gb",
+     "Roms/GBA/a.gba",
+     "Roms/GBA/b.gba",
+     "Roms/NES/d.nes"
+    ]
+   }
+  },
+  {
+   "name": "in_progress_missing_from_catalog_falls_back",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/gone.gba",
+     9000100,
+     9000600
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/GBA/a.gba",
+     "Roms/GBA/b.gba"
+    ]
+   }
+  },
+  {
+   "name": "variety_prefers_partial_game",
+   "quest": {
+    "type": "variety",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000200
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9001000,
+     9001400
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": "Roms/GBA/b.gba",
+    "candidates": [
+     "Roms/GB/c.gb",
+     "Roms/GBA/a.gba",
+     "Roms/GBA/b.gba",
+     "Roms/NES/d.nes"
+    ]
+   }
+  },
+  {
+   "name": "variety_skips_completed_games",
+   "quest": {
+    "type": "variety",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000800
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/GB/c.gb"
+    ]
+   }
+  },
+  {
+   "name": "sampler_skips_done_systems",
+   "quest": {
+    "type": "sampler",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000800
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9001000,
+     9001100
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/GB/c.gb",
+     "Roms/NES/d.nes"
+    ]
+   }
+  },
+  {
+   "name": "sampler_partial_other_system_in_progress",
+   "quest": {
+    "type": "sampler",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000800
+    ],
+    [
+     "Roms/GB/c.gb",
+     9001000,
+     9001050
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": "Roms/GB/c.gb",
+    "candidates": [
+     "Roms/GB/c.gb",
+     "Roms/NES/d.nes"
+    ]
+   }
+  },
+  {
+   "name": "new_game_only_unplayed",
+   "quest": {
+    "type": "new_game",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     8999000,
+     8999500
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/GBA/b.gba"
+    ]
+   }
+  },
+  {
+   "name": "comeback_only_eligible",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     5544000,
+     5544100
+    ],
+    [
+     "Roms/GBA/b.gba",
+     8913600,
+     8913700
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/GBA/a.gba"
+    ]
+   }
+  },
+  {
+   "name": "exclude_respected",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [
+    "Roms/GBA/a.gba",
+    "Roms/GBA/b.gba",
+    "Roms/GB/c.gb"
+   ],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/NES/d.nes"
+    ]
+   }
+  },
+  {
+   "name": "exclude_in_progress_game",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000600
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [
+    "Roms/GBA/a.gba"
+   ],
+   "expect": {
+    "in_progress": null,
+    "candidates": [
+     "Roms/GB/c.gb",
+     "Roms/GBA/b.gba",
+     "Roms/NES/d.nes"
+    ]
+   }
+  },
+  {
+   "name": "exclude_everything",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/a.gba",
+     "GBA",
+     "Roms/GBA/a.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GBA/b.gba",
+     "GBA",
+     "Roms/GBA/b.gba",
+     "GBA"
+    ],
+    [
+     "Roms/GB/c.gb",
+     "GB",
+     "Roms/GB/c.gb",
+     "GB"
+    ],
+    [
+     "Roms/NES/d.nes",
+     "NES",
+     "Roms/NES/d.nes",
+     "NES"
+    ]
+   ],
+   "now": 10000000,
+   "exclude": [
+    "Roms/GBA/a.gba",
+    "Roms/GBA/b.gba",
+    "Roms/GB/c.gb",
+    "Roms/NES/d.nes"
+   ],
+   "expect": {
+    "in_progress": null,
+    "candidates": []
+   }
+  }
+ ]
+}
