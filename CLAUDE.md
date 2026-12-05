@@ -1,4 +1,4 @@
-# spruce-quests
+# quests
 
 Native PyUI app "Quests" for spruceOS handhelds: assigns quests and completes them from
 on-device play data. Background

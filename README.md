@@ -1,7 +1,7 @@
-# spruce-quests
+# quests
 
-[![CI](https://github.com/kelsin/spruce-quests/actions/workflows/ci.yml/badge.svg)](https://github.com/kelsin/spruce-quests/actions/workflows/ci.yml)
-[![spruce Development smoke](https://github.com/kelsin/spruce-quests/actions/workflows/spruce-dev.yml/badge.svg)](https://github.com/kelsin/spruce-quests/actions/workflows/spruce-dev.yml)
+[![CI](https://github.com/kelsin/quests/actions/workflows/ci.yml/badge.svg)](https://github.com/kelsin/quests/actions/workflows/ci.yml)
+[![spruce Development smoke](https://github.com/kelsin/quests/actions/workflows/spruce-dev.yml/badge.svg)](https://github.com/kelsin/quests/actions/workflows/spruce-dev.yml)
 
 "Quests" is an app for [spruceOS](https://github.com/spruceUI/spruceOS) handhelds. It gives you
 four quests at a time and marks them done from on-device play data. It is a native PyUI app
@@ -38,7 +38,7 @@ The launch path is untested on real hardware.
 Copy the `App/Quests` folder to the `App/` folder of the SD card, so it ends up as
 `/mnt/SDCARD/App/Quests`. spruce updates leave apps it does not know about alone.
 
-Each [release](https://github.com/kelsin/spruce-quests/releases) has a `quests.zip` asset
+Each [release](https://github.com/kelsin/quests/releases) has a `quests.zip` asset
 holding `App/Quests/` as it sits on the card: unzip it at the root of the SD card.
 
 ## Develop
