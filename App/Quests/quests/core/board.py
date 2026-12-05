@@ -148,30 +148,40 @@ def _minutes(seconds: int) -> int:
     return -(-seconds // 60)
 
 
-def describe(quest: Quest, progress: Progress, strings: "Strings | None" = None) -> "tuple[str, str]":
-    strings = strings or Strings.english(Strings.DEFAULT_DIR)
+class Ref(NamedTuple):
+    key: str
+    args: dict
+
+
+def describe_refs(quest: Quest, progress: Progress) -> "tuple[Ref, Ref]":
     t = quest.type
     if t == "variety":
-        title = strings.get("questVariety", count=VARIETY_COUNT, mins=VARIETY_PER_GAME_S // 60)
+        title = Ref("questVariety", {"count": VARIETY_COUNT, "mins": VARIETY_PER_GAME_S // 60})
     elif t == "sampler":
-        title = strings.get("questSampler", count=SAMPLER_COUNT, mins=SAMPLER_PER_GAME_S // 60)
+        title = Ref("questSampler", {"count": SAMPLER_COUNT, "mins": SAMPLER_PER_GAME_S // 60})
     else:
         mins = _minutes(_TIME_TARGETS[t])
         if t == "play_time":
-            title = strings.get("questPlayTime", mins=mins)
+            title = Ref("questPlayTime", {"mins": mins})
         elif t == "system_time":
-            title = strings.get("questSystemTime", mins=mins, system=quest.system_label or quest.system)
+            title = Ref("questSystemTime", {"mins": mins, "system": quest.system_label or quest.system})
         elif t == "game_time":
-            title = strings.get("questGameTime", title=quest.title, mins=mins)
+            title = Ref("questGameTime", {"title": quest.title, "mins": mins})
         elif t == "comeback":
-            title = strings.get("questComeback", days=COMEBACK_ABSENCE_S // 86400, mins=mins)
+            title = Ref("questComeback", {"days": COMEBACK_ABSENCE_S // 86400, "mins": mins})
         else:
-            title = strings.get("questNewGame", mins=mins)
+            title = Ref("questNewGame", {"mins": mins})
     if progress.done:
-        return title, strings.get("done")
+        return title, Ref("done", {})
     if progress.remaining_count is not None:
         count = progress.remaining_count
         noun = "game" if t == "variety" else "system"
         key = f"{noun}Left" if count == 1 else f"{noun}sLeft"
-        return title, strings.get(key, count=count)
-    return title, strings.get("minLeft", mins=_minutes(progress.remaining_s or 0))
+        return title, Ref(key, {"count": count})
+    return title, Ref("minLeft", {"mins": _minutes(progress.remaining_s or 0)})
+
+
+def describe(quest: Quest, progress: Progress, strings: "Strings | None" = None) -> "tuple[str, str]":
+    strings = strings or Strings.english(Strings.DEFAULT_DIR)
+    title, status = describe_refs(quest, progress)
+    return strings.get(title.key, **title.args), strings.get(status.key, **status.args)
