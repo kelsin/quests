@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/kelsin/spruce-quests/compare/v0.1.1...v0.1.2) (2026-12-05)
+
+
+### :hammer_and_wrench: Code Refactoring
+
+* single definition of quest rules in rules/ ([#6](https://github.com/kelsin/spruce-quests/issues/6)) ([be3cee7](https://github.com/kelsin/spruce-quests/commit/be3cee75e23183d364a1bc1792a7ac5bbde18c02))
+
 ## [0.1.1](https://github.com/kelsin/spruce-quests/compare/v0.1.0...v0.1.1) (2026-12-04)
 
 
