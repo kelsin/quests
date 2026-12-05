@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Setup",
+  "setupFilesAccess": "Access sa lahat ng file",
+  "setupUsageAccess": "Access sa paggamit",
+  "setupNotifications": "Mga notification",
+  "setupInstallScripts": "I-install ang mga script ng ES-DE",
+  "setupEnableScripts": "Sa ES-DE, buksan ang Iba pang setting at i-on ang Paganahin ang mga custom na event script",
+  "setupDone": "Tapos na",
+  "grant": "Ibigay",
+  "granted": "Naibigay",
+  "openEsDe": "Buksan ang ES-DE",
+  "esDeMissing": "Hindi naka-install ang ES-DE",
+  "diagnostics": "Diagnostics",
+  "libraryEmpty": "Walang nakitang laro sa ROM folder ng ES-DE"
+}

@@ -1,0 +1,15 @@
+{
+  "setupTitle": "セットアップ",
+  "setupFilesAccess": "すべてのファイルへのアクセス",
+  "setupUsageAccess": "使用状況へのアクセス",
+  "setupNotifications": "通知",
+  "setupInstallScripts": "ES-DE スクリプトをインストール",
+  "setupEnableScripts": "ES-DE で「その他の設定」を開き、「カスタムイベントスクリプトを有効にする」をオンにしてください",
+  "setupDone": "完了",
+  "grant": "許可",
+  "granted": "許可済み",
+  "openEsDe": "ES-DE を開く",
+  "esDeMissing": "ES-DE がインストールされていません",
+  "diagnostics": "診断",
+  "libraryEmpty": "ES-DE の ROM フォルダにゲームが見つかりません"
+}

@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Configuração",
+  "setupFilesAccess": "Acesso a todos os arquivos",
+  "setupUsageAccess": "Acesso ao uso",
+  "setupNotifications": "Notificações",
+  "setupInstallScripts": "Instalar scripts do ES-DE",
+  "setupEnableScripts": "No ES-DE, abra Outras configurações e ative Ativar scripts de eventos personalizados",
+  "setupDone": "Concluído",
+  "grant": "Conceder",
+  "granted": "Concedido",
+  "openEsDe": "Abrir o ES-DE",
+  "esDeMissing": "O ES-DE não está instalado",
+  "diagnostics": "Diagnóstico",
+  "libraryEmpty": "Nenhum jogo encontrado na pasta de ROMs do ES-DE"
+}

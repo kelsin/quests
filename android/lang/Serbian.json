@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Подешавање",
+  "setupFilesAccess": "Приступ свим датотекама",
+  "setupUsageAccess": "Приступ коришћењу",
+  "setupNotifications": "Обавештења",
+  "setupInstallScripts": "Инсталирај ES-DE скрипте",
+  "setupEnableScripts": "У ES-DE-у отворите Остала подешавања и укључите Омогући прилагођене скрипте догађаја",
+  "setupDone": "Готово",
+  "grant": "Одобри",
+  "granted": "Одобрено",
+  "openEsDe": "Отвори ES-DE",
+  "esDeMissing": "ES-DE није инсталиран",
+  "diagnostics": "Дијагностика",
+  "libraryEmpty": "Нема игара у ES-DE ROM фасцикли"
+}

@@ -1,0 +1,15 @@
+{
+  "setupTitle": "設定",
+  "setupFilesAccess": "所有檔案存取權限",
+  "setupUsageAccess": "使用情況存取權限",
+  "setupNotifications": "通知",
+  "setupInstallScripts": "安裝 ES-DE 腳本",
+  "setupEnableScripts": "在 ES-DE 中開啟「其他設定」，並開啟「啟用自訂事件腳本」",
+  "setupDone": "完成",
+  "grant": "授予",
+  "granted": "已授予",
+  "openEsDe": "開啟 ES-DE",
+  "esDeMissing": "未安裝 ES-DE",
+  "diagnostics": "診斷",
+  "libraryEmpty": "在 ES-DE 的 ROM 資料夾中找不到遊戲"
+}

@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Kurulum",
+  "setupFilesAccess": "Tüm dosyalara erişim",
+  "setupUsageAccess": "Kullanım erişimi",
+  "setupNotifications": "Bildirimler",
+  "setupInstallScripts": "ES-DE betiklerini yükle",
+  "setupEnableScripts": "ES-DE'de Diğer ayarlar'ı açın ve Özel olay betiklerini etkinleştir seçeneğini açın",
+  "setupDone": "Bitti",
+  "grant": "İzin ver",
+  "granted": "İzin verildi",
+  "openEsDe": "ES-DE'yi aç",
+  "esDeMissing": "ES-DE yüklü değil",
+  "diagnostics": "Tanılama",
+  "libraryEmpty": "ES-DE ROM klasöründe oyun bulunamadı"
+}

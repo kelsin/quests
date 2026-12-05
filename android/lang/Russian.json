@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Настройка",
+  "setupFilesAccess": "Доступ ко всем файлам",
+  "setupUsageAccess": "Доступ к данным об использовании",
+  "setupNotifications": "Уведомления",
+  "setupInstallScripts": "Установить скрипты ES-DE",
+  "setupEnableScripts": "В ES-DE откройте Другие настройки и включите Включить пользовательские скрипты событий",
+  "setupDone": "Готово",
+  "grant": "Разрешить",
+  "granted": "Разрешено",
+  "openEsDe": "Открыть ES-DE",
+  "esDeMissing": "ES-DE не установлен",
+  "diagnostics": "Диагностика",
+  "libraryEmpty": "В папке ROM ES-DE не найдено игр"
+}

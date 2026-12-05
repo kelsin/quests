@@ -1,0 +1,15 @@
+{
+  "setupTitle": "सेटअप",
+  "setupFilesAccess": "सभी फ़ाइलों का एक्सेस",
+  "setupUsageAccess": "उपयोग एक्सेस",
+  "setupNotifications": "सूचनाएँ",
+  "setupInstallScripts": "ES-DE स्क्रिप्ट इंस्टॉल करें",
+  "setupEnableScripts": "ES-DE में अन्य सेटिंग्स खोलें और कस्टम इवेंट स्क्रिप्ट सक्षम करें चालू करें",
+  "setupDone": "हो गया",
+  "grant": "अनुमति दें",
+  "granted": "अनुमति दी गई",
+  "openEsDe": "ES-DE खोलें",
+  "esDeMissing": "ES-DE इंस्टॉल नहीं है",
+  "diagnostics": "डायग्नोस्टिक्स",
+  "libraryEmpty": "ES-DE ROM फ़ोल्डर में कोई गेम नहीं मिला"
+}

@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Einrichtung",
+  "setupFilesAccess": "Zugriff auf alle Dateien",
+  "setupUsageAccess": "Nutzungszugriff",
+  "setupNotifications": "Benachrichtigungen",
+  "setupInstallScripts": "ES-DE-Skripte installieren",
+  "setupEnableScripts": "Öffne in ES-DE die Sonstigen Einstellungen und aktiviere Benutzerdefinierte Ereignisskripte aktivieren",
+  "setupDone": "Fertig",
+  "grant": "Erlauben",
+  "granted": "Erlaubt",
+  "openEsDe": "ES-DE öffnen",
+  "esDeMissing": "ES-DE ist nicht installiert",
+  "diagnostics": "Diagnose",
+  "libraryEmpty": "Keine Spiele im ES-DE-ROM-Ordner gefunden"
+}

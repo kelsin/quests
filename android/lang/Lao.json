@@ -1,0 +1,15 @@
+{
+  "setupTitle": "ການຕັ້ງຄ່າ",
+  "setupFilesAccess": "ການເຂົ້າເຖິງໄຟລ໌ທັງໝົດ",
+  "setupUsageAccess": "ການເຂົ້າເຖິງການນຳໃຊ້",
+  "setupNotifications": "ການແຈ້ງເຕືອນ",
+  "setupInstallScripts": "ຕິດຕັ້ງສະຄຣິບ ES-DE",
+  "setupEnableScripts": "ໃນ ES-DE ໃຫ້ເປີດການຕັ້ງຄ່າອື່ນໆ ແລ້ວເປີດໃຊ້ງານສະຄຣິບເຫດການທີ່ກຳນົດເອງ",
+  "setupDone": "ແລ້ວ",
+  "grant": "ອະນຸຍາດ",
+  "granted": "ອະນຸຍາດແລ້ວ",
+  "openEsDe": "ເປີດ ES-DE",
+  "esDeMissing": "ບໍ່ໄດ້ຕິດຕັ້ງ ES-DE",
+  "diagnostics": "ການວິນິດໄສ",
+  "libraryEmpty": "ບໍ່ພົບເກມໃນໂຟນເດີ ROM ຂອງ ES-DE"
+}

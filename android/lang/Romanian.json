@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Configurare",
+  "setupFilesAccess": "Acces la toate fișierele",
+  "setupUsageAccess": "Acces la utilizare",
+  "setupNotifications": "Notificări",
+  "setupInstallScripts": "Instalează scripturile ES-DE",
+  "setupEnableScripts": "În ES-DE, deschide Alte setări și activează Activează scripturile de evenimente personalizate",
+  "setupDone": "Gata",
+  "grant": "Acordă",
+  "granted": "Acordat",
+  "openEsDe": "Deschide ES-DE",
+  "esDeMissing": "ES-DE nu este instalat",
+  "diagnostics": "Diagnostic",
+  "libraryEmpty": "Nu s-au găsit jocuri în folderul ROM ES-DE"
+}

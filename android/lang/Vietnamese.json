@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Thiết lập",
+  "setupFilesAccess": "Quyền truy cập mọi tệp",
+  "setupUsageAccess": "Quyền truy cập mức sử dụng",
+  "setupNotifications": "Thông báo",
+  "setupInstallScripts": "Cài đặt tập lệnh ES-DE",
+  "setupEnableScripts": "Trong ES-DE, mở Cài đặt khác và bật Bật tập lệnh sự kiện tùy chỉnh",
+  "setupDone": "Xong",
+  "grant": "Cấp quyền",
+  "granted": "Đã cấp quyền",
+  "openEsDe": "Mở ES-DE",
+  "esDeMissing": "ES-DE chưa được cài đặt",
+  "diagnostics": "Chẩn đoán",
+  "libraryEmpty": "Không tìm thấy trò chơi trong thư mục ROM của ES-DE"
+}

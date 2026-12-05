@@ -1,0 +1,15 @@
+{
+  "setupTitle": "Setup",
+  "setupFilesAccess": "All files access",
+  "setupUsageAccess": "Usage access",
+  "setupNotifications": "Notifications",
+  "setupInstallScripts": "Install ES-DE scripts",
+  "setupEnableScripts": "In ES-DE, open Other settings and turn on Enable custom event scripts",
+  "setupDone": "Done",
+  "grant": "Grant",
+  "granted": "Granted",
+  "openEsDe": "Open ES-DE",
+  "esDeMissing": "ES-DE is not installed",
+  "diagnostics": "Diagnostics",
+  "libraryEmpty": "No games found in the ES-DE ROM folder"
+}

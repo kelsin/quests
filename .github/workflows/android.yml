@@ -8,6 +8,7 @@ on:
       - "rules/**"
       - "App/Quests/quests/res/lang/**"
       - "scripts/gen_rules.py"
+      - "scripts/gen_android_strings.py"
       - ".github/workflows/android.yml"
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - "rules/**"
       - "App/Quests/quests/res/lang/**"
       - "scripts/gen_rules.py"
+      - "scripts/gen_android_strings.py"
       - ".github/workflows/android.yml"
 
 permissions:
@@ -26,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python3 scripts/gen_rules.py --check
+      - run: python3 scripts/gen_android_strings.py --check
       - run: shellcheck android/scripts/*.sh
       - name: Core stays free of android imports
         run: |

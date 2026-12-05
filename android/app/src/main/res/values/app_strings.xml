@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="app_name" translatable="false">Quests</string>
+
+    <!-- Phase 0 probe (debug diagnostics, English only; see docs/android-notes.md). -->
+    <string name="probe_title">Quests Phase 0 probe</string>
+    <string name="probe_es_de_folder">ES-DE folder</string>
+    <string name="probe_status_all_files">All-files access: %1$s</string>
+    <string name="probe_status_usage">Usage access: %1$s</string>
+    <string name="probe_status_scripts">Scripts installed: %1$s</string>
+    <string name="probe_status_custom_scripts">Custom event scripts on in ES-DE: %1$s</string>
+    <string name="probe_status_es_de">ES-DE app found: %1$s</string>
+    <string name="probe_yes">yes</string>
+    <string name="probe_no">no</string>
+    <string name="probe_unknown">unknown</string>
+    <string name="probe_grant_all_files">Grant all-files access</string>
+    <string name="probe_grant_usage">Grant usage access</string>
+    <string name="probe_install">Install scripts</string>
+    <string name="probe_installed">Installed: %1$s</string>
+    <string name="probe_install_failed">Install failed: %1$s</string>
+    <string name="probe_open_failed">Could not open settings: %1$s</string>
+    <string name="probe_scenarios">Scenarios (press the button, then do the scenario)</string>
+    <string name="probe_start_scenario">Start scenario %1$d</string>
+    <string name="probe_marked">Marked scenario %1$d - markers: %2$d</string>
+    <string name="probe_export">Export report</string>
+    <string name="probe_exported">Exported %1$s</string>
+    <string name="probe_export_failed">Export failed: %1$s</string>
+    <string name="probe_scenario_1">1. Start a game whose file name has spaces, an apostrophe, &amp; and parentheses (script arguments).</string>
+    <string name="probe_scenario_2">2. RetroArch: play 2 minutes, quit back to ES-DE.</string>
+    <string name="probe_scenario_3">3. Play, sleep 2 minutes, wake, play, quit.</string>
+    <string name="probe_scenario_4">4. Play, press Home, open another app, return through Recents, quit.</string>
+    <string name="probe_scenario_5">5. Play, force-stop ES-DE from Android settings, quit the game, reopen ES-DE (startup line).</string>
+    <string name="probe_scenario_6">6. Repeat 2 with two standalone emulators (e.g. PPSSPP, DuckStation).</string>
+    <string name="probe_scenario_7">7. Dual screen: ES-DE on one screen, game on the other; touch ES-DE mid-game; quit.</string>
+</resources>
