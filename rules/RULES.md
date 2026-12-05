@@ -16,6 +16,12 @@ All times are int epoch seconds; all durations are seconds.
 - **Catalog**: the list of games on the card. **Recents**: ids from spruce's recently-played
   list. **Now**: the time the rules are evaluated (the app runs them when it opens).
 
+Input preparation (not normative, not covered by cases): the rules start from game ids. How an
+app derives them from its own play log and library is app-specific. The spruce app folds
+interval `app` paths that start with `Roms/`, recents, and saved quests' `game` and
+`prior_recents` with `fold_id` before applying the rules; its catalog ids are already folder
+ids. The planned Android port will emit `Roms/<system>/<path>` ids directly.
+
 ## Slots and quest types
 
 There are four slots, always processed in this order (`slots` in `rules.json`): `play_time`,
@@ -88,9 +94,8 @@ the end. A path with no such `Roms/` has no game id (it is not a game).
 **Folding**: folder-launched games (PSP, EasyRPG, CoCo) log an inner launch file. Given a table
 `system -> launch file name`, an id `Roms/<SYS>/<dir...>/<file>` with at least one directory
 between `<SYS>` and `<file>`, where the table maps `<SYS>` to exactly `<file>`, folds to the
-id without its last segment. Every other id is unchanged. Before applying any rule below, the
-app folds interval `app` paths that start with `Roms/`, recents, and saved quests' `game` and
-`prior_recents`; catalog ids are already folder ids.
+id without its last segment. Every other id is unchanged. Where an app applies folding is
+input preparation (see Inputs).
 
 Cases: `game_id_absolute`, `game_id_relative`, `game_id_last_roms_wins`,
 `game_id_myroms_not_matched`, `game_id_inner_myroms_kept`, `game_id_non_rom_app`,
@@ -114,6 +119,7 @@ For crediting a quest, `t` is the quest's `assigned_at` and `prior` is its saved
 
 Cases: `comeback_needs_30_day_absence`, `comeback_latest_pre_assignment_stop_counts`,
 `comeback_exactly_30_days_eligible`, `comeback_just_under_30_days_not_eligible`,
+`comeback_straddling_interval_is_history`, `new_game_straddling_interval_is_history`,
 `new_game_excludes_logged_and_prior_recents`, `new_game_prior_recents`.
 
 ## Assignment eligibility and avoid-previous

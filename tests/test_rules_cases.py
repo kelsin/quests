@@ -20,7 +20,8 @@ REQUIRED = {
         play_time_sums_games system_time_filters_system game_time_filters_game
         variety_needs_600_each sampler_counts_systems comeback_needs_30_day_absence
         comeback_single_game_threshold new_game_excludes_logged_and_prior_recents
-        independent_crediting_play_time independent_crediting_game_time""",
+        independent_crediting_play_time independent_crediting_game_time
+        comeback_straddling_interval_is_history new_game_straddling_interval_is_history""",
     "assign": """empty_catalog_play_time empty_catalog_system_time empty_catalog_game_time
         empty_catalog_bonus system_time_needs_five_games game_time_avoids_previous
         single_game_repeat_allowed bonus_avoids_previous_type bonus_only_eligible_types

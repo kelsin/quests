@@ -365,6 +365,63 @@
      "Roms/GBA/b.gba": 1200
     }
    }
+  },
+  {
+   "name": "comeback_straddling_interval_is_history",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     5544000,
+     5544100
+    ],
+    [
+     "Roms/GBA/a.gba",
+     8999900,
+     9000050
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null,
+    "credited": {}
+   }
+  },
+  {
+   "name": "new_game_straddling_interval_is_history",
+   "quest": {
+    "type": "new_game",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     8999900,
+     9000050
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null,
+    "credited": {}
+   }
   }
  ]
 }
