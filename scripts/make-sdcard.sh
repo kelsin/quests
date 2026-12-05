@@ -6,7 +6,7 @@
 # and nothing may ever write through to the spruce checkout), App/Quests is a
 # symlink to this repo. Emu is skipped if the checkout has none.
 # <out-dir> is deleted and rebuilt, so it must be empty, absent, or a card this
-# script built earlier (marked by .spruce-quests-sdcard).
+# script built earlier (marked by .quests-sdcard).
 set -eu
 
 if [ $# -ne 2 ]; then
@@ -23,7 +23,7 @@ if [ ! -f "$spruce/App/PyUI/main-ui/desktop.py" ]; then
     exit 1
 fi
 
-marker=.spruce-quests-sdcard
+marker=.quests-sdcard
 if [ -L "$out_arg" ]; then
     echo "error: out-dir $out_arg is a symlink; refusing" >&2
     exit 1

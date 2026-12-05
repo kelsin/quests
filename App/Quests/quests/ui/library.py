@@ -23,8 +23,8 @@ def paths() -> "tuple[str, str, str]":
     saves = os.path.dirname(os.path.dirname(activity))
     return (
         activity,
-        os.path.join(saves, "spruce-quests.json"),
-        os.path.join(saves, "spruce-quests-history.jsonl"),
+        os.path.join(saves, "quests.json"),
+        os.path.join(saves, "quests-history.jsonl"),
     )
 
 

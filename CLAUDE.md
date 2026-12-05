@@ -24,7 +24,7 @@ and spruce file paths: `docs/spruce-notes.md`.
   `core/model.py` folds `Roms/<SYS>/.../<dir>/<launch_file>` to the folder id, using launch files
   keyed by ROM folder name (`Library.launch_files()`); apply it to intervals (`fold_intervals`)
   and recents.
-- Quest state lives in `Saves/spruce-quests.json`, as nested JSON (no composite string keys).
+- Quest state lives in `Saves/quests.json`, as nested JSON (no composite string keys).
 - Quest completion is evaluated retroactively when the app opens: the app is not running
   during play, so count log sessions after the quest's assignment time.
 - Native-app contract (`App/PyUI/docs/apps_in_pyui_readme.txt` in spruce): before `run()`

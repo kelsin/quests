@@ -29,8 +29,8 @@ with the planned Android port. Constants live in `rules/rules.json` (generating
 `App/Quests/quests/core/rules.py` via `scripts/gen_rules.py`) and conformance cases in
 `rules/cases/`, which every implementation runs.
 
-State is kept in `<Saves>/spruce-quests.json`; each completed quest is appended to
-`<Saves>/spruce-quests-history.jsonl`. Play data is read from spruce's `activity.jsonl`.
+State is kept in `<Saves>/quests.json`; each completed quest is appended to
+`<Saves>/quests-history.jsonl`. Play data is read from spruce's `activity.jsonl`.
 The launch path is untested on real hardware.
 
 ## Install
