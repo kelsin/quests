@@ -69,6 +69,23 @@ class CatalogTest {
     }
 
     @Test
+    fun m3uHidesDiscsInSubfolder() {
+        file("ROMs/psx/Multi.m3u", "discs/Disc1.cue\n./discs/Disc2.cue\n")
+        file("ROMs/psx/discs/Disc1.cue")
+        file("ROMs/psx/discs/Disc2.cue")
+        file("ROMs/psx/discs/Other.cue")
+        assertEquals(listOf("Roms/psx/Multi.m3u", "Roms/psx/discs/Other.cue"), ids(catalog()))
+    }
+
+    @Test
+    fun dotFilesAreSkipped() {
+        file("ROMs/gba/Game.gba")
+        file("ROMs/gba/._Game.gba")
+        file("ROMs/gba/.hidden/Inner.gba")
+        assertEquals(listOf("Roms/gba/Game.gba"), ids(catalog()))
+    }
+
+    @Test
     fun hiddenAndNoGameCountSkipped() {
         file("ROMs/gba/a.gba"); file("ROMs/gba/b.gba"); file("ROMs/gba/sub/c.gba"); file("ROMs/gba/d.gba")
         gamelist(

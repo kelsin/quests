@@ -27,7 +27,7 @@ import java.io.File
 private const val SYSTEM_TIME = "system_time"
 
 /**
- * The four quest slots. A on a row selects it, B exits; focus starts on row [index]. Select, or the footer below the
+ * The four quest slots. A on a row selects it, B exits, X and Y do nothing; focus starts on row [index]. Select, or the footer below the
  * rows, opens Diagnostics.
  */
 @Composable
@@ -44,7 +44,7 @@ fun BoardScreen(
     val focus = remember { FocusRequester() }
     BackHandler(onBack = onExit)
     Column(
-        Modifier.fillMaxSize().gamepad(onB = onExit, onSelect = onDiagnostics).verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().gamepad(onX = {}, onY = {}, onB = onExit, onSelect = onDiagnostics).verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(text("title"), style = MaterialTheme.typography.headlineSmall)

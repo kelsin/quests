@@ -30,13 +30,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 
 /**
- * Controller buttons: A (or D-pad centre / Enter), X, B and Select, each run on key up. Both the down and the up of a
- * handled key are consumed, so Android sends no fallback key (it maps B to Back and A and X to D-pad centre).
+ * Controller buttons: A (or D-pad centre / Enter), X, Y, B and Select, each run on key up. Both the down and the up
+ * of a handled key are consumed, so Android sends no fallback key (it maps B to Back and A, X and Y to D-pad centre
+ * or Back). A screen that wants a button to do nothing passes `{}`.
  * Back itself goes through BackHandler.
  */
 fun Modifier.gamepad(
     onA: (() -> Unit)? = null,
     onX: (() -> Unit)? = null,
+    onY: (() -> Unit)? = null,
     onB: (() -> Unit)? = null,
     onSelect: (() -> Unit)? = null,
 ): Modifier =
@@ -44,6 +46,7 @@ fun Modifier.gamepad(
         val action = when (event.nativeKeyEvent.keyCode) {
             KeyEvent.KEYCODE_BUTTON_A, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> onA
             KeyEvent.KEYCODE_BUTTON_X -> onX
+            KeyEvent.KEYCODE_BUTTON_Y -> onY
             KeyEvent.KEYCODE_BUTTON_B -> onB
             KeyEvent.KEYCODE_BUTTON_SELECT -> onSelect
             else -> null

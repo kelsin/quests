@@ -31,7 +31,7 @@ class Catalog(
             val root = custom[info.name]?.let(::File) ?: File(romDir, folder)
             if (!root.isDirectory) continue
             val entries = parseGamelist(readText(File(esDeDir, "gamelists/${info.name}/gamelist.xml")))
-            Scan(info, entries.associateBy { it.path }, out).walk(root, "")
+            Scan(info, entries.associateBy { it.path }, out).walk(root, "", emptySet())
         }
         return out.sorted()
     }
@@ -41,9 +41,12 @@ class Catalog(
         val entries: Map<String, GamelistEntry>,
         val out: MutableList<Game>,
     ) {
-        fun walk(dir: File, rel: String) {
-            val children = try { dir.listFiles() } catch (e: SecurityException) { null } ?: return
-            val hidden = HashSet<String>()
+        /** [inherited] holds the paths (relative to the system folder) that an .m3u further up lists. */
+        fun walk(dir: File, rel: String, inherited: Set<String>) {
+            // Skip dot-files such as macOS's ._Game.gba resource forks on exFAT cards.
+            val children = (try { dir.listFiles() } catch (e: SecurityException) { null } ?: return)
+                .filter { !it.name.startsWith(".") }
+            val hidden = HashSet(inherited)
             for (f in children) {
                 if (f.isFile && f.name.lowercase().endsWith(".m3u")) {
                     for (line in readText(f)?.lines().orEmpty()) {
@@ -60,7 +63,7 @@ class Catalog(
                     when {
                         entry?.folderLink != null -> add(path, entry.name ?: f.name)
                         hasExtension(f.name) -> add(path, entry?.name ?: stripExtension(f.name))
-                        else -> if (entry?.hidden != true && entry?.noGameCount != true) walk(f, "$path/")
+                        else -> if (entry?.hidden != true && entry?.noGameCount != true) walk(f, "$path/", hidden)
                     }
                 } else if (f.isFile && hasExtension(f.name)) {
                     add(path, entries[path]?.name ?: stripExtension(f.name))
