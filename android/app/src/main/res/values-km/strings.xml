@@ -35,4 +35,7 @@
     <string name="esDeMissing">មិនបានដំឡើង ES-DE ទេ</string>
     <string name="diagnostics">ការវិនិច្ឆ័យ</string>
     <string name="libraryEmpty">រកមិនឃើញហ្គេមនៅក្នុងថតរ៉ូម ES-DE ទេ</string>
+    <string name="esDeFolderMissing">រកមិនឃើញថត ES-DE ទេ។ សូមបើក ES-DE មួយដងដើម្បីបង្កើតវា។</string>
+    <string name="setupInstallFailed">មិនអាចដំឡើងស្គ្រីប ES-DE បានទេ</string>
+    <string name="setupOpenFailed">មិនអាចបើកអេក្រង់ការកំណត់នោះបានទេ</string>
 </resources>

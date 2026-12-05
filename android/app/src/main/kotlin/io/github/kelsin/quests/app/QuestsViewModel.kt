@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
 class Loaded(val controller: QuestsController, val board: BoardState, val mediaRoot: File, val libraryEmpty: Boolean)
 
 /** Blocking file IO: run on Dispatchers.IO. */
-private suspend fun load(context: Context, esDeDir: File): Loaded {
+private suspend fun loadLibrary(context: Context, esDeDir: File): Loaded {
     val config = parseSettings(readIfFile(File(esDeDir, "settings/es_settings.xml")), esDeDir.path)
     val systems = parseSystemTable(context.assets.open("esde-systems.json").bufferedReader().use { it.readText() })
     val catalog = Catalog(esDeDir, config, systems)
@@ -33,8 +33,7 @@ private suspend fun load(context: Context, esDeDir: File): Loaded {
         Random.Default,
     ) { System.currentTimeMillis() / 1000 }
     val board = controller.open()
-    val libraryEmpty = catalog.games().isEmpty() && config.romDirectory?.let { File(it).list() == null } == true
-    return Loaded(controller, board, catalog.mediaRoot(), libraryEmpty)
+    return Loaded(controller, board, catalog.mediaRoot(), catalog.games().isEmpty())
 }
 
 /**
@@ -43,7 +42,7 @@ private suspend fun load(context: Context, esDeDir: File): Loaded {
  * survive. Screens read the state and call the event functions.
  */
 class QuestsViewModel(application: Application) : AndroidViewModel(application) {
-    val esDeDir = File(DEFAULT_ES_DE_DIR)
+    private var esDeDir: File? = findEsDeDir(application)
 
     var screen: Screen by mutableStateOf(
         if (readSetupStatus(application, esDeDir).ready) Screen.Loading else Screen.Setup,
@@ -66,15 +65,17 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun load() {
+        val dir = esDeDir ?: return
         if (loading != null) return
         loading = viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) { load(getApplication(), esDeDir) }
+            val data = withContext(Dispatchers.IO) { loadLibrary(getApplication(), dir) }
             loaded = data
             screen = afterLoad(data.board.completions.size)
         }
     }
 
     fun setupDone() {
+        esDeDir = findEsDeDir(getApplication<Application>())
         screen = Screen.Loading
         load()
     }

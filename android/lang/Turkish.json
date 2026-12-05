@@ -11,5 +11,8 @@
   "openEsDe": "ES-DE'yi aç",
   "esDeMissing": "ES-DE yüklü değil",
   "diagnostics": "Tanılama",
-  "libraryEmpty": "ES-DE ROM klasöründe oyun bulunamadı"
+  "libraryEmpty": "ES-DE ROM klasöründe oyun bulunamadı",
+  "esDeFolderMissing": "ES-DE klasörü bulunamadı. Oluşturmak için ES-DE'yi bir kez açın.",
+  "setupInstallFailed": "ES-DE betikleri kurulamadı",
+  "setupOpenFailed": "Bu ayarlar ekranı açılamadı"
 }

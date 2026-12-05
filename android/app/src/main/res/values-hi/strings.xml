@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE इंस्टॉल नहीं है</string>
     <string name="diagnostics">डायग्नोस्टिक्स</string>
     <string name="libraryEmpty">ES-DE ROM फ़ोल्डर में कोई गेम नहीं मिला</string>
+    <string name="esDeFolderMissing">ES-DE फ़ोल्डर नहीं मिला। इसे बनाने के लिए ES-DE को एक बार खोलें।</string>
+    <string name="setupInstallFailed">ES-DE स्क्रिप्ट इंस्टॉल नहीं की जा सकीं</string>
+    <string name="setupOpenFailed">वह सेटिंग्स स्क्रीन नहीं खोली जा सकी</string>
 </resources>

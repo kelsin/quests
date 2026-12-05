@@ -18,7 +18,7 @@ fun QuestsApp(vm: QuestsViewModel, refresh: Int, onExit: () -> Unit) {
         return
     }
     when (val s = vm.screen) {
-        Screen.Setup -> SetupScreen(vm.esDeDir, refresh, onDone = vm::setupDone, onDiagnostics = vm::openDiagnostics)
+        Screen.Setup -> SetupScreen(refresh, onDone = vm::setupDone, onDiagnostics = vm::openDiagnostics)
         is Screen.Diagnostics -> {
             BackHandler(onBack = vm::closeDiagnostics)
             ProbeScreen(refresh)

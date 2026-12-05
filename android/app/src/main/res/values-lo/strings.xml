@@ -35,4 +35,7 @@
     <string name="esDeMissing">ບໍ່ໄດ້ຕິດຕັ້ງ ES-DE</string>
     <string name="diagnostics">ການວິນິດໄສ</string>
     <string name="libraryEmpty">ບໍ່ພົບເກມໃນໂຟນເດີ ROM ຂອງ ES-DE</string>
+    <string name="esDeFolderMissing">ບໍ່ພົບໂຟນເດີ ES-DE. ເປີດ ES-DE ຄັ້ງໜຶ່ງເພື່ອສ້າງມັນ.</string>
+    <string name="setupInstallFailed">ບໍ່ສາມາດຕິດຕັ້ງສະຄຣິບ ES-DE ໄດ້</string>
+    <string name="setupOpenFailed">ບໍ່ສາມາດເປີດໜ້າຈໍການຕັ້ງຄ່ານັ້ນໄດ້</string>
 </resources>

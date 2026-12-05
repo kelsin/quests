@@ -11,5 +11,8 @@
   "openEsDe": "Otwórz ES-DE",
   "esDeMissing": "ES-DE nie jest zainstalowany",
   "diagnostics": "Diagnostyka",
-  "libraryEmpty": "Nie znaleziono gier w folderze ROM ES-DE"
+  "libraryEmpty": "Nie znaleziono gier w folderze ROM ES-DE",
+  "esDeFolderMissing": "Nie znaleziono folderu ES-DE. Otwórz ES-DE raz, aby go utworzyć.",
+  "setupInstallFailed": "Nie można zainstalować skryptów ES-DE",
+  "setupOpenFailed": "Nie można otworzyć tego ekranu ustawień"
 }

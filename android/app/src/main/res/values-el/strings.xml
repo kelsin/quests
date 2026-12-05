@@ -35,4 +35,7 @@
     <string name="esDeMissing">Το ES-DE δεν είναι εγκατεστημένο</string>
     <string name="diagnostics">Διαγνωστικά</string>
     <string name="libraryEmpty">Δεν βρέθηκαν παιχνίδια στον φάκελο ROM του ES-DE</string>
+    <string name="esDeFolderMissing">Ο φάκελος του ES-DE δεν βρέθηκε. Ανοίξτε το ES-DE μία φορά για να δημιουργηθεί.</string>
+    <string name="setupInstallFailed">Αδυναμία εγκατάστασης των σεναρίων του ES-DE</string>
+    <string name="setupOpenFailed">Αδυναμία ανοίγματος αυτής της οθόνης ρυθμίσεων</string>
 </resources>

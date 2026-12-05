@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE li lon ala ilo sina</string>
     <string name="diagnostics">lukin pi pakala</string>
     <string name="libraryEmpty">sitelen musi li lon ala poki ROM pi ES-DE</string>
+    <string name="esDeFolderMissing">ma pi poki ES-DE li lon ala. o open e ES-DE tenpo wan, la ona li kama.</string>
+    <string name="setupInstallFailed">ilo ES-DE li ken ala insa e toki ilo</string>
+    <string name="setupOpenFailed">lipu pi nasin ilo ni li ken ala open</string>
 </resources>

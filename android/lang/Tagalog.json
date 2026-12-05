@@ -11,5 +11,8 @@
   "openEsDe": "Buksan ang ES-DE",
   "esDeMissing": "Hindi naka-install ang ES-DE",
   "diagnostics": "Diagnostics",
-  "libraryEmpty": "Walang nakitang laro sa ROM folder ng ES-DE"
+  "libraryEmpty": "Walang nakitang laro sa ROM folder ng ES-DE",
+  "esDeFolderMissing": "Hindi nahanap ang folder ng ES-DE. Buksan ang ES-DE nang isang beses para likhain ito.",
+  "setupInstallFailed": "Hindi ma-install ang mga script ng ES-DE",
+  "setupOpenFailed": "Hindi mabuksan ang screen ng mga setting na iyon"
 }

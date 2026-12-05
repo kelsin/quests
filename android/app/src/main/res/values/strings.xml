@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE is not installed</string>
     <string name="diagnostics">Diagnostics</string>
     <string name="libraryEmpty">No games found in the ES-DE ROM folder</string>
+    <string name="esDeFolderMissing">ES-DE folder not found. Open ES-DE once to create it.</string>
+    <string name="setupInstallFailed">Could not install the ES-DE scripts</string>
+    <string name="setupOpenFailed">Could not open that settings screen</string>
 </resources>

@@ -11,5 +11,8 @@
   "openEsDe": "ES-DE खोलें",
   "esDeMissing": "ES-DE इंस्टॉल नहीं है",
   "diagnostics": "डायग्नोस्टिक्स",
-  "libraryEmpty": "ES-DE ROM फ़ोल्डर में कोई गेम नहीं मिला"
+  "libraryEmpty": "ES-DE ROM फ़ोल्डर में कोई गेम नहीं मिला",
+  "esDeFolderMissing": "ES-DE फ़ोल्डर नहीं मिला। इसे बनाने के लिए ES-DE को एक बार खोलें।",
+  "setupInstallFailed": "ES-DE स्क्रिप्ट इंस्टॉल नहीं की जा सकीं",
+  "setupOpenFailed": "वह सेटिंग्स स्क्रीन नहीं खोली जा सकी"
 }

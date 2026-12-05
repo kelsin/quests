@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.kelsin.quests.R
 import io.github.kelsin.quests.app.DEFAULT_ES_DE_DIR
+import io.github.kelsin.quests.app.findEsDeDir
 import io.github.kelsin.quests.app.EsDeLauncher
 import io.github.kelsin.quests.app.hasAllFilesAccess
 import io.github.kelsin.quests.app.hasUsageAccess
@@ -93,7 +94,7 @@ fun ProbeScreen(refresh: Int) {
     val context = LocalContext.current
     val res = LocalResources.current
     val scope = rememberCoroutineScope()
-    var esDeDir by rememberSaveable { mutableStateOf(DEFAULT_ES_DE_DIR) }
+    var esDeDir by rememberSaveable { mutableStateOf(findEsDeDir(context)?.path ?: DEFAULT_ES_DE_DIR) }
     var message by rememberSaveable { mutableStateOf("") }
     var markerCount by rememberSaveable { mutableIntStateOf(loadMarkers(context).size) }
 

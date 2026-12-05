@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE yüklü değil</string>
     <string name="diagnostics">Tanılama</string>
     <string name="libraryEmpty">ES-DE ROM klasöründe oyun bulunamadı</string>
+    <string name="esDeFolderMissing">ES-DE klasörü bulunamadı. Oluşturmak için ES-DE\'yi bir kez açın.</string>
+    <string name="setupInstallFailed">ES-DE betikleri kurulamadı</string>
+    <string name="setupOpenFailed">Bu ayarlar ekranı açılamadı</string>
 </resources>

@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE nu este instalat</string>
     <string name="diagnostics">Diagnostic</string>
     <string name="libraryEmpty">Nu s-au găsit jocuri în folderul ROM ES-DE</string>
+    <string name="esDeFolderMissing">Folderul ES-DE nu a fost găsit. Deschide ES-DE o dată pentru a-l crea.</string>
+    <string name="setupInstallFailed">Scripturile ES-DE nu au putut fi instalate</string>
+    <string name="setupOpenFailed">Ecranul de setări nu a putut fi deschis</string>
 </resources>

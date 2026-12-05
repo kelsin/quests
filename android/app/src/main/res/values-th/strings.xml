@@ -35,4 +35,7 @@
     <string name="esDeMissing">ไม่ได้ติดตั้ง ES-DE</string>
     <string name="diagnostics">การวินิจฉัย</string>
     <string name="libraryEmpty">ไม่พบเกมในโฟลเดอร์ ROM ของ ES-DE</string>
+    <string name="esDeFolderMissing">ไม่พบโฟลเดอร์ ES-DE เปิด ES-DE หนึ่งครั้งเพื่อสร้างโฟลเดอร์</string>
+    <string name="setupInstallFailed">ไม่สามารถติดตั้งสคริปต์ ES-DE ได้</string>
+    <string name="setupOpenFailed">ไม่สามารถเปิดหน้าจอการตั้งค่านั้นได้</string>
 </resources>

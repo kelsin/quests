@@ -35,4 +35,7 @@
     <string name="esDeMissing">O ES-DE não está instalado</string>
     <string name="diagnostics">Diagnóstico</string>
     <string name="libraryEmpty">Nenhum jogo encontrado na pasta de ROMs do ES-DE</string>
+    <string name="esDeFolderMissing">Pasta do ES-DE não encontrada. Abra o ES-DE uma vez para a criar.</string>
+    <string name="setupInstallFailed">Não foi possível instalar os scripts do ES-DE</string>
+    <string name="setupOpenFailed">Não foi possível abrir esse ecrã de definições</string>
 </resources>

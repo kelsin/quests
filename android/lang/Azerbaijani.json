@@ -11,5 +11,8 @@
   "openEsDe": "ES-DE-ni aç",
   "esDeMissing": "ES-DE quraşdırılmayıb",
   "diagnostics": "Diaqnostika",
-  "libraryEmpty": "ES-DE ROM qovluğunda oyun tapılmadı"
+  "libraryEmpty": "ES-DE ROM qovluğunda oyun tapılmadı",
+  "esDeFolderMissing": "ES-DE qovluğu tapılmadı. Onu yaratmaq üçün ES-DE-ni bir dəfə açın.",
+  "setupInstallFailed": "ES-DE skriptlərini quraşdırmaq mümkün olmadı",
+  "setupOpenFailed": "Bu ayarlar ekranını açmaq mümkün olmadı"
 }

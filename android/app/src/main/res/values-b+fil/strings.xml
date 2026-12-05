@@ -35,4 +35,7 @@
     <string name="esDeMissing">Hindi naka-install ang ES-DE</string>
     <string name="diagnostics">Diagnostics</string>
     <string name="libraryEmpty">Walang nakitang laro sa ROM folder ng ES-DE</string>
+    <string name="esDeFolderMissing">Hindi nahanap ang folder ng ES-DE. Buksan ang ES-DE nang isang beses para likhain ito.</string>
+    <string name="setupInstallFailed">Hindi ma-install ang mga script ng ES-DE</string>
+    <string name="setupOpenFailed">Hindi mabuksan ang screen ng mga setting na iyon</string>
 </resources>

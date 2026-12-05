@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE chưa được cài đặt</string>
     <string name="diagnostics">Chẩn đoán</string>
     <string name="libraryEmpty">Không tìm thấy trò chơi trong thư mục ROM của ES-DE</string>
+    <string name="esDeFolderMissing">Không tìm thấy thư mục ES-DE. Hãy mở ES-DE một lần để tạo thư mục.</string>
+    <string name="setupInstallFailed">Không thể cài đặt các tập lệnh ES-DE</string>
+    <string name="setupOpenFailed">Không thể mở màn hình cài đặt đó</string>
 </resources>

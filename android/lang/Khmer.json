@@ -11,5 +11,8 @@
   "openEsDe": "បើក ES-DE",
   "esDeMissing": "មិនបានដំឡើង ES-DE ទេ",
   "diagnostics": "ការវិនិច្ឆ័យ",
-  "libraryEmpty": "រកមិនឃើញហ្គេមនៅក្នុងថតរ៉ូម ES-DE ទេ"
+  "libraryEmpty": "រកមិនឃើញហ្គេមនៅក្នុងថតរ៉ូម ES-DE ទេ",
+  "esDeFolderMissing": "រកមិនឃើញថត ES-DE ទេ។ សូមបើក ES-DE មួយដងដើម្បីបង្កើតវា។",
+  "setupInstallFailed": "មិនអាចដំឡើងស្គ្រីប ES-DE បានទេ",
+  "setupOpenFailed": "មិនអាចបើកអេក្រង់ការកំណត់នោះបានទេ"
 }

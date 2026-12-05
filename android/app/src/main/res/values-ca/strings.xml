@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE no està instal·lat</string>
     <string name="diagnostics">Diagnòstic</string>
     <string name="libraryEmpty">No s\'han trobat jocs a la carpeta de ROM d\'ES-DE</string>
+    <string name="esDeFolderMissing">No s\'ha trobat la carpeta d\'ES-DE. Obre ES-DE una vegada per crear-la.</string>
+    <string name="setupInstallFailed">No s\'han pogut instal·lar els scripts d\'ES-DE</string>
+    <string name="setupOpenFailed">No s\'ha pogut obrir aquesta pantalla de configuració</string>
 </resources>

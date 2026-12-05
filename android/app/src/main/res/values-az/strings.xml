@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE quraşdırılmayıb</string>
     <string name="diagnostics">Diaqnostika</string>
     <string name="libraryEmpty">ES-DE ROM qovluğunda oyun tapılmadı</string>
+    <string name="esDeFolderMissing">ES-DE qovluğu tapılmadı. Onu yaratmaq üçün ES-DE-ni bir dəfə açın.</string>
+    <string name="setupInstallFailed">ES-DE skriptlərini quraşdırmaq mümkün olmadı</string>
+    <string name="setupOpenFailed">Bu ayarlar ekranını açmaq mümkün olmadı</string>
 </resources>

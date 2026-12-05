@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE nije instaliran</string>
     <string name="diagnostics">Dijagnostika</string>
     <string name="libraryEmpty">Nema igara u ES-DE ROM folderu</string>
+    <string name="esDeFolderMissing">ES-DE folder nije pronađen. Otvorite ES-DE jednom da ga kreirate.</string>
+    <string name="setupInstallFailed">Nije moguće instalirati ES-DE skripte</string>
+    <string name="setupOpenFailed">Nije moguće otvoriti taj ekran postavki</string>
 </resources>

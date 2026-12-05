@@ -35,4 +35,7 @@
     <string name="esDeMissing">未安装 ES-DE</string>
     <string name="diagnostics">诊断</string>
     <string name="libraryEmpty">在 ES-DE 的 ROM 文件夹中未找到游戏</string>
+    <string name="esDeFolderMissing">未找到 ES-DE 文件夹。请先打开一次 ES-DE 以创建它。</string>
+    <string name="setupInstallFailed">无法安装 ES-DE 脚本</string>
+    <string name="setupOpenFailed">无法打开该设置页面</string>
 </resources>

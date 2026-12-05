@@ -11,5 +11,8 @@
   "openEsDe": "Отвори ES-DE",
   "esDeMissing": "ES-DE није инсталиран",
   "diagnostics": "Дијагностика",
-  "libraryEmpty": "Нема игара у ES-DE ROM фасцикли"
+  "libraryEmpty": "Нема игара у ES-DE ROM фасцикли",
+  "esDeFolderMissing": "ES-DE фолдер није пронађен. Отворите ES-DE једном да бисте га креирали.",
+  "setupInstallFailed": "Није могуће инсталирати ES-DE скрипте",
+  "setupOpenFailed": "Није могуће отворити тај екран подешавања"
 }

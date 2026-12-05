@@ -11,5 +11,8 @@
   "openEsDe": "ເປີດ ES-DE",
   "esDeMissing": "ບໍ່ໄດ້ຕິດຕັ້ງ ES-DE",
   "diagnostics": "ການວິນິດໄສ",
-  "libraryEmpty": "ບໍ່ພົບເກມໃນໂຟນເດີ ROM ຂອງ ES-DE"
+  "libraryEmpty": "ບໍ່ພົບເກມໃນໂຟນເດີ ROM ຂອງ ES-DE",
+  "esDeFolderMissing": "ບໍ່ພົບໂຟນເດີ ES-DE. ເປີດ ES-DE ຄັ້ງໜຶ່ງເພື່ອສ້າງມັນ.",
+  "setupInstallFailed": "ບໍ່ສາມາດຕິດຕັ້ງສະຄຣິບ ES-DE ໄດ້",
+  "setupOpenFailed": "ບໍ່ສາມາດເປີດໜ້າຈໍການຕັ້ງຄ່ານັ້ນໄດ້"
 }

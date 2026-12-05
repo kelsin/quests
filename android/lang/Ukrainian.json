@@ -11,5 +11,8 @@
   "openEsDe": "Відкрити ES-DE",
   "esDeMissing": "ES-DE не встановлено",
   "diagnostics": "Діагностика",
-  "libraryEmpty": "У папці ROM ES-DE ігор не знайдено"
+  "libraryEmpty": "У папці ROM ES-DE ігор не знайдено",
+  "esDeFolderMissing": "Теку ES-DE не знайдено. Відкрийте ES-DE один раз, щоб створити її.",
+  "setupInstallFailed": "Не вдалося встановити скрипти ES-DE",
+  "setupOpenFailed": "Не вдалося відкрити цей екран налаштувань"
 }

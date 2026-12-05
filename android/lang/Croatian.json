@@ -11,5 +11,8 @@
   "openEsDe": "Otvori ES-DE",
   "esDeMissing": "ES-DE nije instaliran",
   "diagnostics": "Dijagnostika",
-  "libraryEmpty": "Nema igara u ES-DE ROM mapi"
+  "libraryEmpty": "Nema igara u ES-DE ROM mapi",
+  "esDeFolderMissing": "ES-DE mapa nije pronađena. Otvorite ES-DE jednom da biste je stvorili.",
+  "setupInstallFailed": "Nije moguće instalirati ES-DE skripte",
+  "setupOpenFailed": "Nije moguće otvoriti taj zaslon postavki"
 }

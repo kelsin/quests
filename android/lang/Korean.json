@@ -11,5 +11,8 @@
   "openEsDe": "ES-DE 열기",
   "esDeMissing": "ES-DE가 설치되어 있지 않습니다",
   "diagnostics": "진단",
-  "libraryEmpty": "ES-DE ROM 폴더에서 게임을 찾을 수 없습니다"
+  "libraryEmpty": "ES-DE ROM 폴더에서 게임을 찾을 수 없습니다",
+  "esDeFolderMissing": "ES-DE 폴더를 찾을 수 없습니다. ES-DE를 한 번 열어 폴더를 만드세요.",
+  "setupInstallFailed": "ES-DE 스크립트를 설치할 수 없습니다",
+  "setupOpenFailed": "해당 설정 화면을 열 수 없습니다"
 }

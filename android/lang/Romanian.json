@@ -11,5 +11,8 @@
   "openEsDe": "Deschide ES-DE",
   "esDeMissing": "ES-DE nu este instalat",
   "diagnostics": "Diagnostic",
-  "libraryEmpty": "Nu s-au găsit jocuri în folderul ROM ES-DE"
+  "libraryEmpty": "Nu s-au găsit jocuri în folderul ROM ES-DE",
+  "esDeFolderMissing": "Folderul ES-DE nu a fost găsit. Deschide ES-DE o dată pentru a-l crea.",
+  "setupInstallFailed": "Scripturile ES-DE nu au putut fi instalate",
+  "setupOpenFailed": "Ecranul de setări nu a putut fi deschis"
 }

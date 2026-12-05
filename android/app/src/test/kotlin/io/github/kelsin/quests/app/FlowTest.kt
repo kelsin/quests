@@ -9,14 +9,15 @@ import org.junit.Test
 
 class FlowTest {
     private val all = SetupStatus(
-        allFiles = true, usageAccess = true, notifications = true, scriptsInstalled = true, customScripts = true,
+        esDeFound = true, allFiles = true, usageAccess = true, notifications = true, scriptsInstalled = true, customScripts = true,
     )
     private val game = Game("Roms/gba/A.gba", "gba", "A", "Game Boy Advance")
     private val other = Game("Roms/gba/B.gba", "gba", "B", "Game Boy Advance")
 
     @Test
-    fun setupReadyNeedsFilesUsageAndScripts() {
+    fun setupReadyNeedsFolderFilesUsageAndScripts() {
         assertTrue(all.ready)
+        assertFalse(all.copy(esDeFound = false).ready)
         assertFalse(all.copy(allFiles = false).ready)
         assertFalse(all.copy(usageAccess = false).ready)
         assertFalse(all.copy(scriptsInstalled = false).ready)

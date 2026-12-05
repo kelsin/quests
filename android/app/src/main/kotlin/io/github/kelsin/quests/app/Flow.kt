@@ -4,14 +4,15 @@ import io.github.kelsin.quests.core.Game
 import io.github.kelsin.quests.core.Suggestion
 
 data class SetupStatus(
+    val esDeFound: Boolean,
     val allFiles: Boolean,
     val usageAccess: Boolean,
     val notifications: Boolean,
     val scriptsInstalled: Boolean,
     val customScripts: Boolean,
 ) {
-    /** Setup can be left once these are in place; notifications and ES-DE's own setting are only shown. */
-    val ready: Boolean get() = allFiles && usageAccess && scriptsInstalled
+    /** Setup can be left once ES-DE's folder is found and these are in place; notifications and ES-DE's own setting are only shown. */
+    val ready: Boolean get() = esDeFound && allFiles && usageAccess && scriptsInstalled
 }
 
 /** The app's screens; [Board] and [Suggestion] carry the board row they came from. */

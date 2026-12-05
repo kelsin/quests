@@ -35,4 +35,7 @@
     <string name="esDeMissing">ES-DE није инсталиран</string>
     <string name="diagnostics">Дијагностика</string>
     <string name="libraryEmpty">Нема игара у ES-DE ROM фасцикли</string>
+    <string name="esDeFolderMissing">ES-DE фолдер није пронађен. Отворите ES-DE једном да бисте га креирали.</string>
+    <string name="setupInstallFailed">Није могуће инсталирати ES-DE скрипте</string>
+    <string name="setupOpenFailed">Није могуће отворити тај екран подешавања</string>
 </resources>

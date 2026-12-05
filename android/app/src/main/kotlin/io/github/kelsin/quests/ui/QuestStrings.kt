@@ -39,6 +39,9 @@ object QuestStrings {
         "esDeMissing" -> R.string.esDeMissing
         "diagnostics" -> R.string.diagnostics
         "libraryEmpty" -> R.string.libraryEmpty
+        "esDeFolderMissing" -> R.string.esDeFolderMissing
+        "setupInstallFailed" -> R.string.setupInstallFailed
+        "setupOpenFailed" -> R.string.setupOpenFailed
         else -> error("unknown string key: $key")
     }
 

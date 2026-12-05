@@ -28,9 +28,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.dp
 import io.github.kelsin.quests.R
+import io.github.kelsin.quests.app.findEsDeDir
 import io.github.kelsin.quests.app.readSetupStatus
 import io.github.kelsin.quests.probe.EsDeScripts
-import java.io.File
 
 private class Step(val key: String, val granted: Boolean, val grant: (() -> Unit)?)
 
@@ -40,16 +40,17 @@ private class Step(val key: String, val granted: Boolean, val grant: (() -> Unit
  * shown but don't block.
  */
 @Composable
-fun SetupScreen(esDeDir: File, refresh: Int, onDone: () -> Unit, onDiagnostics: () -> Unit) {
+fun SetupScreen(refresh: Int, onDone: () -> Unit, onDiagnostics: () -> Unit) {
     val context = LocalContext.current
     val res = LocalResources.current
     var installs by remember { mutableIntStateOf(0) }
     var message by remember { mutableStateOf<String?>(null) }
+    val esDeDir = remember(refresh, installs) { findEsDeDir(context) }
     val status = remember(refresh, installs) { readSetupStatus(context, esDeDir) }
 
     fun open(intent: Intent) {
         runCatching { context.startActivity(intent) }.onFailure {
-            message = res.getString(R.string.probe_open_failed, it.message ?: it.javaClass.simpleName)
+            message = res.getString(R.string.setupOpenFailed)
         }
     }
 
@@ -61,11 +62,10 @@ fun SetupScreen(esDeDir: File, refresh: Int, onDone: () -> Unit, onDiagnostics: 
         Step("setupNotifications", status.notifications) {
             open(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
         },
-        Step("setupInstallScripts", status.scriptsInstalled) {
-            message = EsDeScripts.install(esDeDir).exceptionOrNull()
-                ?.let { res.getString(R.string.probe_install_failed, it.message ?: it.javaClass.simpleName) }
+        Step("setupInstallScripts", status.scriptsInstalled, if (esDeDir == null) null else ({
+            message = EsDeScripts.install(esDeDir).exceptionOrNull()?.let { res.getString(R.string.setupInstallFailed) }
             installs++
-        },
+        })),
         // ES-DE's own setting: Quests can only read it.
         Step("setupEnableScripts", status.customScripts, null),
     )
@@ -78,6 +78,7 @@ fun SetupScreen(esDeDir: File, refresh: Int, onDone: () -> Unit, onDiagnostics: 
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(text("setupTitle"), style = MaterialTheme.typography.headlineSmall)
+        if (!status.esDeFound) Text(text("esDeFolderMissing"), color = MaterialTheme.colorScheme.error)
         steps.forEachIndexed { i, step ->
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(text(step.key), Modifier.weight(1f).padding(end = 12.dp))

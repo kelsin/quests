@@ -11,5 +11,8 @@
   "openEsDe": "開啟 ES-DE",
   "esDeMissing": "未安裝 ES-DE",
   "diagnostics": "診斷",
-  "libraryEmpty": "在 ES-DE 的 ROM 資料夾中找不到遊戲"
+  "libraryEmpty": "在 ES-DE 的 ROM 資料夾中找不到遊戲",
+  "esDeFolderMissing": "找不到 ES-DE 資料夾。請先開啟一次 ES-DE 以建立它。",
+  "setupInstallFailed": "無法安裝 ES-DE 腳本",
+  "setupOpenFailed": "無法開啟該設定頁面"
 }
