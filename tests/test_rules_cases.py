@@ -12,6 +12,7 @@ from quests.core.model import Game, Quest
 from quests.core.progress import Progress, evaluate
 
 CASES_DIR = Path(__file__).resolve().parent.parent / "rules" / "cases"
+RULES_MD = CASES_DIR.parent / "RULES.md"
 
 REQUIRED = {
     "progress": """start_at_assignment_counts started_before_assignment future_interval_ignored
@@ -144,4 +145,10 @@ def test_required_cases_present():
     have = {f"{a}/{c['name']}" for a, c in CASES}
     missing = [f"{a}/{n}" for a, names in REQUIRED.items() for n in names.split()
                if f"{a}/{n}" not in have]
+    assert not missing
+
+
+def test_rules_md_mentions_every_case():
+    text = RULES_MD.read_text(encoding="utf-8")
+    missing = [f"{a}/{c['name']}" for a, c in CASES if f"`{c['name']}`" not in text]
     assert not missing

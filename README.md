@@ -24,6 +24,11 @@ four quests at a time and marks them done from on-device play data. It is a nati
   `{placeholders}` must match `English.json` (tests check this).
 - **Not supported yet**: returning to the app after a game. Quests exits when a game starts.
 
+**Rules**: [rules/RULES.md](rules/RULES.md) is the single definition of the quest rules, shared
+with the planned Android port. Constants live in `rules/rules.json` (generating
+`App/Quests/quests/core/rules.py` via `scripts/gen_rules.py`) and conformance cases in
+`rules/cases/`, which every implementation runs.
+
 State is kept in `<Saves>/spruce-quests.json`; each completed quest is appended to
 `<Saves>/spruce-quests-history.jsonl`. Play data is read from spruce's `activity.jsonl`.
 The launch path is untested on real hardware.
@@ -99,6 +104,7 @@ App/Quests/              the app, copied to the SD card
   quests/app.py          entry point and screen flow; imports PyUI (utils.logger) and ui/
   quests/ui/             PyUI screens and game library (imports PyUI)
   quests/core/           PyUI-free logic (activity reader, quest rules, state)
+rules/                   quest rules: RULES.md, rules.json constants, conformance cases/
 scripts/                 dev.sh, make-sdcard.sh, smoke.py, render_icon.py
 tests/                   pytest for quests/core and the app folder
 .github/workflows/       ci.yml, spruce-dev.yml
