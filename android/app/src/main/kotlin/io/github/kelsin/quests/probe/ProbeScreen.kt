@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -80,6 +81,23 @@ private fun saveMarkers(context: Context, markers: List<Marker>) {
 
 private fun readIfFile(file: File): String? = file.takeIf { it.isFile }?.let { runCatching { it.readText() }.getOrNull() }
 
+private data class Status(
+    val allFiles: Boolean,
+    val usageAccess: Boolean,
+    val esDeInstalled: Boolean,
+    val scriptsInstalled: Boolean,
+    val customScripts: Boolean?,
+)
+
+private fun readStatus(context: Context, dir: File) = Status(
+    allFiles = Environment.isExternalStorageManager(),
+    usageAccess = hasUsageAccess(context),
+    esDeInstalled = context.packageManager.getLaunchIntentForPackage(ES_DE_PACKAGE) != null,
+    scriptsInstalled = readIfFile(File(dir, "scripts/game-start/quests.sh")) == EsDeScripts.GAME_START &&
+        readIfFile(File(dir, "scripts/startup/quests.sh")) == EsDeScripts.STARTUP,
+    customScripts = readIfFile(File(dir, "settings/es_settings.xml"))?.let(EsDeSettings::customEventScriptsEnabled),
+)
+
 @Composable
 fun ProbeScreen(refresh: Int) {
     val context = LocalContext.current
@@ -89,15 +107,9 @@ fun ProbeScreen(refresh: Int) {
     var message by rememberSaveable { mutableStateOf("") }
     var markerCount by rememberSaveable { mutableIntStateOf(loadMarkers(context).size) }
 
-    // Status is recomputed on every recomposition: a new [refresh] (activity resumed) or a message change.
-    val allFiles = Environment.isExternalStorageManager()
-    val usageAccess = hasUsageAccess(context)
-    val esDeInstalled = context.packageManager.getLaunchIntentForPackage(ES_DE_PACKAGE) != null
-    val dir = File(esDeDir)
-    val scriptsInstalled = readIfFile(File(dir, "scripts/game-start/quests.sh")) == EsDeScripts.GAME_START &&
-        readIfFile(File(dir, "scripts/startup/quests.sh")) == EsDeScripts.STARTUP
-    val customScripts: Boolean? =
-        readIfFile(File(dir, "settings/es_settings.xml"))?.let(EsDeSettings::customEventScriptsEnabled)
+    // Re-read when the activity resumes (refresh), the folder changes, or an action posts a message.
+    val status = remember(refresh, esDeDir, message) { readStatus(context, File(esDeDir)) }
+    val (allFiles, usageAccess, esDeInstalled, scriptsInstalled, customScripts) = status
 
     @Composable fun yesNo(value: Boolean?) = stringResource(
         when (value) {
@@ -139,7 +151,7 @@ fun ProbeScreen(refresh: Int) {
             Text(stringResource(R.string.probe_grant_usage))
         }
         Button(onClick = {
-            EsDeScripts.install(dir)
+            EsDeScripts.install(File(esDeDir))
                 .onSuccess { files ->
                     message = res.getString(R.string.probe_installed, files.joinToString { it.path })
                 }
@@ -168,10 +180,12 @@ fun ProbeScreen(refresh: Int) {
             scope.launch {
                 val result = withContext(Dispatchers.IO) {
                     runCatching {
+                        // Fresh at click time, not the last composition's values.
+                        val (_, usageAccess, esDeInstalled, _, customScripts) = readStatus(context, File(esDeDir))
                         val usage = if (usageAccess) readUsage(context, now - USAGE_WINDOW_MS, now) else emptyList()
                         val report = buildReport(
                             now, device, esDeDir, customScripts, usageAccess, esDeInstalled,
-                            readIfFile(File(dir, "quests/activity.tsv")), markers, usage,
+                            readIfFile(File(esDeDir, "quests/activity.tsv")), markers, usage,
                         )
                         val out = File("/storage/emulated/0/Download/quests-probe-$now.json")
                         out.writeText(report.toString(2))
