@@ -1,0 +1,17 @@
+{
+  "slots": ["play_time", "system_time", "game_time", "bonus"],
+  "bonus_types": ["variety", "sampler", "comeback", "new_game"],
+  "constants": {
+    "PLAY_TIME_S": 1800,
+    "SYSTEM_TIME_S": 1200,
+    "GAME_TIME_S": 600,
+    "VARIETY_COUNT": 3,
+    "VARIETY_PER_GAME_S": 600,
+    "SAMPLER_COUNT": 3,
+    "SAMPLER_PER_GAME_S": 600,
+    "COMEBACK_S": 1200,
+    "COMEBACK_ABSENCE_S": 2592000,
+    "NEW_GAME_S": 1200,
+    "MIN_SYSTEM_GAMES": 5
+  }
+}
