@@ -4,6 +4,7 @@ import random
 
 from .activity import Interval
 from .model import BONUS_TYPES, MIN_SYSTEM_GAMES, SLOTS, Game, Quest, game_id
+from .rules import SAMPLER_COUNT, VARIETY_COUNT
 from .progress import History
 
 
@@ -26,9 +27,9 @@ def _eligible_bonus(catalog, intervals, recents, now) -> list:
     eligible = []
     for t in BONUS_TYPES:
         if t == "variety":
-            ok = len(catalog) >= 3
+            ok = len(catalog) >= VARIETY_COUNT
         elif t == "sampler":
-            ok = len({g.system for g in catalog}) >= 3
+            ok = len({g.system for g in catalog}) >= SAMPLER_COUNT
         elif t == "comeback":
             ok = any(hist.comeback_eligible(g.game) for g in catalog)
         else:
