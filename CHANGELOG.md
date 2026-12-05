@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.3](https://github.com/kelsin/quests/compare/v0.1.2...v0.1.3) (2026-12-05)
+
+
+### :broom: Chores
+
+* rename repo to quests ([#8](https://github.com/kelsin/quests/issues/8)) ([1a9b329](https://github.com/kelsin/quests/commit/1a9b329281605ccf0df5ddba56ed9b6458dbb114))
+
+
+### :hammer_and_wrench: Code Refactoring
+
+* drop the spruce- prefix from state and marker files ([#10](https://github.com/kelsin/quests/issues/10)) ([fd320d3](https://github.com/kelsin/quests/commit/fd320d3f5f890f155a46299fefd40ab8d38e5e6d))
+
 ## [0.1.2](https://github.com/kelsin/spruce-quests/compare/v0.1.1...v0.1.2) (2026-12-05)
 
 
