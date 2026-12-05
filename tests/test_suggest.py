@@ -2,7 +2,7 @@ import random
 
 from quests.core.activity import Interval
 from quests.core.model import Game, Quest
-from quests.core.suggest import suggest
+from quests.core.suggest import choices, suggest
 
 NOW = 10_000_000
 ASSIGNED = 9_000_000
@@ -115,3 +115,14 @@ def test_comeback_suggest_scales():
     s = suggest(quest, ivs, cat, NOW, random.Random(1))
     assert s is not None and s.game in cat
     assert time.perf_counter() - t < 1.0
+
+
+def test_choices_prefers_in_progress():
+    c = choices(q("play_time"), [iv(B, 500)], CATALOG, NOW)
+    assert c.in_progress == B
+
+
+def test_choices_candidates_sorted_and_excluded():
+    c = choices(q("play_time"), [], CATALOG, NOW, frozenset({B.game}))
+    assert c.in_progress is None
+    assert c.candidates == [A, C, D]

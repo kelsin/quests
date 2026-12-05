@@ -4,21 +4,22 @@ from dataclasses import dataclass, replace
 from typing import NamedTuple
 
 from .activity import Interval
+from .rules import (
+    BONUS_TYPES,
+    COMEBACK_ABSENCE_S,
+    COMEBACK_S,
+    GAME_TIME_S,
+    MIN_SYSTEM_GAMES,
+    NEW_GAME_S,
+    PLAY_TIME_S,
+    SAMPLER_COUNT,
+    SAMPLER_PER_GAME_S,
+    SLOTS,
+    SYSTEM_TIME_S,
+    VARIETY_COUNT,
+    VARIETY_PER_GAME_S,
+)
 
-PLAY_TIME_S = 1800
-SYSTEM_TIME_S = 1200
-GAME_TIME_S = 600
-VARIETY_COUNT = 3
-VARIETY_PER_GAME_S = 600
-SAMPLER_COUNT = 3
-SAMPLER_PER_GAME_S = 600
-COMEBACK_S = 1200
-COMEBACK_ABSENCE_S = 2592000
-NEW_GAME_S = 1200
-MIN_SYSTEM_GAMES = 5
-
-SLOTS = ("play_time", "system_time", "game_time", "bonus")
-BONUS_TYPES = ("variety", "sampler", "comeback", "new_game")
 QUEST_TYPES = SLOTS[:3] + BONUS_TYPES
 
 

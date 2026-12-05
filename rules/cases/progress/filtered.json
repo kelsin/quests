@@ -1,0 +1,86 @@
+{
+ "cases": [
+  {
+   "name": "system_time_filters_system",
+   "quest": {
+    "type": "system_time",
+    "assigned_at": 9000000,
+    "system": "GBA"
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GB/c.gb",
+     9000100,
+     9001000
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 600,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 600
+    }
+   }
+  },
+  {
+   "name": "game_time_filters_game",
+   "quest": {
+    "type": "game_time",
+    "assigned_at": 9000000,
+    "game": "Roms/GBA/a.gba"
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000400
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9001000
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 300,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 300
+    }
+   }
+  },
+  {
+   "name": "game_time_done",
+   "quest": {
+    "type": "game_time",
+    "assigned_at": 9000000,
+    "game": "Roms/GBA/a.gba"
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000700
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 600
+    }
+   }
+  }
+ ]
+}

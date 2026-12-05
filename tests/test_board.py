@@ -1,7 +1,7 @@
 import random
 
 from quests.core.activity import Interval
-from quests.core.board import Completion, describe, refresh
+from quests.core.board import Completion, Ref, describe, describe_refs, refresh
 from quests.core.model import SLOTS, Game, Quest
 from quests.core.progress import Progress
 from quests.core.strings import Strings
@@ -136,6 +136,23 @@ def test_describe_uses_given_strings(tmp_path):
     s = Strings.load(str(tmp_path), None)
     prog = Progress(done=False, remaining_s=600, remaining_count=None, credited={})
     assert describe(Quest(type="play_time", assigned_at=0), prog, s) == ("Juega 30 min", "10 min restantes")
+
+
+def test_describe_refs_game_time():
+    prog = Progress(done=False, remaining_s=601, remaining_count=None, credited={})
+    q = Quest(type="game_time", assigned_at=0, game="x", title="Kirby")
+    assert describe_refs(q, prog) == (
+        Ref("questGameTime", {"title": "Kirby", "mins": 10}), Ref("minLeft", {"mins": 11}))
+
+
+def test_describe_refs_done():
+    prog = Progress(done=True, remaining_s=0, remaining_count=None, credited={})
+    assert describe_refs(Quest(type="play_time", assigned_at=0), prog)[1] == Ref("done", {})
+
+
+def test_describe_refs_sampler_singular():
+    prog = Progress(done=False, remaining_s=None, remaining_count=1, credited={})
+    assert describe_refs(Quest(type="sampler", assigned_at=0), prog)[1] == Ref("systemLeft", {"count": 1})
 
 
 def test_tiny_library_no_crash():

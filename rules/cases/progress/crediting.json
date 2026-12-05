@@ -1,0 +1,274 @@
+{
+ "cases": [
+  {
+   "name": "start_at_assignment_counts",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000000,
+     9000600
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1200,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 600
+    }
+   }
+  },
+  {
+   "name": "started_before_assignment",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     8999999,
+     9003600
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1800,
+    "remaining_count": null,
+    "credited": {}
+   }
+  },
+  {
+   "name": "future_interval_ignored",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     10000010,
+     10000900
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1800,
+    "remaining_count": null,
+    "credited": {}
+   }
+  },
+  {
+   "name": "clipped_at_now",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9999700,
+     10000900
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1500,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 300
+    }
+   }
+  },
+  {
+   "name": "non_rom_app_ignored",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "PyUI",
+     9000100,
+     9001000
+    ],
+    [
+     "App/X/launch.sh",
+     9000100,
+     9001000
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1800,
+    "remaining_count": null,
+    "credited": {}
+   }
+  },
+  {
+   "name": "absolute_path_normalized",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/Sub/x.gba",
+     9000100,
+     9000200
+    ],
+    [
+     "/mnt/SDCARD/Roms/GBA/Sub/x.gba",
+     9000300,
+     9000350
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1650,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/Sub/x.gba": 150
+    }
+   }
+  },
+  {
+   "name": "zero_length_interval_ignored",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000100
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9000160
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": false,
+    "remaining_s": 1740,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/b.gba": 60
+    }
+   }
+  },
+  {
+   "name": "play_time_sums_games",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001000
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9001000
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 900,
+     "Roms/GBA/b.gba": 900
+    }
+   }
+  },
+  {
+   "name": "independent_crediting_play_time",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001900
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 1800
+    }
+   }
+  },
+  {
+   "name": "independent_crediting_game_time",
+   "quest": {
+    "type": "game_time",
+    "assigned_at": 9000000,
+    "game": "Roms/GBA/a.gba"
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001900
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 1800
+    }
+   }
+  },
+  {
+   "name": "independent_crediting_system_time",
+   "quest": {
+    "type": "system_time",
+    "assigned_at": 9000000,
+    "system": "GBA"
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001900
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 1800
+    }
+   }
+  }
+ ]
+}

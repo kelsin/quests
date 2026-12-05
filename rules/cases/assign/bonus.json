@@ -1,0 +1,354 @@
+{
+ "cases": [
+  {
+   "name": "bonus_all_types_eligible",
+   "slot": "bonus",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GB/g0.gba",
+     "GB",
+     "G0",
+     "Game Boy"
+    ],
+    [
+     "Roms/GB/g1.gba",
+     "GB",
+     "G1",
+     "Game Boy"
+    ],
+    [
+     "Roms/GB/g2.gba",
+     "GB",
+     "G2",
+     "Game Boy"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ]
+   ],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": [
+     "new_game",
+     "sampler",
+     "variety"
+    ]
+   }
+  },
+  {
+   "name": "bonus_avoids_previous_type",
+   "slot": "bonus",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GB/g0.gba",
+     "GB",
+     "G0",
+     "Game Boy"
+    ],
+    [
+     "Roms/GB/g1.gba",
+     "GB",
+     "G1",
+     "Game Boy"
+    ],
+    [
+     "Roms/GB/g2.gba",
+     "GB",
+     "G2",
+     "Game Boy"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ]
+   ],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": {
+    "type": "variety",
+    "assigned_at": 1
+   },
+   "expect": {
+    "choices": [
+     "new_game",
+     "sampler"
+    ]
+   }
+  },
+  {
+   "name": "bonus_only_eligible_types",
+   "slot": "bonus",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ]
+   ],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": [
+     "new_game"
+    ]
+   }
+  },
+  {
+   "name": "bonus_nothing_eligible",
+   "slot": "bonus",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ]
+   ],
+   "intervals": [
+    [
+     "Roms/GBA/g0.gba",
+     9999900,
+     9999950
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     9999900,
+     9999950
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": []
+   }
+  },
+  {
+   "name": "bonus_previous_only_option_kept",
+   "slot": "bonus",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ]
+   ],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": {
+    "type": "new_game",
+    "assigned_at": 1
+   },
+   "expect": {
+    "choices": [
+     "new_game"
+    ]
+   }
+  },
+  {
+   "name": "bonus_comeback_eligible",
+   "slot": "bonus",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ]
+   ],
+   "intervals": [
+    [
+     "Roms/GBA/g0.gba",
+     6544000,
+     6544600
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     9999900,
+     9999950
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": [
+     "comeback"
+    ]
+   }
+  },
+  {
+   "name": "bonus_comeback_not_when_recent",
+   "slot": "bonus",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ]
+   ],
+   "intervals": [
+    [
+     "Roms/GBA/g0.gba",
+     9136000,
+     9136600
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     9136000,
+     9136600
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": []
+   }
+  },
+  {
+   "name": "new_game_prior_recents",
+   "slot": "bonus",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ]
+   ],
+   "intervals": [
+    [
+     "Roms/GBA/g0.gba",
+     9999900,
+     9999950
+    ]
+   ],
+   "recents": [
+    "Roms/GBA/g0.gba",
+    "Roms/GB/zzz.gb"
+   ],
+   "now": 10000000,
+   "previous": null,
+   "expect": {
+    "choices": [
+     "new_game"
+    ],
+    "prior_recents": [
+     "Roms/GB/zzz.gb"
+    ]
+   }
+  }
+ ]
+}

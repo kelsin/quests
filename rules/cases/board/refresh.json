@@ -1,0 +1,1312 @@
+{
+ "cases": [
+  {
+   "name": "fresh_board_fills_all",
+   "slots": {},
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g5.gba",
+     "GBA",
+     "G5",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g5.gba",
+     "SNES",
+     "G5",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g3.gba",
+     "NES",
+     "G3",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g4.gba",
+     "NES",
+     "G4",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g5.gba",
+     "NES",
+     "G5",
+     "Nintendo"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [],
+    "kept": [],
+    "filled": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": []
+   }
+  },
+  {
+   "name": "completion_records_and_replaces",
+   "slots": {
+    "play_time": {
+     "type": "play_time",
+     "assigned_at": 9996000
+    }
+   },
+   "intervals": [
+    [
+     "Roms/GBA/g0.gba",
+     9997000,
+     9999000
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g5.gba",
+     "GBA",
+     "G5",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g5.gba",
+     "SNES",
+     "G5",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g3.gba",
+     "NES",
+     "G3",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g4.gba",
+     "NES",
+     "G4",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g5.gba",
+     "NES",
+     "G5",
+     "Nintendo"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [
+     "play_time"
+    ],
+    "kept": [],
+    "filled": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": [
+     {
+      "type": "play_time",
+      "system": null,
+      "game": null,
+      "title": null,
+      "assigned_at": 9996000,
+      "completed_at": 10000000,
+      "target": 1800,
+      "credited": [
+       {
+        "game": "Roms/GBA/g0.gba",
+        "system": "GBA",
+        "seconds": 2000
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "bonus_completion_record_target",
+   "slots": {
+    "bonus": {
+     "type": "variety",
+     "assigned_at": 9995000
+    }
+   },
+   "intervals": [
+    [
+     "Roms/GBA/g0.gba",
+     9996000,
+     9996650
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     9996700,
+     9997350
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     9997400,
+     9998050
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g5.gba",
+     "GBA",
+     "G5",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g5.gba",
+     "SNES",
+     "G5",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g3.gba",
+     "NES",
+     "G3",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g4.gba",
+     "NES",
+     "G4",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g5.gba",
+     "NES",
+     "G5",
+     "Nintendo"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [
+     "bonus"
+    ],
+    "kept": [],
+    "filled": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": [
+     {
+      "type": "variety",
+      "system": null,
+      "game": null,
+      "title": null,
+      "assigned_at": 9995000,
+      "completed_at": 10000000,
+      "target": {
+       "count": 3,
+       "per_game_s": 600
+      },
+      "credited": [
+       {
+        "game": "Roms/GBA/g0.gba",
+        "system": "GBA",
+        "seconds": 650
+       },
+       {
+        "game": "Roms/GBA/g1.gba",
+        "system": "GBA",
+        "seconds": 650
+       },
+       {
+        "game": "Roms/GBA/g2.gba",
+        "system": "GBA",
+        "seconds": 650
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "two_completions_in_slot_order",
+   "slots": {
+    "game_time": {
+     "type": "game_time",
+     "assigned_at": 9996000,
+     "game": "Roms/GBA/g0.gba",
+     "system": "GBA",
+     "title": "G0"
+    },
+    "play_time": {
+     "type": "play_time",
+     "assigned_at": 9996000
+    }
+   },
+   "intervals": [
+    [
+     "Roms/GBA/g0.gba",
+     9997000,
+     9999000
+    ]
+   ],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g5.gba",
+     "GBA",
+     "G5",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g5.gba",
+     "SNES",
+     "G5",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g3.gba",
+     "NES",
+     "G3",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g4.gba",
+     "NES",
+     "G4",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g5.gba",
+     "NES",
+     "G5",
+     "Nintendo"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [
+     "play_time",
+     "game_time"
+    ],
+    "kept": [],
+    "filled": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": [
+     {
+      "type": "play_time",
+      "system": null,
+      "game": null,
+      "title": null,
+      "assigned_at": 9996000,
+      "completed_at": 10000000,
+      "target": 1800,
+      "credited": [
+       {
+        "game": "Roms/GBA/g0.gba",
+        "system": "GBA",
+        "seconds": 2000
+       }
+      ]
+     },
+     {
+      "type": "game_time",
+      "system": "GBA",
+      "game": "Roms/GBA/g0.gba",
+      "title": "G0",
+      "assigned_at": 9996000,
+      "completed_at": 10000000,
+      "target": 600,
+      "credited": [
+       {
+        "game": "Roms/GBA/g0.gba",
+        "system": "GBA",
+        "seconds": 2000
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "vanished_game_replaced",
+   "slots": {
+    "game_time": {
+     "type": "game_time",
+     "assigned_at": 9999900,
+     "game": "Roms/GBA/gone.gba",
+     "system": "GBA",
+     "title": "Gone"
+    }
+   },
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g5.gba",
+     "GBA",
+     "G5",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g5.gba",
+     "SNES",
+     "G5",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g3.gba",
+     "NES",
+     "G3",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g4.gba",
+     "NES",
+     "G4",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g5.gba",
+     "NES",
+     "G5",
+     "Nintendo"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [],
+    "kept": [],
+    "filled": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": []
+   }
+  },
+  {
+   "name": "system_below_five_replaced",
+   "slots": {
+    "system_time": {
+     "type": "system_time",
+     "assigned_at": 9999900,
+     "system": "PS",
+     "system_label": "PlayStation"
+    }
+   },
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g5.gba",
+     "GBA",
+     "G5",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g5.gba",
+     "SNES",
+     "G5",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g3.gba",
+     "NES",
+     "G3",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g4.gba",
+     "NES",
+     "G4",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g5.gba",
+     "NES",
+     "G5",
+     "Nintendo"
+    ],
+    [
+     "Roms/PS/g0.gba",
+     "PS",
+     "G0",
+     "PlayStation"
+    ],
+    [
+     "Roms/PS/g1.gba",
+     "PS",
+     "G1",
+     "PlayStation"
+    ],
+    [
+     "Roms/PS/g2.gba",
+     "PS",
+     "G2",
+     "PlayStation"
+    ],
+    [
+     "Roms/PS/g3.gba",
+     "PS",
+     "G3",
+     "PlayStation"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [],
+    "kept": [],
+    "filled": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": []
+   }
+  },
+  {
+   "name": "valid_quest_kept",
+   "slots": {
+    "game_time": {
+     "type": "game_time",
+     "assigned_at": 9999900,
+     "game": "Roms/GBA/g0.gba",
+     "system": "GBA",
+     "title": "G0"
+    }
+   },
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g5.gba",
+     "GBA",
+     "G5",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g5.gba",
+     "SNES",
+     "G5",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g3.gba",
+     "NES",
+     "G3",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g4.gba",
+     "NES",
+     "G4",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g5.gba",
+     "NES",
+     "G5",
+     "Nintendo"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [],
+    "kept": [
+     "game_time"
+    ],
+    "filled": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": []
+   }
+  },
+  {
+   "name": "all_slots_kept",
+   "slots": {
+    "play_time": {
+     "type": "play_time",
+     "assigned_at": 9999900
+    },
+    "system_time": {
+     "type": "system_time",
+     "assigned_at": 9999900,
+     "system": "GBA",
+     "system_label": "Game Boy Advance"
+    },
+    "game_time": {
+     "type": "game_time",
+     "assigned_at": 9999900,
+     "game": "Roms/GBA/g0.gba",
+     "system": "GBA",
+     "title": "G0"
+    },
+    "bonus": {
+     "type": "variety",
+     "assigned_at": 9999900
+    }
+   },
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g5.gba",
+     "GBA",
+     "G5",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g5.gba",
+     "SNES",
+     "G5",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/NES/g0.gba",
+     "NES",
+     "G0",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g1.gba",
+     "NES",
+     "G1",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g2.gba",
+     "NES",
+     "G2",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g3.gba",
+     "NES",
+     "G3",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g4.gba",
+     "NES",
+     "G4",
+     "Nintendo"
+    ],
+    [
+     "Roms/NES/g5.gba",
+     "NES",
+     "G5",
+     "Nintendo"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [],
+    "kept": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "filled": [
+     "play_time",
+     "system_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": []
+   }
+  },
+  {
+   "name": "empty_catalog_keeps_named_quests",
+   "slots": {
+    "game_time": {
+     "type": "game_time",
+     "assigned_at": 9999900,
+     "game": "Roms/GBA/g0.gba",
+     "system": "GBA"
+    },
+    "system_time": {
+     "type": "system_time",
+     "assigned_at": 9999900,
+     "system": "GBA"
+    }
+   },
+   "intervals": [],
+   "catalog": [],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [],
+    "kept": [
+     "system_time",
+     "game_time"
+    ],
+    "filled": [
+     "system_time",
+     "game_time"
+    ],
+    "records": []
+   }
+  },
+  {
+   "name": "empty_library_no_slots",
+   "slots": {},
+   "intervals": [],
+   "catalog": [],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [],
+    "kept": [],
+    "filled": [],
+    "records": []
+   }
+  },
+  {
+   "name": "tiny_library_slots",
+   "slots": {},
+   "intervals": [],
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ]
+   ],
+   "recents": [],
+   "now": 10000000,
+   "expect": {
+    "completed": [],
+    "kept": [],
+    "filled": [
+     "play_time",
+     "game_time",
+     "bonus"
+    ],
+    "records": []
+   }
+  }
+ ]
+}

@@ -48,6 +48,25 @@ def _candidates(quest, cr, intervals, catalog):
     return [x for x in catalog if hist.never_played_before(x.game, quest.prior_recents)]
 
 
+class Choices(NamedTuple):
+    in_progress: "Game | None"
+    candidates: "list[Game]"
+
+
+def choices(
+    quest: Quest,
+    intervals,
+    catalog: "list[Game]",
+    now: int,
+    exclude: frozenset = frozenset(),
+) -> Choices:
+    """The deterministic part of suggest(): the in-progress game, else the pool to draw from."""
+    cr = credited(quest, intervals, now)
+    in_progress = _in_progress(quest, cr, catalog, last_played(intervals), exclude)
+    cands = [x for x in _candidates(quest, cr, intervals, catalog) if x.game not in exclude]
+    return Choices(in_progress, cands)
+
+
 def suggest(
     quest: Quest,
     intervals,
@@ -56,11 +75,9 @@ def suggest(
     rng,
     exclude: frozenset = frozenset(),
 ) -> "Suggestion | None":
-    cr = credited(quest, intervals, now)
-    game = _in_progress(quest, cr, catalog, last_played(intervals), exclude)
-    if game is not None:
-        return Suggestion(game, True)
-    cands = [x for x in _candidates(quest, cr, intervals, catalog) if x.game not in exclude]
+    in_progress, cands = choices(quest, intervals, catalog, now, exclude)
+    if in_progress is not None:
+        return Suggestion(in_progress, True)
     if not cands:
         return None
     if len(cands) == 1:
