@@ -54,7 +54,9 @@
         }
       ],
       "exclude-paths": [
-        "android"
+        "android",
+        ".github/workflows/android.yml",
+        "docs/android-notes.md"
       ]
     },
     "android": {

@@ -81,6 +81,8 @@ closed), a history file without one `play_time` record, or screens that do not c
 - **spruce Development smoke** (`.github/workflows/spruce-dev.yml`): daily, and on demand,
   sparse-clones `spruceUI/spruceOS@Development` and runs the smoke test. Screenshots and
   `pyui.log` are uploaded as an artifact.
+- **Android** (`.github/workflows/android.yml`): builds and tests the Android port in `android/` and uploads the
+  debug APK as an artifact.
 
 A red daily run can mean spruce `Development` changed something the app depends on (PyUI
 internals are not a stable API) or that our own app change broke it: push CI does not run the
@@ -93,7 +95,8 @@ run from the Actions tab.
 - **Releases** (`.github/workflows/release-please.yml`): release-please keeps a release PR open
   from the conventional commits on `main`; merging it tags `vX.Y.Z`, writes `CHANGELOG.md` and
   `version.txt`, and attaches `quests.zip` (built by `scripts/package.py`). PR titles must be
-  conventional commits (`.github/workflows/pr-title.yml`), since squash merges use them.
+  conventional commits (`.github/workflows/pr-title.yml`), since squash merges use them. The Android app is a
+  second package: merging the same release PR also tags `android-vX.Y.Z` and attaches the signed APK.
 
 ## Layout
 
@@ -108,7 +111,7 @@ rules/                   quest rules: RULES.md, rules.json constants, conformanc
 android/                 separate Gradle project: Kotlin/Compose Android port
 scripts/                 dev.sh, make-sdcard.sh, smoke.py, render_icon.py, gen_rules.py
 tests/                   pytest for quests/core and the app folder
-.github/workflows/       ci.yml, spruce-dev.yml
+.github/workflows/       ci.yml, spruce-dev.yml, android.yml, release-please.yml
 docs/spruce-notes.md     what we learned about spruce, and why the repo is shaped this way
 ```
 

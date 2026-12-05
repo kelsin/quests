@@ -33,8 +33,11 @@ Releases are made by [release-please](https://github.com/googleapis/release-plea
 spruce app:
 
 - Use [Conventional Commits](https://www.conventionalcommits.org) for commits and PR titles. A commit that touches
-  `android/` counts toward the Android release (and is left out of the spruce app's).
-- Each push to `main` updates an Android release PR. Merging it tags `android-v<version>`, creates the GitHub release and
+  `android/` counts toward the Android release; one that only touches `android/` (or the Android-only workflow and
+  notes) is left out of the spruce app's.
+- Each push to `main` updates the one combined release PR (`chore: release main`) covering both packages. Merging it tags `android-v<version>`, creates the GitHub release and
   attaches the signed `quests-android-v<version>.apk`.
+- Run `scripts/setup-signing.sh` before merging the first Android release PR, otherwise `release-apk` fails on missing
+  secrets (re-run the job after setting them).
 - Never edit `android/version.txt` or the manifest by hand. Gradle reads `versionName` from `version.txt`, and
   `versionCode` is computed from it (`1.2.3` gives `1002003`).
