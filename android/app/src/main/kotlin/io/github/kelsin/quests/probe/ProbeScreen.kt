@@ -181,10 +181,11 @@ fun ProbeScreen(refresh: Int) {
                 val result = withContext(Dispatchers.IO) {
                     runCatching {
                         // Fresh at click time, not the last composition's values.
-                        val (_, usageAccess, esDeInstalled, _, customScripts) = readStatus(context, File(esDeDir))
-                        val usage = if (usageAccess) readUsage(context, now - USAGE_WINDOW_MS, now) else emptyList()
+                        val (allFilesNow, usageAccess, esDeInstalled, scriptsNow, customScripts) = readStatus(context, File(esDeDir))
+                        val from = minOf(now - USAGE_WINDOW_MS, markers.minOfOrNull { it.ts } ?: Long.MAX_VALUE)
+                        val usage = if (usageAccess) readUsage(context, from, now) else emptyList()
                         val report = buildReport(
-                            now, device, esDeDir, customScripts, usageAccess, esDeInstalled,
+                            now, device, esDeDir, customScripts, usageAccess, esDeInstalled, scriptsNow, allFilesNow,
                             readIfFile(File(esDeDir, "quests/activity.tsv")), markers, usage,
                         )
                         val out = File("/storage/emulated/0/Download/quests-probe-$now.json")

@@ -24,9 +24,9 @@ object EsDeScripts {
 
     """.trimIndent()
 
-    /** Writes only scripts/{game-start,startup}/quests.sh and creates quests/; refuses if [esDeDir] is missing. */
+    /** Writes only scripts/{game-start,startup}/quests.sh and creates quests/; refuses unless [esDeDir] has settings/es_settings.xml. */
     fun install(esDeDir: File): Result<List<File>> = runCatching {
-        if (!esDeDir.isDirectory) error("ES-DE folder not found")
+        if (!File(esDeDir, "settings/es_settings.xml").isFile) error("ES-DE folder not found")
         val written = listOf("game-start" to GAME_START, "startup" to STARTUP).map { (event, text) ->
             val dir = File(esDeDir, "scripts/$event")
             check(dir.isDirectory || dir.mkdirs()) { "Cannot create ${dir.path}" }

@@ -35,6 +35,19 @@ class EsDeScriptsTest {
         assertEquals(rom, fields[2])
     }
 
+    private fun esDeDir(): File = tempDir().also {
+        File(it, "settings").mkdirs()
+        File(it, "settings/es_settings.xml").writeText("<bool />\n")
+    }
+
+    @Test
+    fun installRefusesFolderWithoutEsSettings() {
+        val root = tempDir()
+        val result = EsDeScripts.install(root)
+        assertEquals("ES-DE folder not found", result.exceptionOrNull()?.message)
+        assertEquals(emptySet<String>(), root.list()!!.toSet())
+    }
+
     @Test
     fun installRefusesMissingEsDeDir() {
         val missing = File(tempDir(), "ES-DE-typo")
@@ -46,7 +59,7 @@ class EsDeScriptsTest {
 
     @Test
     fun installTouchesOnlyOwnScripts() {
-        val root = tempDir()
+        val root = esDeDir()
         val other = File(root, "scripts/game-start/other.sh").apply {
             parentFile.mkdirs()
             writeText("echo mine\n")
@@ -65,7 +78,7 @@ class EsDeScriptsTest {
         assertEquals(EsDeScripts.STARTUP, File(root, "scripts/startup/quests.sh").readText())
         assertTrue(File(root, "quests").isDirectory)
         assertEquals(
-            setOf("scripts", "quests"),
+            setOf("settings", "scripts", "quests"),
             root.list()!!.toSet(),
         )
         assertEquals(setOf("other.sh", "quests.sh"), File(root, "scripts/game-start").list()!!.toSet())

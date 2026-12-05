@@ -13,6 +13,8 @@ fun buildReport(
     customEventScripts: Boolean?,
     usageAccess: Boolean,
     esDeInstalled: Boolean,
+    scriptsInstalled: Boolean,
+    allFilesAccess: Boolean,
     activityTsv: String?,
     markers: List<Marker>,
     usage: List<UsageRecord>,
@@ -23,6 +25,8 @@ fun buildReport(
     put("custom_event_scripts", customEventScripts ?: JSONObject.NULL)
     put("usage_access", usageAccess)
     put("es_de_installed", esDeInstalled)
+    put("scripts_installed", scriptsInstalled)
+    put("all_files_access", allFilesAccess)
     put("activity_tsv", activityTsv ?: JSONObject.NULL)
     put("markers", JSONArray(markers.map { JSONObject().put("ts", it.ts).put("label", it.label) }))
     put(
