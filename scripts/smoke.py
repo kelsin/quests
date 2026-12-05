@@ -27,7 +27,7 @@ SCRIPT = (
 # get_active_systems): GBA gets 6 games (system_time needs a system with >= 5),
 # SFC and MD one each (variety/sampler want several systems).
 FIXTURE_ROMS = {"GBA": ("gba", 6), "SFC": ("sfc", 1), "MD": ("md", 1)}
-WORK_MARKER = ".spruce-quests-smoke"
+WORK_MARKER = ".quests-smoke"
 TOP_BAR = 60  # rows holding the clock, which changes between shots
 
 
@@ -87,7 +87,7 @@ def main():
     # A play_time quest assigned 2 h ago and a 1900 s session an hour ago: it is
     # complete when the app opens. Both files live in the work dir's data folder.
     now = int(time.time())
-    quests_state = data / "Saves/spruce-quests.json"
+    quests_state = data / "Saves/quests.json"
     quests_state.write_text(json.dumps({
         "version": 1,
         "slots": {
@@ -145,7 +145,7 @@ def main():
         if marker not in log:
             fail(f"{log_path} lacks {marker!r}")
 
-    history_path = data / "Saves/spruce-quests-history.jsonl"
+    history_path = data / "Saves/quests-history.jsonl"
     history = history_path.read_text() if history_path.is_file() else ""
     lines = [line for line in history.splitlines() if line.strip()]
     if len(lines) != 1 or json.loads(lines[0]).get("type") != "play_time":

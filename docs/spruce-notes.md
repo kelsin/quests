@@ -61,8 +61,8 @@ start after a quest's assignment time.
 
 ## Own state
 
-`Saves/spruce-quests.json`, nested JSON; completed quests are appended to
-`Saves/spruce-quests-history.jsonl`.
+`Saves/quests.json`, nested JSON; completed quests are appended to
+`Saves/quests-history.jsonl`.
 
 ## Launching games from a native app
 
