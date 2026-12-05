@@ -103,4 +103,12 @@ class EsDeReadersTest {
             parseSystemTable(json),
         )
     }
+
+    @Test
+    fun doctypeIsRejectedBeforeParsing() {
+        assertTrue(hasDtd("<!DOCTYPE a><a/>"))
+        assertTrue(hasDtd("<!ENTITY e \"x\">"))
+        assertFalse(hasDtd("<a/>"))
+        assertNull(parseXmlFragment("<!DOCTYPE a><a/>"))
+    }
 }
