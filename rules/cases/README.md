@@ -35,9 +35,9 @@ Layout: `rules/cases/<area>/<topic>.json`, each `{"cases": [ ... ]}`. Every case
   `prior(intervals, recents)`.
 - `board`: `slots: {slot: quest}`, `intervals`, `catalog`, `recents`, `now`,
   `expect: {completed: [slot], kept: [slot], filled: [slot], records?: [record]}`.
-  `completed` is the completed slots in slot order; each `kept` slot holds its original quest
-  unchanged; `filled` is every slot holding a quest afterwards; `records` are the completion
-  records (`completed_at` is `now`). Expectations never depend on the random pick.
+  `completed` is the completed slots in slot order; `kept` is exactly the slots whose quest is
+  unchanged, listed in slot order; `filled` is every slot holding a quest afterwards, in slot order;
+  `records` are the completion records (`completed_at` is `now`). Expectations never depend on the random pick.
 - `folding`: `kind` (`game_id` or `fold_id`), `input: str`, `launch_files?: {system: file}`,
   `expect: str|null`.
 - `describe`: `quest`, `progress: {done, remaining_s, remaining_count}`,

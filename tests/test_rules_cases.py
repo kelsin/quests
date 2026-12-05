@@ -2,6 +2,7 @@
 
 import json
 import random
+import re
 from pathlib import Path
 
 import pytest
@@ -15,14 +16,14 @@ CASES_DIR = Path(__file__).resolve().parent.parent / "rules" / "cases"
 RULES_MD = CASES_DIR.parent / "RULES.md"
 
 REQUIRED = {
-    "progress": """start_at_assignment_counts started_before_assignment future_interval_ignored
+    "progress": """new_game_start_at_assignment_not_history start_at_assignment_counts started_before_assignment future_interval_ignored
         clipped_at_now non_rom_app_ignored absolute_path_normalized zero_length_interval_ignored
         play_time_sums_games system_time_filters_system game_time_filters_game
         variety_needs_600_each sampler_counts_systems comeback_needs_30_day_absence
         comeback_single_game_threshold new_game_excludes_logged_and_prior_recents
         independent_crediting_play_time independent_crediting_game_time
         comeback_straddling_interval_is_history new_game_straddling_interval_is_history""",
-    "assign": """empty_catalog_play_time empty_catalog_system_time empty_catalog_game_time
+    "assign": """system_time_avoids_previous empty_catalog_play_time empty_catalog_system_time empty_catalog_game_time
         empty_catalog_bonus system_time_needs_five_games game_time_avoids_previous
         single_game_repeat_allowed bonus_avoids_previous_type bonus_only_eligible_types
         bonus_comeback_eligible bonus_comeback_not_when_recent new_game_prior_recents""",
@@ -92,9 +93,7 @@ def run_board(c):
     )
     ex = c["expect"]
     assert [x.slot for x in comps] == ex["completed"]
-    assert sorted(s for s in out if out[s] is slots.get(s) or out[s] == slots.get(s)) == sorted(
-        ex["kept"]
-    )
+    assert [s for s in out if out[s] == slots.get(s)] == ex["kept"]
     assert list(out) == ex["filled"]
     if "records" in ex:
         assert [x.record for x in comps] == ex["records"]
@@ -151,5 +150,7 @@ def test_required_cases_present():
 
 def test_rules_md_mentions_every_case():
     text = RULES_MD.read_text(encoding="utf-8")
-    missing = [f"{a}/{c['name']}" for a, c in CASES if f"`{c['name']}`" not in text]
-    assert not missing
+    cited = set()
+    for para in re.findall(r"^Cases:.*?(?:\n\n|\Z)", text, re.S | re.M):
+        cited.update(re.findall(r"`([^`]+)`", para))
+    assert cited == {c["name"] for _, c in CASES}

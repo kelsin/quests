@@ -222,6 +222,86 @@
      "Roms/GBA/g0.gba"
     ]
    }
+  },
+  {
+   "name": "system_time_avoids_previous",
+   "slot": "system_time",
+   "catalog": [
+    [
+     "Roms/GBA/g0.gba",
+     "GBA",
+     "G0",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g1.gba",
+     "GBA",
+     "G1",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g2.gba",
+     "GBA",
+     "G2",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g3.gba",
+     "GBA",
+     "G3",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/GBA/g4.gba",
+     "GBA",
+     "G4",
+     "Game Boy Advance"
+    ],
+    [
+     "Roms/SNES/g0.gba",
+     "SNES",
+     "G0",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g1.gba",
+     "SNES",
+     "G1",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g2.gba",
+     "SNES",
+     "G2",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g3.gba",
+     "SNES",
+     "G3",
+     "Super Nintendo"
+    ],
+    [
+     "Roms/SNES/g4.gba",
+     "SNES",
+     "G4",
+     "Super Nintendo"
+    ]
+   ],
+   "intervals": [],
+   "recents": [],
+   "now": 10000000,
+   "previous": {
+    "type": "system_time",
+    "assigned_at": 9000000,
+    "system": "GBA",
+    "system_label": "Game Boy Advance"
+   },
+   "expect": {
+    "choices": [
+     "SNES"
+    ]
+   }
   }
  ]
 }

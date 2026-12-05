@@ -422,6 +422,29 @@
     "remaining_count": null,
     "credited": {}
    }
+  },
+  {
+   "name": "new_game_start_at_assignment_not_history",
+   "quest": {
+    "type": "new_game",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000000,
+     9001300
+    ]
+   ],
+   "now": 10000000,
+   "expect": {
+    "done": true,
+    "remaining_s": 0,
+    "remaining_count": null,
+    "credited": {
+     "Roms/GBA/a.gba": 1300
+    }
+   }
   }
  ]
 }

@@ -120,6 +120,7 @@ For crediting a quest, `t` is the quest's `assigned_at` and `prior` is its saved
 Cases: `comeback_needs_30_day_absence`, `comeback_latest_pre_assignment_stop_counts`,
 `comeback_exactly_30_days_eligible`, `comeback_just_under_30_days_not_eligible`,
 `comeback_straddling_interval_is_history`, `new_game_straddling_interval_is_history`,
+`new_game_start_at_assignment_not_history`,
 `new_game_excludes_logged_and_prior_recents`, `new_game_prior_recents`.
 
 ## Assignment eligibility and avoid-previous
@@ -134,9 +135,9 @@ contract, only the set of choices is. An empty catalog gives no choices for any 
 - `game_time`: every catalog game id. The quest copies the game's `system`, `system_label` and
   `title`.
 - `bonus`: each bonus type whose condition holds at `now`:
-  - `variety`: the catalog has at least 3 games (a literal 3, not `VARIETY_COUNT`);
-  - `sampler`: the catalog has games in at least 3 distinct systems (a literal 3, not
-    `SAMPLER_COUNT`);
+  - `variety`: the catalog has at least `VARIETY_COUNT` games;
+  - `sampler`: the catalog has games in at least `SAMPLER_COUNT` distinct
+    systems;
   - `comeback`: some catalog game is comeback-eligible at `now`;
   - `new_game`: some catalog game is never played at `now` with `prior(intervals, recents)`.
   A new `new_game` quest saves that `prior` set, sorted, as `prior_recents`.
@@ -151,7 +152,7 @@ Cases: `play_time_single_choice`, `system_time_needs_five_games`, `system_time_a
 `empty_catalog_play_time`, `empty_catalog_system_time`, `empty_catalog_game_time`,
 `empty_catalog_bonus`, `bonus_all_types_eligible`, `bonus_avoids_previous_type`,
 `bonus_only_eligible_types`, `bonus_nothing_eligible`, `bonus_previous_only_option_kept`,
-`bonus_comeback_eligible`, `bonus_comeback_not_when_recent`.
+`bonus_comeback_eligible`, `bonus_comeback_not_when_recent`, `system_time_avoids_previous`.
 
 ## Board refresh
 
