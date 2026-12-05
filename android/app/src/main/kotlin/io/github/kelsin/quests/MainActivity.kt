@@ -1,0 +1,37 @@
+package io.github.kelsin.quests
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import io.github.kelsin.quests.probe.ProbeScreen
+
+class MainActivity : ComponentActivity() {
+    // Bumped on every resume so the probe re-reads permissions after the user returns from a settings screen.
+    private var resumes by mutableIntStateOf(0)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+                Surface(Modifier.fillMaxSize()) {
+                    ProbeScreen(refresh = resumes)
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        resumes++
+    }
+}
