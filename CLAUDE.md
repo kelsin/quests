@@ -19,7 +19,8 @@ and spruce file paths: `docs/spruce-notes.md`.
   started after a quest's assignment counts; each quest credits independently (one session can
   count toward several quests).
 - All user-facing text goes through `Strings` keys in `App/Quests/quests/res/lang/English.json`.
-  Add each new key to every language file; tests enforce matching keys and placeholders.
+  Add each new key to every language file; tests enforce matching keys and placeholders. After changing
+  `App/Quests/quests/res/lang/*.json` or `android/lang/*.json`, run `uv run python scripts/gen_android_strings.py`.
 - Folder-launched games (PSP, EasyRPG, CoCo) log the inner launch file. `fold_id` in
   `core/model.py` folds `Roms/<SYS>/.../<dir>/<launch_file>` to the folder id, using launch files
   keyed by ROM folder name (`Library.launch_files()`); apply it to intervals (`fold_intervals`)
@@ -54,4 +55,5 @@ uv run python scripts/smoke.py --spruce ~/src/spruceOS   # headless PyUI smoke
 scripts/dev.sh                                           # windowed desktop PyUI
 uv run python scripts/render_icon.py                     # regenerate the icon
 uv run python scripts/gen_rules.py                       # regenerate rules.py and Android Rules.kt
+uv run python scripts/gen_android_strings.py             # regenerate Android strings from the lang files
 ```

@@ -41,3 +41,11 @@ spruce app:
   secrets (re-run the job after setting them).
 - Never edit `android/version.txt` or the manifest by hand. Gradle reads `versionName` from `version.txt`, and
   `versionCode` is computed from it (`1.2.3` gives `1002003`).
+
+## Generated files and scripts
+
+- `scripts/gen_android_strings.py`: string resources and `QuestStrings.kt` from `App/Quests/quests/res/lang` and `android/lang` (`--check` in CI).
+- `scripts/gen_esde_systems.py`: the ES-DE system table asset, from ES-DE's Android `es_systems.xml`.
+- `scripts/import_system_logos.py`: system logos in the assets, from an ES-DE checkout.
+- `scripts/render_icon.py --android android/app/src/main/res`: the launcher icons.
+- `android/scripts/fake-esde.sh`: pushes a small fake ES-DE setup to an emulator, for trying the app without ES-DE.
