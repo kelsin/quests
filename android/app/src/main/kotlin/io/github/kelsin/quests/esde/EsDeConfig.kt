@@ -1,5 +1,7 @@
 package io.github.kelsin.quests.esde
 
+import javax.xml.parsers.DocumentBuilderFactory
+
 data class EsDeConfig(
     val romDirectory: String?,
     val mediaDirectory: String?,
@@ -7,8 +9,12 @@ data class EsDeConfig(
     val theme: String?,
 )
 
-fun parseSettings(xml: String?, esDeDir: String): EsDeConfig {
-    val root = parseXmlFragment(xml) ?: return EsDeConfig(null, null, false, null)
+fun parseSettings(
+    xml: String?,
+    esDeDir: String,
+    factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance(),
+): EsDeConfig {
+    val root = parseXmlFragment(xml, factory) ?: return EsDeConfig(null, null, false, null)
     fun value(tag: String, name: String): String? =
         root.children(tag).firstOrNull { it.getAttribute("name") == name }
             ?.getAttribute("value")?.takeIf { it.isNotEmpty() }

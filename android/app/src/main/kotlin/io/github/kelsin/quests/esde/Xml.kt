@@ -12,11 +12,11 @@ private val DECLARATION = Regex("""^\s*<\?xml[^>]*\?>""")
 /** ES-DE files never contain a DTD; rejecting one up front keeps XXE protection independent of the parser. */
 internal fun hasDtd(xml: String): Boolean = DTD.containsMatchIn(xml)
 
-private fun DocumentBuilderFactory.tryFeature(name: String) {
+/** Best-effort hardening: Android's parser throws for some settings (e.g. setXIncludeAware, even with false). */
+private inline fun tryHarden(setting: () -> Unit) {
     try {
-        setFeature(name, true)
+        setting()
     } catch (_: Exception) {
-        // best-effort hardening: not every parser (e.g. Android's) recognises every feature
     }
 }
 
@@ -24,14 +24,14 @@ private fun DocumentBuilderFactory.tryFeature(name: String) {
  * Parses ES-DE XML that may have several top-level elements (es_settings.xml has none, gamelist.xml may start
  * with a sibling) by wrapping it in a synthetic root. Returns null when absent or malformed.
  */
-internal fun parseXmlFragment(xml: String?): Element? {
+internal fun parseXmlFragment(xml: String?): Element? = parseXmlFragment(xml, DocumentBuilderFactory.newInstance())
+
+internal fun parseXmlFragment(xml: String?, factory: DocumentBuilderFactory): Element? {
     if (xml == null || hasDtd(xml)) return null
     return try {
-        val factory = DocumentBuilderFactory.newInstance()
-        factory.tryFeature(XMLConstants.FEATURE_SECURE_PROCESSING)
-        factory.tryFeature("http://apache.org/xml/features/disallow-doctype-decl")
-        factory.isXIncludeAware = false
-        factory.isExpandEntityReferences = false
+        tryHarden { factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true) }
+        tryHarden { factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
+        tryHarden { factory.isExpandEntityReferences = false }
         val body = DECLARATION.replace(xml, "")
         factory.newDocumentBuilder().parse(InputSource(StringReader("<root>$body</root>"))).documentElement
     } catch (_: Exception) {

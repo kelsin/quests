@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import javax.xml.parsers.DocumentBuilderFactory
 
 class EsDeReadersTest {
     private val settings = """<?xml version="1.0"?>
@@ -110,5 +111,27 @@ class EsDeReadersTest {
         assertTrue(hasDtd("<!ENTITY e \"x\">"))
         assertFalse(hasDtd("<a/>"))
         assertNull(parseXmlFragment("<!DOCTYPE a><a/>"))
+    }
+
+    /** Android's DocumentBuilderFactory throws from setXIncludeAware (even with false), and may from the others. */
+    private class StrictFactory(private val inner: DocumentBuilderFactory = DocumentBuilderFactory.newInstance()) :
+        DocumentBuilderFactory() {
+        override fun newDocumentBuilder() = inner.newDocumentBuilder()
+        override fun setAttribute(name: String, value: Any) = inner.setAttribute(name, value)
+        override fun getAttribute(name: String): Any = inner.getAttribute(name)
+        override fun getFeature(name: String) = inner.getFeature(name)
+        override fun setFeature(name: String, value: Boolean) = throw UnsupportedOperationException(name)
+        override fun setXIncludeAware(state: Boolean) = throw UnsupportedOperationException()
+        override fun setExpandEntityReferences(expandEntityRef: Boolean) = throw UnsupportedOperationException()
+    }
+
+    @Test
+    fun parsesWhenTheFactoryRefusesHardening() {
+        val c = parseSettings(settings, "/storage/emulated/0/ES-DE", StrictFactory())
+        assertEquals("/storage/emulated/0/ROMs", c.romDirectory)
+        assertTrue(c.customEventScripts)
+        val games = parseGamelist("<gameList><game><path>./a.zip</path></game></gameList>", StrictFactory())
+        assertEquals(listOf("a.zip"), games.map { it.path })
+        assertEquals("a", parseXmlFragment("<a/>", StrictFactory())?.firstChild?.nodeName)
     }
 }

@@ -1,5 +1,7 @@
 package io.github.kelsin.quests.esde
 
+import javax.xml.parsers.DocumentBuilderFactory
+
 data class GamelistEntry(
     val path: String,
     val name: String?,
@@ -8,8 +10,11 @@ data class GamelistEntry(
     val folderLink: String?,
 )
 
-fun parseGamelist(xml: String?): List<GamelistEntry> {
-    val root = parseXmlFragment(xml) ?: return emptyList()
+fun parseGamelist(
+    xml: String?,
+    factory: DocumentBuilderFactory = DocumentBuilderFactory.newInstance(),
+): List<GamelistEntry> {
+    val root = parseXmlFragment(xml, factory) ?: return emptyList()
     val list = root.children("gameList").firstOrNull() ?: root
     return list.children("game", "folder").mapNotNull { e ->
         val path = e.childText("path")?.removePrefix("./")?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
