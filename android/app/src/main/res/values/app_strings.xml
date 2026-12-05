@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name" translatable="false">Quests</string>
+    <!-- Controller button names, as printed on the device. -->
+    <string name="button_a" translatable="false">A</string>
+    <string name="button_b" translatable="false">B</string>
+    <string name="button_x" translatable="false">X</string>
 
     <!-- Phase 0 probe (debug diagnostics, English only; see docs/android-notes.md). -->
     <string name="probe_title">Quests Phase 0 probe</string>
