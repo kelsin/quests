@@ -7,14 +7,19 @@ junit = "4.13.2"
 compose-bom = "2026.09.00"
 activity-compose = "1.13.0"
 org-json = "20260814"
+coil = "3.6.3"
+coroutines = "1.11.0"
 
 [libraries]
 junit = { module = "junit:junit", version.ref = "junit" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
 material3 = { module = "androidx.compose.material3:material3" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-svg = { module = "io.coil-kt.coil3:coil-svg", version.ref = "coil" }
 # android.jar's org.json is a stub that throws in local unit tests, so tests need the real one.
 org-json = { module = "org.json:json", version.ref = "org-json" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

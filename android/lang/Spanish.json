@@ -1,0 +1,18 @@
+{
+  "setupTitle": "Configuración",
+  "setupFilesAccess": "Acceso a todos los archivos",
+  "setupUsageAccess": "Acceso al uso",
+  "setupNotifications": "Notificaciones",
+  "setupInstallScripts": "Instalar scripts de ES-DE",
+  "setupEnableScripts": "En ES-DE, abre Otros ajustes y activa Habilitar scripts de eventos personalizados",
+  "setupDone": "Hecho",
+  "grant": "Conceder",
+  "granted": "Concedido",
+  "openEsDe": "Abrir ES-DE",
+  "esDeMissing": "ES-DE no está instalado",
+  "diagnostics": "Diagnóstico",
+  "libraryEmpty": "No se encontraron juegos en la carpeta de ROM de ES-DE",
+  "esDeFolderMissing": "No se encontró la carpeta de ES-DE. Abre ES-DE una vez para crearla.",
+  "setupInstallFailed": "No se pudieron instalar los scripts de ES-DE",
+  "setupOpenFailed": "No se pudo abrir esa pantalla de ajustes"
+}

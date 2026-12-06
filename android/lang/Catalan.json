@@ -1,0 +1,18 @@
+{
+  "setupTitle": "Configuració",
+  "setupFilesAccess": "Accés a tots els fitxers",
+  "setupUsageAccess": "Accés a l'ús",
+  "setupNotifications": "Notificacions",
+  "setupInstallScripts": "Instal·la els scripts d'ES-DE",
+  "setupEnableScripts": "A ES-DE, obre Altres paràmetres i activa Activa els scripts d'esdeveniments personalitzats",
+  "setupDone": "Fet",
+  "grant": "Concedeix",
+  "granted": "Concedit",
+  "openEsDe": "Obre ES-DE",
+  "esDeMissing": "ES-DE no està instal·lat",
+  "diagnostics": "Diagnòstic",
+  "libraryEmpty": "No s'han trobat jocs a la carpeta de ROM d'ES-DE",
+  "esDeFolderMissing": "No s'ha trobat la carpeta d'ES-DE. Obre ES-DE una vegada per crear-la.",
+  "setupInstallFailed": "No s'han pogut instal·lar els scripts d'ES-DE",
+  "setupOpenFailed": "No s'ha pogut obrir aquesta pantalla de configuració"
+}

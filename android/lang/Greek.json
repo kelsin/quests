@@ -1,0 +1,18 @@
+{
+  "setupTitle": "Ρύθμιση",
+  "setupFilesAccess": "Πρόσβαση σε όλα τα αρχεία",
+  "setupUsageAccess": "Πρόσβαση χρήσης",
+  "setupNotifications": "Ειδοποιήσεις",
+  "setupInstallScripts": "Εγκατάσταση σεναρίων ES-DE",
+  "setupEnableScripts": "Στο ES-DE, ανοίξτε τις Άλλες ρυθμίσεις και ενεργοποιήστε την Ενεργοποίηση προσαρμοσμένων σεναρίων συμβάντων",
+  "setupDone": "Τέλος",
+  "grant": "Παραχώρηση",
+  "granted": "Παραχωρήθηκε",
+  "openEsDe": "Άνοιγμα ES-DE",
+  "esDeMissing": "Το ES-DE δεν είναι εγκατεστημένο",
+  "diagnostics": "Διαγνωστικά",
+  "libraryEmpty": "Δεν βρέθηκαν παιχνίδια στον φάκελο ROM του ES-DE",
+  "esDeFolderMissing": "Ο φάκελος του ES-DE δεν βρέθηκε. Ανοίξτε το ES-DE μία φορά για να δημιουργηθεί.",
+  "setupInstallFailed": "Αδυναμία εγκατάστασης των σεναρίων του ES-DE",
+  "setupOpenFailed": "Αδυναμία ανοίγματος αυτής της οθόνης ρυθμίσεων"
+}

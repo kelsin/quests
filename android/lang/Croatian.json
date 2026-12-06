@@ -1,0 +1,18 @@
+{
+  "setupTitle": "Postavljanje",
+  "setupFilesAccess": "Pristup svim datotekama",
+  "setupUsageAccess": "Pristup korištenju",
+  "setupNotifications": "Obavijesti",
+  "setupInstallScripts": "Instaliraj ES-DE skripte",
+  "setupEnableScripts": "U ES-DE-u otvorite Ostale postavke i uključite Omogući prilagođene skripte događaja",
+  "setupDone": "Gotovo",
+  "grant": "Odobri",
+  "granted": "Odobreno",
+  "openEsDe": "Otvori ES-DE",
+  "esDeMissing": "ES-DE nije instaliran",
+  "diagnostics": "Dijagnostika",
+  "libraryEmpty": "Nema igara u ES-DE ROM mapi",
+  "esDeFolderMissing": "ES-DE mapa nije pronađena. Otvorite ES-DE jednom da biste je stvorili.",
+  "setupInstallFailed": "Nije moguće instalirati ES-DE skripte",
+  "setupOpenFailed": "Nije moguće otvoriti taj zaslon postavki"
+}

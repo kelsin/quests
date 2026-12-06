@@ -1,7 +1,7 @@
 package io.github.kelsin.quests.probe
 
-object EsDeSettings {
-    private val enabled = Regex("""<bool\s+name\s*=\s*"CustomEventScripts"\s+value\s*=\s*"true"\s*/>""")
+import io.github.kelsin.quests.esde.parseSettings
 
-    fun customEventScriptsEnabled(settingsXml: String): Boolean = enabled.containsMatchIn(settingsXml)
+object EsDeSettings {
+    fun customEventScriptsEnabled(settingsXml: String): Boolean = parseSettings(settingsXml, "").customEventScripts
 }

@@ -1,0 +1,18 @@
+{
+  "setupTitle": "ante lawa",
+  "setupFilesAccess": "ken ale pi lipu",
+  "setupUsageAccess": "ken pi lukin kepeken",
+  "setupNotifications": "toki sin",
+  "setupInstallScripts": "o pana e ilo toki ES-DE",
+  "setupEnableScripts": "lon ES-DE la o open e ante ante. o open e ilo toki pi pali kama pi ante",
+  "setupDone": "pini",
+  "grant": "o pana e ken",
+  "granted": "ken li lon",
+  "openEsDe": "o open e ES-DE",
+  "esDeMissing": "ES-DE li lon ala ilo sina",
+  "diagnostics": "lukin pi pakala",
+  "libraryEmpty": "sitelen musi li lon ala poki ROM pi ES-DE",
+  "esDeFolderMissing": "ma pi poki ES-DE li lon ala. o open e ES-DE tenpo wan, la ona li kama.",
+  "setupInstallFailed": "ilo ES-DE li ken ala insa e toki ilo",
+  "setupOpenFailed": "lipu pi nasin ilo ni li ken ala open"
+}

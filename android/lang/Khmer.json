@@ -1,0 +1,18 @@
+{
+  "setupTitle": "ការដំឡើង",
+  "setupFilesAccess": "ការចូលប្រើឯកសារទាំងអស់",
+  "setupUsageAccess": "ការចូលប្រើការប្រើប្រាស់",
+  "setupNotifications": "ការជូនដំណឹង",
+  "setupInstallScripts": "ដំឡើងស្គ្រីប ES-DE",
+  "setupEnableScripts": "នៅក្នុង ES-DE សូមបើកការកំណត់ផ្សេងៗ ហើយបើកការបើកស្គ្រីបព្រឹត្តិការណ៍ផ្ទាល់ខ្លួន",
+  "setupDone": "រួចរាល់",
+  "grant": "អនុញ្ញាត",
+  "granted": "បានអនុញ្ញាត",
+  "openEsDe": "បើក ES-DE",
+  "esDeMissing": "មិនបានដំឡើង ES-DE ទេ",
+  "diagnostics": "ការវិនិច្ឆ័យ",
+  "libraryEmpty": "រកមិនឃើញហ្គេមនៅក្នុងថតរ៉ូម ES-DE ទេ",
+  "esDeFolderMissing": "រកមិនឃើញថត ES-DE ទេ។ សូមបើក ES-DE មួយដងដើម្បីបង្កើតវា។",
+  "setupInstallFailed": "មិនអាចដំឡើងស្គ្រីប ES-DE បានទេ",
+  "setupOpenFailed": "មិនអាចបើកអេក្រង់ការកំណត់នោះបានទេ"
+}

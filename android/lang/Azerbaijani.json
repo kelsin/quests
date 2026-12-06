@@ -1,0 +1,18 @@
+{
+  "setupTitle": "Quraşdırma",
+  "setupFilesAccess": "Bütün fayllara giriş",
+  "setupUsageAccess": "İstifadə girişi",
+  "setupNotifications": "Bildirişlər",
+  "setupInstallScripts": "ES-DE skriptlərini quraşdır",
+  "setupEnableScripts": "ES-DE-də Digər parametrlər bölməsini açın və Fərdi hadisə skriptlərini aktiv edin",
+  "setupDone": "Hazırdır",
+  "grant": "İcazə ver",
+  "granted": "İcazə verildi",
+  "openEsDe": "ES-DE-ni aç",
+  "esDeMissing": "ES-DE quraşdırılmayıb",
+  "diagnostics": "Diaqnostika",
+  "libraryEmpty": "ES-DE ROM qovluğunda oyun tapılmadı",
+  "esDeFolderMissing": "ES-DE qovluğu tapılmadı. Onu yaratmaq üçün ES-DE-ni bir dəfə açın.",
+  "setupInstallFailed": "ES-DE skriptlərini quraşdırmaq mümkün olmadı",
+  "setupOpenFailed": "Bu ayarlar ekranını açmaq mümkün olmadı"
+}

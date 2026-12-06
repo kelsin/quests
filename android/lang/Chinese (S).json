@@ -1,0 +1,18 @@
+{
+  "setupTitle": "设置",
+  "setupFilesAccess": "所有文件访问权限",
+  "setupUsageAccess": "使用情况访问权限",
+  "setupNotifications": "通知",
+  "setupInstallScripts": "安装 ES-DE 脚本",
+  "setupEnableScripts": "在 ES-DE 中打开“其他设置”，并开启“启用自定义事件脚本”",
+  "setupDone": "完成",
+  "grant": "授予",
+  "granted": "已授予",
+  "openEsDe": "打开 ES-DE",
+  "esDeMissing": "未安装 ES-DE",
+  "diagnostics": "诊断",
+  "libraryEmpty": "在 ES-DE 的 ROM 文件夹中未找到游戏",
+  "esDeFolderMissing": "未找到 ES-DE 文件夹。请先打开一次 ES-DE 以创建它。",
+  "setupInstallFailed": "无法安装 ES-DE 脚本",
+  "setupOpenFailed": "无法打开该设置页面"
+}

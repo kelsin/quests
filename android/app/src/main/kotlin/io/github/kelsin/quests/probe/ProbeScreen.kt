@@ -1,13 +1,10 @@
 package io.github.kelsin.quests.probe
 
 import android.annotation.SuppressLint
-import android.app.AppOpsManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.os.Environment
-import android.os.Process
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +30,13 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.kelsin.quests.R
+import io.github.kelsin.quests.app.DEFAULT_ES_DE_DIR
+import io.github.kelsin.quests.app.findEsDeDir
+import io.github.kelsin.quests.app.EsDeLauncher
+import io.github.kelsin.quests.app.hasAllFilesAccess
+import io.github.kelsin.quests.app.hasUsageAccess
+import io.github.kelsin.quests.app.readIfFile
+import io.github.kelsin.quests.app.scriptsInstalled
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -40,8 +44,6 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-private const val ES_DE_PACKAGE = "org.es_de.frontend"
-private const val DEFAULT_ES_DE_DIR = "/storage/emulated/0/ES-DE"
 private const val PREFS = "probe"
 private const val PREF_MARKERS = "markers"
 private const val USAGE_WINDOW_MS = 24L * 60 * 60 * 1000
@@ -55,14 +57,6 @@ private val scenarioTexts = listOf(
     R.string.probe_scenario_6,
     R.string.probe_scenario_7,
 )
-
-// Deprecated in the newest SDK, but the replacement is not available on minSdk 30.
-@Suppress("DEPRECATION")
-private fun hasUsageAccess(context: Context): Boolean {
-    val ops = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
-    return ops.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName) ==
-        AppOpsManager.MODE_ALLOWED
-}
 
 private fun loadMarkers(context: Context): List<Marker> {
     val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(PREF_MARKERS, null) ?: return emptyList()
@@ -79,8 +73,6 @@ private fun saveMarkers(context: Context, markers: List<Marker>) {
     editor.apply()
 }
 
-private fun readIfFile(file: File): String? = file.takeIf { it.isFile }?.let { runCatching { it.readText() }.getOrNull() }
-
 private data class Status(
     val allFiles: Boolean,
     val usageAccess: Boolean,
@@ -90,11 +82,10 @@ private data class Status(
 )
 
 private fun readStatus(context: Context, dir: File) = Status(
-    allFiles = Environment.isExternalStorageManager(),
+    allFiles = hasAllFilesAccess(),
     usageAccess = hasUsageAccess(context),
-    esDeInstalled = context.packageManager.getLaunchIntentForPackage(ES_DE_PACKAGE) != null,
-    scriptsInstalled = readIfFile(File(dir, "scripts/game-start/quests.sh")) == EsDeScripts.GAME_START &&
-        readIfFile(File(dir, "scripts/startup/quests.sh")) == EsDeScripts.STARTUP,
+    esDeInstalled = EsDeLauncher.isInstalled(context),
+    scriptsInstalled = scriptsInstalled(dir),
     customScripts = readIfFile(File(dir, "settings/es_settings.xml"))?.let(EsDeSettings::customEventScriptsEnabled),
 )
 
@@ -103,7 +94,7 @@ fun ProbeScreen(refresh: Int) {
     val context = LocalContext.current
     val res = LocalResources.current
     val scope = rememberCoroutineScope()
-    var esDeDir by rememberSaveable { mutableStateOf(DEFAULT_ES_DE_DIR) }
+    var esDeDir by rememberSaveable { mutableStateOf(findEsDeDir(context)?.path ?: DEFAULT_ES_DE_DIR) }
     var message by rememberSaveable { mutableStateOf("") }
     var markerCount by rememberSaveable { mutableIntStateOf(loadMarkers(context).size) }
 

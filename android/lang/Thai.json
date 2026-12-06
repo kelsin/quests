@@ -1,0 +1,18 @@
+{
+  "setupTitle": "การตั้งค่า",
+  "setupFilesAccess": "สิทธิ์เข้าถึงไฟล์ทั้งหมด",
+  "setupUsageAccess": "สิทธิ์เข้าถึงการใช้งาน",
+  "setupNotifications": "การแจ้งเตือน",
+  "setupInstallScripts": "ติดตั้งสคริปต์ ES-DE",
+  "setupEnableScripts": "ใน ES-DE ให้เปิดการตั้งค่าอื่น ๆ แล้วเปิดใช้งานสคริปต์เหตุการณ์กำหนดเอง",
+  "setupDone": "เสร็จสิ้น",
+  "grant": "อนุญาต",
+  "granted": "อนุญาตแล้ว",
+  "openEsDe": "เปิด ES-DE",
+  "esDeMissing": "ไม่ได้ติดตั้ง ES-DE",
+  "diagnostics": "การวินิจฉัย",
+  "libraryEmpty": "ไม่พบเกมในโฟลเดอร์ ROM ของ ES-DE",
+  "esDeFolderMissing": "ไม่พบโฟลเดอร์ ES-DE เปิด ES-DE หนึ่งครั้งเพื่อสร้างโฟลเดอร์",
+  "setupInstallFailed": "ไม่สามารถติดตั้งสคริปต์ ES-DE ได้",
+  "setupOpenFailed": "ไม่สามารถเปิดหน้าจอการตั้งค่านั้นได้"
+}
