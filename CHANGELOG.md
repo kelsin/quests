@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/kelsin/quests/compare/v0.1.3...v0.2.0) (2026-12-06)
+
+
+### :video_game: Features
+
+* **android:** catalog, board, strings, art and setup ([#15](https://github.com/kelsin/quests/issues/15)) ([d28131a](https://github.com/kelsin/quests/commit/d28131a0dcb1a5d1fe58fb7f82d6abace2d281c1))
+* **android:** foundation, rules core and Phase 0 probe ([#11](https://github.com/kelsin/quests/issues/11)) ([dc7e336](https://github.com/kelsin/quests/commit/dc7e33679b543ccbba3358945c280ef86e354dd0))
+
+
+### :gear: Continuous Integration
+
+* one version and release for spruce and Android ([#13](https://github.com/kelsin/quests/issues/13)) ([6967983](https://github.com/kelsin/quests/commit/696798347a4d83ef391d4dfa6805aace70e5914a))
+
 ## [0.1.3](https://github.com/kelsin/quests/compare/v0.1.2...v0.1.3) (2026-12-05)
 
 
