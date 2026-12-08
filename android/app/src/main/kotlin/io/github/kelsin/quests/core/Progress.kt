@@ -89,3 +89,15 @@ fun evaluate(quest: Quest, intervals: List<Interval>, now: Long): Progress {
     val left = maxOf(0L, target - (cr.values.maxOrNull() ?: 0L))
     return Progress(left == 0L, left, null, cr)
 }
+
+/** Smallest integer t in [assignedAt, now] at which the quest is done; null if not done at [now]. */
+fun finishedAt(quest: Quest, intervals: List<Interval>, now: Long): Long? {
+    if (!evaluate(quest, intervals, now).done) return null
+    var lo = minOf(quest.assignedAt, now)
+    var hi = now
+    while (lo < hi) {
+        val mid = lo + (hi - lo) / 2
+        if (evaluate(quest, intervals, mid).done) hi = mid else lo = mid + 1
+    }
+    return lo
+}

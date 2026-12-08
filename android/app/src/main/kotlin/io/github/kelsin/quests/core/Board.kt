@@ -20,7 +20,7 @@ private fun target(quest: Quest): Any = when (quest.type) {
     else -> TIME_TARGETS.getValue(quest.type)
 }
 
-private fun record(quest: Quest, progress: Progress, now: Long): JSONObject {
+private fun record(quest: Quest, progress: Progress, finished: Long): JSONObject {
     val credited = JSONArray()
     for ((g, s) in progress.credited.toSortedMap()) {
         credited.put(JSONObject().put("game", g).put("system", systemOf(g)).put("seconds", s))
@@ -31,7 +31,7 @@ private fun record(quest: Quest, progress: Progress, now: Long): JSONObject {
         .put("game", quest.game ?: JSONObject.NULL)
         .put("title", quest.title ?: JSONObject.NULL)
         .put("assigned_at", quest.assignedAt)
-        .put("completed_at", now)
+        .put("completed_at", finished)
         .put("target", target(quest))
         .put("credited", credited)
 }
@@ -68,7 +68,7 @@ fun refresh(
         val quest = slots[slot] ?: continue
         val progress = evaluate(quest, intervals, now)
         if (progress.done) {
-            completions.add(Completion(slot, quest, progress, record(quest, progress, now)))
+            completions.add(Completion(slot, quest, progress, record(quest, progress, finishedAt(quest, intervals, now)!!)))
             new(slot, quest)?.let { out[slot] = it }
         } else {
             out[slot] = quest
