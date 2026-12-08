@@ -6,6 +6,8 @@
   "another": "Trò khác",
   "back": "Quay lại",
   "promptHint": "A: Bắt đầu  X: Trò khác  B: Quay lại",
+  "loading": "Đang tải…",
+  "launching": "Đang khởi chạy {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Xong",
   "minLeft": "Còn {mins} phút",

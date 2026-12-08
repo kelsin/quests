@@ -8,6 +8,8 @@
     <string name="another">Ibang laro</string>
     <string name="back">Bumalik</string>
     <string name="promptHint">A: Simulan  X: Ibang laro  B: Bumalik</string>
+    <string name="loading">Naglo-load…</string>
+    <string name="launching">Inilulunsad ang %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Tapos na</string>
     <string name="minLeft">%1$s min na lang</string>

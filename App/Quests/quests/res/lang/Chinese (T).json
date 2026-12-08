@@ -6,6 +6,8 @@
   "another": "換個遊戲",
   "back": "返回",
   "promptHint": "A: 開始  X: 換個遊戲  B: 返回",
+  "loading": "載入中…",
+  "launching": "正在啟動 {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "完成",
   "minLeft": "剩餘 {mins} 分鐘",

@@ -8,6 +8,8 @@
     <string name="another">Druga igra</string>
     <string name="back">Nazad</string>
     <string name="promptHint">A: Počni  X: Druga igra  B: Nazad</string>
+    <string name="loading">Učitavanje…</string>
+    <string name="launching">Pokretanje %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Gotovo</string>
     <string name="minLeft">Preostalo: %1$s min</string>

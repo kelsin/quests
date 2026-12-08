@@ -8,6 +8,8 @@
     <string name="another">Başqa oyun</string>
     <string name="back">Geri</string>
     <string name="promptHint">A: Başla  X: Başqa oyun  B: Geri</string>
+    <string name="loading">Yüklənir…</string>
+    <string name="launching">%1$s işə salınır</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Bitdi</string>
     <string name="minLeft">%1$s dəq qalıb</string>

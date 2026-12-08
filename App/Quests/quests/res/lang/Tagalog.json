@@ -6,6 +6,8 @@
   "another": "Ibang laro",
   "back": "Bumalik",
   "promptHint": "A: Simulan  X: Ibang laro  B: Bumalik",
+  "loading": "Naglo-load…",
+  "launching": "Inilulunsad ang {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Tapos na",
   "minLeft": "{mins} min na lang",

@@ -6,6 +6,8 @@
   "another": "ເກມອື່ນ",
   "back": "ກັບຄືນ",
   "promptHint": "A: ເລີ່ມ  X: ເກມອື່ນ  B: ກັບຄືນ",
+  "loading": "ກຳລັງໂຫຼດ…",
+  "launching": "ກຳລັງເປີດ {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "ສຳເລັດ",
   "minLeft": "ເຫຼືອ {mins} ນາທີ",

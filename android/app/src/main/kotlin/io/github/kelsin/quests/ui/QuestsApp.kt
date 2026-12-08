@@ -23,7 +23,7 @@ fun QuestsApp(vm: QuestsViewModel, refresh: Int, onExit: () -> Unit) {
             BackHandler(onBack = vm::closeDiagnostics)
             ProbeScreen(refresh)
         }
-        Screen.Loading -> Unit
+        Screen.Loading -> LoadingScreen()
         is Screen.Completion -> {
             val completions = vm.loaded?.board?.completions.orEmpty()
             if (s.index < completions.size) CompletionScreen(completions[s.index], vm::dismissCompletion)

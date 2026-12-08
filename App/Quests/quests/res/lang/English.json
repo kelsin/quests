@@ -6,6 +6,8 @@
   "another": "Another",
   "back": "Back",
   "promptHint": "A: Start  X: Another  B: Back",
+  "loading": "Loading…",
+  "launching": "Launching {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Done",
   "minLeft": "{mins} min left",

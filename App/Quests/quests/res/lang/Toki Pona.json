@@ -6,6 +6,8 @@
   "another": "musi ante",
   "back": "tawa monsi",
   "promptHint": "A: open  X: musi ante  B: tawa monsi",
+  "loading": "ilo li kama…",
+  "launching": "mi open e {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "pini",
   "minLeft": "tenpo {mins} li lon",

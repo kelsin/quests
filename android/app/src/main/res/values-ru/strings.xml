@@ -8,6 +8,8 @@
     <string name="another">Другая игра</string>
     <string name="back">Назад</string>
     <string name="promptHint">A: Начать  X: Другая игра  B: Назад</string>
+    <string name="loading">Загрузка…</string>
+    <string name="launching">Запуск %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Готово</string>
     <string name="minLeft">Осталось: %1$s мин</string>

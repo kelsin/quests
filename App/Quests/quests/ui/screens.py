@@ -1,6 +1,7 @@
 """Quest screens built from PyUI views."""
 
 from controller.controller_inputs import ControllerInput
+from display.display import Display
 from menus.common.bottom_bar import BottomBarHint
 from views.grid_or_list_entry import GridOrListEntry
 from views.view_creator import ViewCreator
@@ -22,6 +23,14 @@ def _wait(strings, options, inputs, selected_index=0, hints=None):
         selected = view.get_selection(inputs)
         if selected is not None and selected.get_input() in inputs:
             return selected
+
+
+def show_loading(strings) -> None:
+    Display.display_message(strings.get("loading"), 0)
+
+
+def show_launching(strings, quest_title: str, game: Game) -> None:
+    Display.display_message_multiline([quest_title, strings.get("launching", game=game.title), game.system_label], 0)
 
 
 def confirm_completion(strings, title: str, summary: str) -> None:

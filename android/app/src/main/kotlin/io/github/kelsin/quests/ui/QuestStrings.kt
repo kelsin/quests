@@ -12,6 +12,8 @@ object QuestStrings {
         "another" -> R.string.another
         "back" -> R.string.back
         "promptHint" -> R.string.promptHint
+        "loading" -> R.string.loading
+        "launching" -> R.string.launching
         "promptDesc" -> R.string.promptDesc
         "done" -> R.string.done
         "minLeft" -> R.string.minLeft
@@ -46,6 +48,7 @@ object QuestStrings {
     }
 
     val ARGS: Map<String, List<String>> = mapOf(
+        "launching" to listOf("game"),
         "promptDesc" to listOf("system", "hint"),
         "minLeft" to listOf("mins"),
         "gameLeft" to listOf("count"),

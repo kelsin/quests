@@ -8,6 +8,8 @@
     <string name="another">換個遊戲</string>
     <string name="back">返回</string>
     <string name="promptHint">A: 開始  X: 換個遊戲  B: 返回</string>
+    <string name="loading">載入中…</string>
+    <string name="launching">正在啟動 %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">完成</string>
     <string name="minLeft">剩餘 %1$s 分鐘</string>

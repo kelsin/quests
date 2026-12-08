@@ -6,6 +6,8 @@
   "another": "Інша гра",
   "back": "Назад",
   "promptHint": "A: Почати  X: Інша гра  B: Назад",
+  "loading": "Завантаження…",
+  "launching": "Запуск {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Готово",
   "minLeft": "Залишилось: {mins} хв",

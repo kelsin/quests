@@ -77,10 +77,11 @@ def _pick_game(quest, intervals, library, now, rng, strings):
 def run():
     _log().info("Quests: opened")
     opened = time.monotonic()
-    rng = random.Random()
-    library = Library()
     with timed("strings"):
         strings = _strings()
+    screens.show_loading(strings)
+    rng = random.Random()
+    library = Library()
     activity_path, state_path, history_path = paths()
 
     now = int(time.time())
@@ -115,6 +116,7 @@ def run():
         game = _pick_game(quest, intervals, library, now, rng, strings)
         if game is None:
             continue
+        screens.show_launching(strings, describe(quest, evaluate(quest, intervals, now), strings)[0], game)
         if saved:
             _save(state_path, slots)
         else:

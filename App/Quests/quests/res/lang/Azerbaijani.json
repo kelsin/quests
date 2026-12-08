@@ -6,6 +6,8 @@
   "another": "Başqa oyun",
   "back": "Geri",
   "promptHint": "A: Başla  X: Başqa oyun  B: Geri",
+  "loading": "Yüklənir…",
+  "launching": "{game} işə salınır",
   "promptDesc": "{system}  |  {hint}",
   "done": "Bitdi",
   "minLeft": "{mins} dəq qalıb",

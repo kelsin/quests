@@ -8,6 +8,8 @@
     <string name="another">Outro jogo</string>
     <string name="back">Voltar</string>
     <string name="promptHint">A: Iniciar  X: Outro jogo  B: Voltar</string>
+    <string name="loading">Carregando…</string>
+    <string name="launching">Iniciando %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Concluído</string>
     <string name="minLeft">Faltam %1$s min</string>

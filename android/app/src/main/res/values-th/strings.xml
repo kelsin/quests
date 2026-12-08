@@ -8,6 +8,8 @@
     <string name="another">เกมอื่น</string>
     <string name="back">กลับ</string>
     <string name="promptHint">A: เริ่ม  X: เกมอื่น  B: กลับ</string>
+    <string name="loading">กำลังโหลด…</string>
+    <string name="launching">กำลังเปิด %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">เสร็จสิ้น</string>
     <string name="minLeft">เหลือ %1$s นาที</string>

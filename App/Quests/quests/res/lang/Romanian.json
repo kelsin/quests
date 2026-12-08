@@ -6,6 +6,8 @@
   "another": "Alt joc",
   "back": "Înapoi",
   "promptHint": "A: Start  X: Alt joc  B: Înapoi",
+  "loading": "Se încarcă…",
+  "launching": "Se lansează {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Gata",
   "minLeft": "Mai sunt {mins} min",
