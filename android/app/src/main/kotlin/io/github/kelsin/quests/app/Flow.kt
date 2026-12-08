@@ -20,6 +20,7 @@ sealed interface Screen {
     data object Setup : Screen
     data object Loading : Screen
     data class Diagnostics(val back: Screen) : Screen
+    data class History(val back: Board) : Screen
     data class Completion(val index: Int) : Screen
     data class Board(val index: Int) : Screen
     data class Suggestion(val index: Int, val game: Game, val exclude: Set<String>) : Screen
@@ -30,6 +31,11 @@ sealed interface Step {
     data class Go(val screen: Screen) : Step
     data object Launch : Step
 }
+
+/** History opens from the board only and closes back to the same row. */
+fun openHistory(screen: Screen): Screen.History? = (screen as? Screen.Board)?.let { Screen.History(it) }
+
+fun closeHistory(screen: Screen.History): Screen.Board = screen.back
 
 fun afterLoad(completions: Int): Screen = if (completions > 0) Screen.Completion(0) else Screen.Board(0)
 

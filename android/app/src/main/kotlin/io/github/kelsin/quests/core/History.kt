@@ -14,8 +14,8 @@ fun recordId(card: String, slot: String, assignedAt: Long): String =
 /** The install's identity; created (and persisted when possible) if the file is missing or invalid. */
 fun loadCard(file: File): String {
     try {
-        val card = JSONObject(file.readText()).getString("card")
-        if (card.isNotEmpty()) return card
+        val card = JSONObject(file.readText()).opt("card")
+        if (card is String && card.isNotEmpty()) return card
     } catch (e: Exception) {
         // Missing, unreadable or invalid: recreate below.
     }

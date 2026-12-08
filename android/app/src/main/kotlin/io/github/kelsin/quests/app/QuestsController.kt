@@ -2,6 +2,7 @@ package io.github.kelsin.quests.app
 
 import io.github.kelsin.quests.core.Completion
 import io.github.kelsin.quests.core.Game
+import io.github.kelsin.quests.core.HistoryEntry
 import io.github.kelsin.quests.core.Interval
 import io.github.kelsin.quests.core.Quest
 import io.github.kelsin.quests.core.Ref
@@ -11,6 +12,7 @@ import io.github.kelsin.quests.core.appendHistory
 import io.github.kelsin.quests.core.describeRefs
 import io.github.kelsin.quests.core.evaluate
 import io.github.kelsin.quests.core.loadState
+import io.github.kelsin.quests.core.readHistory
 import io.github.kelsin.quests.core.refresh
 import io.github.kelsin.quests.core.saveState
 import io.github.kelsin.quests.core.stamp
@@ -42,6 +44,9 @@ class QuestsController(
     private var games: List<Game> = emptyList()
     private var now = 0L
     private var saved = false
+
+    /** Completed quests from history.jsonl, newest first. Blocking file IO: run on Dispatchers.IO. */
+    fun history(): List<HistoryEntry> = readHistory(historyFile)
 
     suspend fun open(): BoardState = lock.withLock {
         now = clock()

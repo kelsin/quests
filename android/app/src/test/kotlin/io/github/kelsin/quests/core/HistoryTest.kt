@@ -38,7 +38,9 @@ class HistoryTest {
             file.writeText(bad)
             val card = loadCard(file)
             assertTrue(bad, card.isNotEmpty())
-            assertEquals(bad, card, JSONObject(file.readText()).getString("card"))
+            val stored = JSONObject(file.readText()).opt("card")
+            assertTrue(bad, stored is String)
+            assertEquals(bad, card, stored)
         }
     }
 

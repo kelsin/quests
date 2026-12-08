@@ -61,4 +61,19 @@ class FlowTest {
         assertEquals(Screen.Completion(1), afterCompletion(0, 2))
         assertEquals(Screen.Board(0), afterCompletion(1, 2))
     }
+
+    @Test
+    fun historyOpensFromTheBoardAndReturnsToTheSameRow() {
+        val board = Screen.Board(2)
+        val history = openHistory(board)
+        assertEquals(Screen.History(board), history)
+        assertEquals(board, closeHistory(history!!))
+    }
+
+    @Test
+    fun historyOnlyOpensFromTheBoard() {
+        assertEquals(null, openHistory(Screen.Setup))
+        assertEquals(null, openHistory(Screen.Completion(0)))
+        assertEquals(null, openHistory(Screen.History(Screen.Board(0))))
+    }
 }

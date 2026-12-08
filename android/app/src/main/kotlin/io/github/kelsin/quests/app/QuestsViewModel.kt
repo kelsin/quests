@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.kelsin.quests.core.HistoryEntry
 import io.github.kelsin.quests.core.Ref
 import io.github.kelsin.quests.core.loadCard
 import io.github.kelsin.quests.esde.Catalog
@@ -60,6 +61,10 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
     var notice: Ref? by mutableStateOf(null)
         private set
 
+    /** The completed quests shown by History; empty until read (and while the screen is closed). */
+    var history: List<HistoryEntry> by mutableStateOf(emptyList())
+        private set
+
     /** True once ES-DE is open: Quests closes, so its next open evaluates the play that happened meanwhile. */
     var exited by mutableStateOf(false)
         private set
@@ -93,6 +98,19 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
 
     fun closeDiagnostics() {
         (screen as? Screen.Diagnostics)?.let { screen = it.back }
+    }
+
+    fun openHistory() {
+        val data = loaded ?: return
+        screen = openHistory(screen) ?: return
+        viewModelScope.launch { history = withContext(Dispatchers.IO) { data.controller.history() } }
+    }
+
+    fun closeHistory() {
+        (screen as? Screen.History)?.let {
+            screen = closeHistory(it)
+            history = emptyList()
+        }
     }
 
     fun dismissCompletion() {

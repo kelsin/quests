@@ -19,5 +19,6 @@ class DeviceNameTest {
         assertEquals("pocket-nova", deviceName(null, "Pocket Nova"))
         assertEquals("pocketnova", deviceName("POCKETNOVA", "x"))
         assertEquals("x", deviceName("!!!", "x"))
+        assertEquals("android", deviceName("!!!", "!!!"))
     }
 }
