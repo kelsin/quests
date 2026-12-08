@@ -166,6 +166,94 @@
    ],
    "now": 10000000,
    "expect": 9002900
+  },
+  {
+   "name": "system_time_ignores_other_system",
+   "quest": {
+    "type": "system_time",
+    "assigned_at": 9000000,
+    "system": "GBA"
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GB/c.gb",
+     9000800,
+     9002000
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9002100,
+     9002700
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9002700
+  },
+  {
+   "name": "game_time_ignores_other_game",
+   "quest": {
+    "type": "game_time",
+    "assigned_at": 9000000,
+    "game": "Roms/GBA/a.gba"
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000400
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000500,
+     9001500
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9001600,
+     9001900
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9001900
+  },
+  {
+   "name": "new_game_excludes_game_played_before_assignment",
+   "quest": {
+    "type": "new_game",
+    "assigned_at": 9000000,
+    "prior_recents": [
+     "Roms/GB/c.gb"
+    ]
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     8999500,
+     8999900
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000800,
+     9003000
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000100,
+     9000700
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9001000,
+     9001600
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9001600
   }
  ]
 }

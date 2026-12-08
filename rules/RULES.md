@@ -111,7 +111,9 @@ as `completed_at`; their `credited` is still evaluated at `now`.
 
 Cases: `single_interval_crosses_mid`, `sum_of_games_crosses_on_second_game`,
 `interval_before_assignment_never_counts`, `not_done_is_null`, `comeback_single_game_not_sum`,
-`variety_third_game_crossing`, `sampler_third_system_crossing`.
+`variety_third_game_crossing`, `sampler_third_system_crossing`,
+`system_time_ignores_other_system`, `game_time_ignores_other_game`,
+`new_game_excludes_game_played_before_assignment`.
 
 ## Comeback and new-game history
 
