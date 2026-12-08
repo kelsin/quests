@@ -8,7 +8,9 @@ import io.github.kelsin.quests.core.saveState
 import io.github.kelsin.quests.esde.Catalog
 import io.github.kelsin.quests.esde.EsDeConfig
 import io.github.kelsin.quests.esde.SystemInfo
+import io.github.kelsin.quests.core.recordId
 import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -36,8 +38,8 @@ class QuestsControllerTest {
 
     private fun catalog() = Catalog(File(tmp.root, "ES-DE"), EsDeConfig(File(tmp.root, "ROMs").path, null, false, null), table)
 
-    private fun controller(log: PlayLog = EmptyPlayLog, clock: () -> Long = { 5000L }) =
-        QuestsController(state, history, catalog(), log, Random(1), clock)
+    private fun controller(log: PlayLog = EmptyPlayLog, clock: () -> Long = { 5000L }, mirror: File? = null) =
+        QuestsController(state, history, "card-1", "dev-1", catalog(), log, Random(1), clock, mirror)
 
     private fun historyLines() = if (history.exists()) history.readLines() else emptyList()
 
@@ -65,6 +67,40 @@ class QuestsControllerTest {
         assertEquals(Rules.SLOTS.size, loadState(state).size)
     }
 
+    private fun completingLog() = object : PlayLog {
+        override fun intervals() = listOf(Interval("Roms/gba/Game 1.gba", 2000L, 3900L))
+    }
+
+    @Test
+    fun historyMirroredAfterCompletion() = runBlocking {
+        library(12)
+        saveState(state, mapOf("play_time" to Quest("play_time", 1000L)))
+        val mirror = File(tmp.root, "ext/files/history.jsonl")
+        controller(completingLog(), mirror = mirror).open()
+        assertEquals(1, historyLines().size)
+        assertEquals(history.readText(), mirror.readText())
+    }
+
+    @Test
+    fun existingHistoryMirroredAtStartup() = runBlocking {
+        library(12)
+        history.parentFile!!.mkdirs()
+        history.writeText("{\"v\":2}\n")
+        val mirror = File(tmp.root, "ext/history.jsonl")
+        controller(mirror = mirror).open()
+        assertEquals(history.readText(), mirror.readText())
+    }
+
+    @Test
+    fun mirrorFailureDoesNotBlockAppend() = runBlocking {
+        library(12)
+        saveState(state, mapOf("play_time" to Quest("play_time", 1000L)))
+        val blocker = File(tmp.root, "blocker").also { it.writeText("x") }
+        val board = controller(completingLog(), mirror = File(blocker, "history.jsonl")).open()
+        assertEquals(listOf("play_time"), board.completions.map { it.slot })
+        assertEquals(1, historyLines().size)
+    }
+
     @Test
     fun completionRecordedOnce() = runBlocking {
         library(12)
@@ -75,6 +111,11 @@ class QuestsControllerTest {
         val first = controller(log).open()
         assertEquals(listOf("play_time"), first.completions.map { it.slot })
         assertEquals(1, historyLines().size)
+        val line = JSONObject(historyLines().single())
+        assertEquals(2, line.getInt("v"))
+        assertEquals("card-1", line.getString("card"))
+        assertEquals("dev-1", line.getString("device"))
+        assertEquals(recordId("card-1", "play_time", 1000L), line.getString("id"))
         val second = controller(log).open()
         assertTrue(second.completions.isEmpty())
         assertEquals(1, historyLines().size)

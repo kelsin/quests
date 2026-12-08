@@ -2,12 +2,16 @@ package io.github.kelsin.quests.app
 
 import android.app.Application
 import android.content.Context
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.kelsin.quests.core.HistoryEntry
 import io.github.kelsin.quests.core.Ref
+import io.github.kelsin.quests.core.loadCard
 import io.github.kelsin.quests.esde.Catalog
 import io.github.kelsin.quests.esde.parseSettings
 import io.github.kelsin.quests.esde.parseSystemTable
@@ -20,6 +24,13 @@ import kotlinx.coroutines.withContext
 
 class Loaded(val controller: QuestsController, val board: BoardState, val mediaRoot: File, val libraryEmpty: Boolean)
 
+/** Where adb can pull the history from on release builds; null when external storage is unavailable. */
+private fun externalHistory(context: Context): File? = try {
+    context.getExternalFilesDir(null)?.let { File(it, "history.jsonl") }
+} catch (e: SecurityException) {
+    null
+}
+
 /** Blocking file IO: run on Dispatchers.IO. */
 private suspend fun loadLibrary(context: Context, esDeDir: File): Loaded {
     val config = timed("settings") { parseSettings(readIfFile(File(esDeDir, "settings/es_settings.xml")), esDeDir.path) }
@@ -30,10 +41,14 @@ private suspend fun loadLibrary(context: Context, esDeDir: File): Loaded {
     val controller = QuestsController(
         File(context.filesDir, "quests.json"),
         File(context.filesDir, "history.jsonl"),
+        loadCard(File(context.filesDir, "card.json")),
+        deviceName(Settings.Global.getString(context.contentResolver, "device_name"), Build.MODEL),
         catalog,
         EmptyPlayLog,
         Random.Default,
-    ) { System.currentTimeMillis() / 1000 }
+        { System.currentTimeMillis() / 1000 },
+        externalHistory(context),
+    )
     val board = timed("open") { controller.open() }
     return Loaded(controller, board, catalog.mediaRoot(), catalog.games().isEmpty())
 }
@@ -55,11 +70,16 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
     var notice: Ref? by mutableStateOf(null)
         private set
 
+    /** The completed quests shown by History; null until read (and while the screen is closed). */
+    var history: List<HistoryEntry>? by mutableStateOf(null)
+        private set
+
     /** True once ES-DE is open: Quests closes, so its next open evaluates the play that happened meanwhile. */
     var exited by mutableStateOf(false)
         private set
 
     private var loading: Job? = null
+    private var loadingHistory: Job? = null
     private var launching = false
 
     init {
@@ -88,6 +108,21 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
 
     fun closeDiagnostics() {
         (screen as? Screen.Diagnostics)?.let { screen = it.back }
+    }
+
+    fun openHistory() {
+        val data = loaded ?: return
+        screen = openHistory(screen) ?: return
+        loadingHistory = viewModelScope.launch { history = withContext(Dispatchers.IO) { data.controller.history() } }
+    }
+
+    fun closeHistory() {
+        (screen as? Screen.History)?.let {
+            screen = closeHistory(it)
+            loadingHistory?.cancel()
+            loadingHistory = null
+            history = null
+        }
     }
 
     fun dismissCompletion() {

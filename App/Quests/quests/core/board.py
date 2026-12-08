@@ -19,7 +19,7 @@ from .model import (
     Game,
     Quest,
 )
-from .progress import Progress, evaluate
+from .progress import Progress, evaluate, finished_at
 from .strings import Strings
 
 _TIME_TARGETS = {
@@ -46,14 +46,14 @@ def _target(quest: Quest):
     return _TIME_TARGETS[quest.type]
 
 
-def _record(quest: Quest, progress: Progress, now: int) -> dict:
+def _record(quest: Quest, progress: Progress, finished: int) -> dict:
     return {
         "type": quest.type,
         "system": quest.system,
         "game": quest.game,
         "title": quest.title,
         "assigned_at": quest.assigned_at,
-        "completed_at": now,
+        "completed_at": finished,
         "target": _target(quest),
         "credited": [
             {"game": g, "system": g.split("/")[1] if g.count("/") >= 2 else "", "seconds": s}
@@ -104,7 +104,7 @@ def refresh(
             continue
         progress = evaluate(quest, intervals, now)
         if progress.done:
-            completions.append(Completion(slot, quest, progress, _record(quest, progress, now)))
+            completions.append(Completion(slot, quest, progress, _record(quest, progress, finished_at(quest, intervals, now))))
             replacement = new(slot, quest)
             if replacement is not None:
                 out[slot] = replacement

@@ -27,8 +27,8 @@ import java.io.File
 private const val SYSTEM_TIME = "system_time"
 
 /**
- * The four quest slots. A on a row selects it, B exits, X and Y do nothing; focus starts on row [index]. Select, or the footer below the
- * rows, opens Diagnostics.
+ * The four quest slots. A on a row selects it, B exits, X opens History, Y does nothing; focus starts on row [index]. Select, or the footer below the
+ * rows, opens Diagnostics; the footer also opens History.
  */
 @Composable
 fun BoardScreen(
@@ -39,12 +39,13 @@ fun BoardScreen(
     index: Int,
     onSelect: (Int) -> Unit,
     onDiagnostics: () -> Unit,
+    onHistory: () -> Unit,
     onExit: () -> Unit,
 ) {
     val focus = remember { FocusRequester() }
     BackHandler(onBack = onExit)
     Column(
-        Modifier.fillMaxSize().gamepad(onX = {}, onY = {}, onB = onExit, onSelect = onDiagnostics).verticalScroll(rememberScrollState()).padding(16.dp),
+        Modifier.fillMaxSize().gamepad(onX = onHistory, onY = {}, onB = onExit, onSelect = onDiagnostics).verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(text("title"), style = MaterialTheme.typography.headlineSmall)
@@ -59,6 +60,9 @@ fun BoardScreen(
                     row.status?.let { Text(text(it), style = MaterialTheme.typography.bodyMedium) }
                 }
             }
+        }
+        Pressable(onClick = onHistory) {
+            Text(text("history"), style = MaterialTheme.typography.bodyMedium)
         }
         Pressable(onClick = onDiagnostics) {
             Text(text("diagnostics"), style = MaterialTheme.typography.bodyMedium)

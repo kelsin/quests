@@ -28,17 +28,22 @@ fun loadState(file: File): Map<String, Quest> {
     return slots
 }
 
-/** Temp file in the same directory, fsync, atomic rename. On failure the original is untouched. */
+/** Writes atomically via [writeAtomic]. */
 fun saveState(file: File, slots: Map<String, Quest>) {
-    val dir = (file.absoluteFile.parentFile ?: File(".")).also { it.mkdirs() }
     val payload = JSONObject().put("version", 1).put(
         "slots",
         JSONObject().also { o -> slots.forEach { (s, q) -> o.put(s, q.toJson()) } },
     )
+    writeAtomic(file, payload.toString().toByteArray(Charsets.UTF_8))
+}
+
+/** Temp file in the same directory, fsync, atomic rename. On failure the original is untouched. */
+internal fun writeAtomic(file: File, bytes: ByteArray) {
+    val dir = (file.absoluteFile.parentFile ?: File(".")).also { it.mkdirs() }
     val tmp = File.createTempFile(".quests-", ".tmp", dir)
     try {
         FileOutputStream(tmp).use { out ->
-            out.write(payload.toString().toByteArray(Charsets.UTF_8))
+            out.write(bytes)
             out.flush()
             out.fd.sync()
         }

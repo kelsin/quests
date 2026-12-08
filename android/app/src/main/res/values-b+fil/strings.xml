@@ -24,6 +24,10 @@
     <string name="questSampler">Maglaro ng %1$s sistema, %2$s min bawat isa</string>
     <string name="questComeback">Maglaro ng larong hindi mo nalaro sa loob ng %1$s araw nang %2$s min</string>
     <string name="questNewGame">Maglaro ng larong hindi mo pa nalalaro nang %1$s min</string>
+    <string name="history">Kasaysayan</string>
+    <string name="historyEmpty">Wala pang nakumpletong quest</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s min</string>
     <string name="setupTitle">Setup</string>
     <string name="setupFilesAccess">Access sa lahat ng file</string>
     <string name="setupUsageAccess">Access sa paggamit</string>

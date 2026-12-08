@@ -111,3 +111,17 @@ def evaluate(quest: Quest, intervals: "list[Interval]", now: int) -> Progress:
     target = COMEBACK_S if t == "comeback" else NEW_GAME_S
     left = max(0, target - max(cr.values(), default=0))
     return Progress(left == 0, left, None, cr)
+
+
+def finished_at(quest: Quest, intervals: "list[Interval]", now: int) -> "int | None":
+    """Smallest integer t in [assigned_at, now] at which the quest is done; None if not done at now."""
+    if not evaluate(quest, intervals, now).done:
+        return None
+    lo, hi = min(quest.assigned_at, now), now
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if evaluate(quest, intervals, mid).done:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo

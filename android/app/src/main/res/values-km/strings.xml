@@ -24,6 +24,10 @@
     <string name="questSampler">លេង %1$s ប្រព័ន្ធ ម្នាក់ %2$s នាទី</string>
     <string name="questComeback">លេងហ្គេមដែលមិនបានលេង %1$s ថ្ងៃ រយៈពេល %2$s នាទី</string>
     <string name="questNewGame">លេងហ្គេមដែលមិនធ្លាប់លេង %1$s នាទី</string>
+    <string name="history">ប្រវត្តិ</string>
+    <string name="historyEmpty">មិនទាន់មានបេសកកម្មដែលបានបញ្ចប់នៅឡើយ</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s នាទី</string>
     <string name="setupTitle">ការដំឡើង</string>
     <string name="setupFilesAccess">ការចូលប្រើឯកសារទាំងអស់</string>
     <string name="setupUsageAccess">ការចូលប្រើការប្រើប្រាស់</string>

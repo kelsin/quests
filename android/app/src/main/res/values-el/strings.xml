@@ -24,6 +24,10 @@
     <string name="questSampler">Παίξε %1$s συστήματα, %2$s λεπτά το καθένα</string>
     <string name="questComeback">Παίξε για %2$s λεπτά ένα παιχνίδι που δεν έπαιξες για %1$s μέρες</string>
     <string name="questNewGame">Παίξε για %1$s λεπτά ένα παιχνίδι που δεν έχεις ξαναπαίξει</string>
+    <string name="history">Ιστορικό</string>
+    <string name="historyEmpty">Δεν υπάρχουν ακόμη ολοκληρωμένες αποστολές</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s λεπτά</string>
     <string name="setupTitle">Ρύθμιση</string>
     <string name="setupFilesAccess">Πρόσβαση σε όλα τα αρχεία</string>
     <string name="setupUsageAccess">Πρόσβαση χρήσης</string>

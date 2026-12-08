@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from quests.core import assign, board, model, suggest
+from quests.core import assign, board, history, model, suggest
 from quests.core.activity import Interval
 from quests.core.model import Game, Quest
-from quests.core.progress import Progress, evaluate
+from quests.core.progress import Progress, evaluate, finished_at
 
 CASES_DIR = Path(__file__).resolve().parent.parent / "rules" / "cases"
 RULES_MD = CASES_DIR.parent / "RULES.md"
@@ -30,12 +30,18 @@ REQUIRED = {
     "board": """fresh_board_fills_all completion_records_and_replaces vanished_game_replaced
         system_below_five_replaced valid_quest_kept empty_catalog_keeps_named_quests
         empty_library_no_slots""",
+    "finish": """single_interval_crosses_mid sum_of_games_crosses_on_second_game
+        interval_before_assignment_never_counts not_done_is_null comeback_single_game_not_sum
+        variety_third_game_crossing sampler_third_system_crossing
+        system_time_ignores_other_system game_time_ignores_other_game
+        new_game_excludes_game_played_before_assignment""",
     "folding": """game_id_absolute game_id_relative game_id_myroms_not_matched fold_psp_folder
         fold_direct_child_untouched fold_other_system_untouched""",
     "describe": """play_time system_time game_time variety sampler comeback new_game done
         variety_plural sampler_singular""",
     "suggest": """in_progress_preferred sampler_skips_done_systems exclude_respected
         game_time_single_candidate""",
+    "history": "id_basic id_differs_by_assigned_at id_differs_by_slot",
 }
 
 
@@ -99,6 +105,10 @@ def run_board(c):
         assert [x.record for x in comps] == ex["records"]
 
 
+def run_finish(c):
+    assert finished_at(_quest(c["quest"]), _iv(c["intervals"]), c["now"]) == c["expect"]
+
+
 def run_folding(c):
     if c["kind"] == "game_id":
         got = model.game_id(c["input"])
@@ -125,9 +135,14 @@ def run_suggest(c):
     assert sorted(g.game for g in got.candidates) == sorted(ex["candidates"])
 
 
+def run_history(c):
+    assert history.record_id(c["card"], c["slot"], c["assigned_at"]) == c["expect"]
+
+
 RUNNERS = {
     "progress": run_progress, "assign": run_assign, "board": run_board,
-    "folding": run_folding, "describe": run_describe, "suggest": run_suggest,
+    "folding": run_folding, "finish": run_finish, "describe": run_describe, "suggest": run_suggest,
+    "history": run_history,
 }
 
 

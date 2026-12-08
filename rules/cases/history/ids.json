@@ -1,0 +1,8 @@
+{"cases": [
+  {"name": "id_basic", "card": "card-1", "slot": "play_time", "assigned_at": 1000,
+   "expect": "f73c699f34342986d1de5856bf221a21"},
+  {"name": "id_differs_by_assigned_at", "card": "card-1", "slot": "play_time", "assigned_at": 2000,
+   "expect": "f6bd20daebdc40fd84c495ecd1107d61"},
+  {"name": "id_differs_by_slot", "card": "card-1", "slot": "bonus", "assigned_at": 1000,
+   "expect": "0d925c53cb89265d01f3edbb0d856277"}
+]}

@@ -21,5 +21,9 @@
   "questVariety": "Joacă {count} jocuri, câte {mins} min",
   "questSampler": "Joacă {count} sisteme, câte {mins} min",
   "questComeback": "Joacă {mins} min un joc pe care nu l-ai jucat de {days} zile",
-  "questNewGame": "Joacă {mins} min un joc pe care nu l-ai mai jucat"
+  "questNewGame": "Joacă {mins} min un joc pe care nu l-ai mai jucat",
+  "history": "Istoric",
+  "historyEmpty": "Nicio misiune finalizată încă",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} min"
 }

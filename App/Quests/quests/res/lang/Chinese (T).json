@@ -21,5 +21,9 @@
   "questVariety": "玩 {count} 個遊戲，每個 {mins} 分鐘",
   "questSampler": "玩 {count} 個系統，每個 {mins} 分鐘",
   "questComeback": "玩一個 {days} 天沒玩過的遊戲 {mins} 分鐘",
-  "questNewGame": "玩一個從未玩過的遊戲 {mins} 分鐘"
+  "questNewGame": "玩一個從未玩過的遊戲 {mins} 分鐘",
+  "history": "歷史",
+  "historyEmpty": "尚無已完成的任務",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} 分鐘"
 }

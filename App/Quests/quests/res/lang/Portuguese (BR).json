@@ -21,5 +21,9 @@
   "questVariety": "Jogue {count} jogos, {mins} min cada",
   "questSampler": "Jogue {count} sistemas, {mins} min cada",
   "questComeback": "Jogue por {mins} min um jogo que você não joga há {days} dias",
-  "questNewGame": "Jogue por {mins} min um jogo que você nunca jogou"
+  "questNewGame": "Jogue por {mins} min um jogo que você nunca jogou",
+  "history": "Histórico",
+  "historyEmpty": "Nenhuma missão concluída ainda",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} min"
 }

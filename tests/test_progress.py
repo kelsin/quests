@@ -4,6 +4,7 @@ from quests.core.progress import (
     comeback_eligible,
     credited,
     evaluate,
+    finished_at,
     last_played,
     never_played_before,
 )
@@ -130,3 +131,14 @@ def test_game_id_needs_roms_directory():
     assert game_id("/mnt/SDCARD/Roms/PORTS/MyRoms/x") == "Roms/PORTS/MyRoms/x"
     assert game_id("MyRoms/GBA/a.gba") is None
     assert game_id("PyUI") is None
+
+
+def test_finished_at_is_none_when_not_done():
+    assert finished_at(q("play_time"), [iv(A, 600)], NOW) is None
+
+
+def test_finished_at_not_after_now():
+    ivs = [iv(A, 3600)]
+    t = finished_at(q("play_time"), ivs, ASSIGNED + 100 + 2000)
+    assert t == ASSIGNED + 100 + 1800
+    assert finished_at(q("play_time"), ivs, ASSIGNED + 100 + 1799) is None

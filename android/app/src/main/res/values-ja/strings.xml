@@ -24,6 +24,10 @@
     <string name="questSampler">%1$s機種を各%2$s分遊ぶ</string>
     <string name="questComeback">%1$s日遊んでいないゲームを%2$s分遊ぶ</string>
     <string name="questNewGame">未プレイのゲームを%1$s分遊ぶ</string>
+    <string name="history">履歴</string>
+    <string name="historyEmpty">完了したクエストはまだありません</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s 分</string>
     <string name="setupTitle">セットアップ</string>
     <string name="setupFilesAccess">すべてのファイルへのアクセス</string>
     <string name="setupUsageAccess">使用状況へのアクセス</string>

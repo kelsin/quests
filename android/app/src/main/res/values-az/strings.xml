@@ -24,6 +24,10 @@
     <string name="questSampler">%1$s sistem oyna, hər biri %2$s dəq</string>
     <string name="questComeback">%1$s gündür oynamadığın oyunu %2$s dəq oyna</string>
     <string name="questNewGame">Heç oynamadığın oyunu %1$s dəq oyna</string>
+    <string name="history">Tarixçə</string>
+    <string name="historyEmpty">Hələ tamamlanmış tapşırıq yoxdur</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s dəq</string>
     <string name="setupTitle">Quraşdırma</string>
     <string name="setupFilesAccess">Bütün fayllara giriş</string>
     <string name="setupUsageAccess">İstifadə girişi</string>

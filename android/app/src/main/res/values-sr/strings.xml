@@ -24,6 +24,10 @@
     <string name="questSampler">Odigraj %1$s sistema, po %2$s min</string>
     <string name="questComeback">Igraj igru koju nisi igrao/la %1$s dana, %2$s min</string>
     <string name="questNewGame">Igraj igru koju nikad nisi igrao/la, %1$s min</string>
+    <string name="history">Istorija</string>
+    <string name="historyEmpty">Još nema završenih zadataka</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s min</string>
     <string name="setupTitle">Подешавање</string>
     <string name="setupFilesAccess">Приступ свим датотекама</string>
     <string name="setupUsageAccess">Приступ коришћењу</string>

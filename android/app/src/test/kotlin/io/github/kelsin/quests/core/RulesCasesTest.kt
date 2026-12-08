@@ -40,7 +40,7 @@ class RulesCasesTest(private val area: String, private val case: JSONObject, @Su
     fun run() = runCase(area, case)
 }
 
-private val AREAS = setOf("progress", "assign", "board", "folding", "describe", "suggest")
+private val AREAS = setOf("progress", "assign", "board", "folding", "finish", "describe", "suggest", "history")
 
 class RulesDispatchTest {
     @Test
@@ -60,8 +60,10 @@ private fun runCase(area: String, case: JSONObject) {
         "assign" -> runAssign(case)
         "board" -> runBoard(case)
         "folding" -> runFolding(case)
+        "finish" -> runFinish(case)
         "describe" -> runDescribe(case)
         "suggest" -> runSuggest(case)
+        "history" -> runHistory(case)
         else -> fail("unknown area $area")
     }
 }
@@ -77,6 +79,11 @@ private fun runProgress(c: JSONObject) {
     assertEquals(if (ex.isNull("remaining_count")) null else ex.getInt("remaining_count"), p.remainingCount)
     val credited = ex.getJSONObject("credited")
     assertEquals(credited.keys().asSequence().associateWith { credited.getLong(it) }, p.credited)
+}
+
+private fun runFinish(c: JSONObject) {
+    val got = finishedAt(Quest.fromJson(c.getJSONObject("quest")), intervals(c.getJSONArray("intervals")), c.getLong("now"))
+    assertEquals(if (c.isNull("expect")) null else c.getLong("expect"), got)
 }
 
 private fun runFolding(c: JSONObject) {
@@ -165,4 +172,8 @@ private fun canon(v: Any?): Any? = when (v) {
     is Number -> v.toLong()
     JSONObject.NULL -> null
     else -> v
+}
+
+private fun runHistory(c: JSONObject) {
+    assertEquals(c.getString("expect"), recordId(c.getString("card"), c.getString("slot"), c.getLong("assigned_at")))
 }

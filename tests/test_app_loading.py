@@ -27,7 +27,7 @@ def test_loading_and_launch_screens_precede_launch(monkeypatch):
     screens = types.ModuleType("quests.ui.screens")
     screens.show_loading = lambda strings: events.append("loading")
     screens.show_launching = lambda strings, title, game: events.append("launching")
-    screens.show_board = lambda strings, rows, index=0: 0 if "board" not in events else None
+    screens.show_board = lambda strings, rows, index=0: ("open", 0)
     screens.confirm_completion = lambda *a: None
     library_mod = types.ModuleType("quests.ui.library")
 
@@ -44,7 +44,7 @@ def test_loading_and_launch_screens_precede_launch(monkeypatch):
             return True
 
     library_mod.Library = Library
-    library_mod.paths = lambda: ("/nonexistent/a.jsonl", "/nonexistent/q.json", "/nonexistent/h.jsonl")
+    library_mod.paths = lambda: ("/nonexistent/a.jsonl", "/nonexistent/q.json", "/nonexistent/h.jsonl", "/nonexistent/c.json")
     monkeypatch.setitem(sys.modules, "quests.ui.screens", screens)
     monkeypatch.setitem(sys.modules, "quests.ui.library", library_mod)
 

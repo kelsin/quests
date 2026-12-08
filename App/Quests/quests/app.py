@@ -6,11 +6,14 @@ from utils.py_ui_config import PyUiConfig
 
 from .core.activity import read_intervals
 from .core.board import describe, refresh
+from .core.history import load_card, stamp
+from .core.history_view import history_view
 from .core.model import SLOTS, fold_intervals, fold_quest
 from .core.progress import evaluate
 from .core.strings import Strings
 from .core.store import append_history, load_state, save_state
 from .core.suggest import suggest
+from .device import device_name
 from .ui import screens
 from .ui.library import Library, paths
 from .ui.timing import timed
@@ -82,7 +85,7 @@ def run():
     screens.show_loading(strings)
     rng = random.Random()
     library = Library()
-    activity_path, state_path, history_path = paths()
+    activity_path, state_path, history_path, card_path = paths()
 
     now = int(time.time())
     with timed("launch_files"):
@@ -95,10 +98,13 @@ def run():
     # State first: if it can't be saved, skip history so the completion isn't appended
     # again on every open.
     saved = _save(state_path, slots)
+    if completions and saved:
+        card = load_card(card_path)
+        device = device_name(card["name"])
     for completion in completions:
         _log().info(f"Quests: completed {completion.quest.type}")
         if saved:
-            _append(history_path, completion.record)
+            _append(history_path, stamp(completion.record, completion.slot, card["card"], device))
     for completion in completions:
         title, _ = describe(completion.quest, completion.progress, strings)
         screens.confirm_completion(strings, strings.get("questComplete"), title)
@@ -107,9 +113,12 @@ def run():
     index = 0
     while True:
         _log().info(f"Quests: board {len(slots)}")
-        index = screens.show_board(strings, _rows(slots, intervals, now, strings), index)
-        if index is None:
+        action, index = screens.show_board(strings, _rows(slots, intervals, now, strings), index)
+        if action == "back":
             break
+        if action == "history":
+            screens.show_history(strings, *history_view(history_path, strings))
+            continue
         quest = slots.get(SLOTS[index])
         if quest is None:
             continue
