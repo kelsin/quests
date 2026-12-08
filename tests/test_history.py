@@ -96,3 +96,10 @@ def test_entry_quest_title_uses_describe_refs(tmp_path):
     assert q.type == "play_time" and q.assigned_at == 1000
     title, _ = describe_refs(q, __import__("quests.core.progress", fromlist=["x"]).evaluate(q, [], 2000))
     assert title.key == "questPlayTime"
+
+
+def test_read_history_survives_invalid_utf8_mid_file(tmp_path):
+    from quests.core.history import read_history
+    p = tmp_path / "h.jsonl"
+    p.write_bytes(_rec(completed_at=1).encode() + b"\n\xff\xfe bad\n" + _rec(completed_at=2).encode() + b"\n")
+    assert [e.completed_at for e in read_history(str(p))] == [2, 1]

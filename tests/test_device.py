@@ -8,7 +8,7 @@ def _script(tmp_path, body):
 
 
 def test_first_line_used(tmp_path):
-    assert device.device_name("X", _script(tmp_path, "echo; echo Brick\necho other\n")) == "Brick"
+    assert device.device_name("X", _script(tmp_path, "echo; echo Brick\necho other\n")) == "brick"
 
 
 def test_missing_script_falls_back_to_name(tmp_path):
@@ -26,3 +26,7 @@ def test_hang_times_out(tmp_path, monkeypatch):
 
 def test_nothing_available_is_empty(tmp_path):
     assert device.device_name("", str(tmp_path / "none.sh")) == ""
+
+
+def test_script_line_is_lowercased(tmp_path):
+    assert device.device_name("X", _script(tmp_path, "echo Brick-Pro\n")) == "brick-pro"

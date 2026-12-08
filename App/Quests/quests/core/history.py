@@ -90,7 +90,7 @@ def read_history(path: str) -> "list[Entry]":
     """Completed quests, newest first. Skips blank, corrupt and incomplete lines."""
     entries = []
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8", errors="replace") as f:
             for line in f:
                 try:
                     entry = _entry(json.loads(line))
@@ -98,7 +98,7 @@ def read_history(path: str) -> "list[Entry]":
                     continue
                 if entry:
                     entries.append(entry)
-    except (OSError, UnicodeDecodeError):
+    except OSError:
         pass
     entries.sort(key=lambda e: e.completed_at, reverse=True)
     return entries
