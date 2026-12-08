@@ -16,11 +16,11 @@ from PIL import Image, ImageChops
 
 REPO = Path(__file__).resolve().parent.parent
 # Apps > Quests, dismiss the seeded play_time completion, view the board, open that
-# row's suggestion, start it (desktop.py logs "not launching" and returns, so the app
+# row's suggestion (after a look at History on X), start it (desktop.py logs "not launching" and returns, so the app
 # closes itself and PyUI is back on the Apps list).
 SCRIPT = (
     "right,right,a,wait:6,shot:apps,down,down,a,wait:6,a,wait:3,shot:board,"
-    "a,wait:6,shot:suggest,a,wait:6,shot:back"
+    "x,wait:3,shot:history,b,wait:3,a,wait:6,shot:suggest,a,wait:6,shot:back"
 )
 # Fixture ROMs (empty files). These systems have no BIOS requirement and PyUI lists
 # them as active on DESKTOP once they have ROMs (checked by spiking
@@ -123,7 +123,7 @@ def main():
     if result.returncode != 0:
         fail(f"desktop.py exited with {result.returncode}")
 
-    pngs = {name: shots / f"{name}.png" for name in ("apps", "board", "suggest", "back")}
+    pngs = {name: shots / f"{name}.png" for name in ("apps", "board", "history", "suggest", "back")}
     for name, path in pngs.items():
         if not path.is_file():
             fail(f"missing screenshot {path}")
@@ -150,6 +150,9 @@ def main():
     lines = [line for line in history.splitlines() if line.strip()]
     if len(lines) != 1 or json.loads(lines[0]).get("type") != "play_time":
         fail(f"{history_path} should hold one play_time record, got: {history!r}")
+    record = json.loads(lines[0])
+    if record.get("v") != 2 or not record.get("card") or not record.get("id"):
+        fail(f"history record lacks v == 2, card and id: {record!r}")
 
     try:
         kept = json.loads(quests_state.read_text())["slots"]["game_time"]["game"]
@@ -160,8 +163,10 @@ def main():
 
     if same_below_bar(pngs["board"], pngs["apps"]):
         fail("board.png is identical to apps.png below the top bar")
-    if same_below_bar(pngs["suggest"], pngs["board"]):
-        fail("suggest.png is identical to board.png: A did not open a suggestion")
+    if same_below_bar(pngs["history"], pngs["board"]):
+        fail("history.png is identical to board.png: X did not open History")
+    if same_below_bar(pngs["suggest"], pngs["history"]):
+        fail("suggest.png is identical to history.png: B did not return and A open a suggestion")
     # PyUI keeps the selection on Quests when returning, so back.png can't be
     # compared to apps.png; it must at least have left the Quests screens.
     if same_below_bar(pngs["back"], pngs["board"]):
