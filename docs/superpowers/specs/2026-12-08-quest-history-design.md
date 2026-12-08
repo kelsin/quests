@@ -53,6 +53,7 @@ Existing fields stay. New fields:
   record still lands in the log only when the app is opened.
 - `id` does not use `completed_at`, so the timestamp fix cannot change it.
 - A cloned card shares `card`; ids still differ because `assigned_at` differs.
+- Quests already on the board at clone time have identical ids on both devices, so the site will dedupe one if both complete it.
 - Old v1 lines are left as logged. On open, lines with no `card`/`id` are not rewritten (append-only
   stays append-only); the site treats missing `v` as v1 and derives nothing.
 
