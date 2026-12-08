@@ -44,7 +44,7 @@ def test_loading_and_launch_screens_precede_launch(monkeypatch):
             return True
 
     library_mod.Library = Library
-    library_mod.paths = lambda: ("/nonexistent/a.jsonl", "/nonexistent/q.json", "/nonexistent/h.jsonl")
+    library_mod.paths = lambda: ("/nonexistent/a.jsonl", "/nonexistent/q.json", "/nonexistent/h.jsonl", "/nonexistent/c.json")
     monkeypatch.setitem(sys.modules, "quests.ui.screens", screens)
     monkeypatch.setitem(sys.modules, "quests.ui.library", library_mod)
 
