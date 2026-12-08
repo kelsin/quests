@@ -9,14 +9,13 @@ sync-roms website.
 
 ## Goals
 
-- A History screen on spruce: newest first, one row per completion, with the credited games under it.
+- A History screen on spruce and on Android: newest first, one row per completion, with the credited games under it.
 - History records that merge by concatenation: each carries a stable `id`, a `card` UUID and a
   `device` name. Merge = concatenate, drop repeated `id`, sort by `completed_at`.
 - `completed_at` is when the quest was actually finished, not when the app noticed.
 
 ## Non-goals
 
-- Android History screen (record format and timestamp fix do apply to Android).
 - Upload / network sync. The export is the JSONL file itself.
 - Date-sharded files (about 300 bytes per line; one file stays small for years; shard later if the
   site wants incremental uploads).
@@ -67,12 +66,16 @@ Existing fields stay. New fields:
 - Stored lowercase. The History screen shows it as stored.
 - Renames: old lines keep the old `device`; the site groups by `card` and shows the latest `device`.
 
-## History screen (spruce)
+## History screen (spruce and Android)
 
-Reached from the board. Reads `quests-history.jsonl` via `quests/core` (new reader, stdlib only,
+Same content on both. Reached from the board. Reads `quests-history.jsonl` via `quests/core` (new reader, stdlib only,
 skips bad lines, tolerates v1). Row: quest title and completion date. Detail: type, assigned to
 completed, credited games with minutes. All text through `Strings` keys in every language file;
 regenerate Android strings afterwards. Empty state has its own string.
+
+Android: a Compose screen reading the same file through its `core` package (plain Kotlin, no
+`android.*` imports; add a history reader beside `Store.kt`), reached from the board, using the
+same string keys (regenerated into Android strings).
 
 ## Constraints
 
@@ -87,4 +90,4 @@ regenerate Android strings afterwards. Empty state has its own string.
   every quest type.
 - History screen layout, paging, and how detail is shown.
 - Where `card` and `device` are resolved (a small module used by `app.py`; core takes them as inputs).
-- Android wiring of `card`, `device`, `id` and the new `completed_at`.
+- Android wiring of `card`, `device`, `id`, the new `completed_at`, and the History screen's layout.
