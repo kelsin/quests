@@ -25,7 +25,7 @@
     <string name="questComeback">เล่นเกมที่ไม่ได้เล่นมา %1$s วัน %2$s นาที</string>
     <string name="questNewGame">เล่นเกมที่ไม่เคยเล่น %1$s นาที</string>
     <string name="history">ประวัติ</string>
-    <string name="historyEmpty">ยังไม่มีเควสต์ที่เสร็จสิ้น</string>
+    <string name="historyEmpty">ยังไม่มีภารกิจที่เสร็จสิ้น</string>
     <string name="historyDates">%1$s → %2$s</string>
     <string name="historyGame">%1$s, %2$s นาที</string>
     <string name="setupTitle">การตั้งค่า</string>

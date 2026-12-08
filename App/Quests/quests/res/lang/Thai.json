@@ -23,7 +23,7 @@
   "questComeback": "เล่นเกมที่ไม่ได้เล่นมา {days} วัน {mins} นาที",
   "questNewGame": "เล่นเกมที่ไม่เคยเล่น {mins} นาที",
   "history": "ประวัติ",
-  "historyEmpty": "ยังไม่มีเควสต์ที่เสร็จสิ้น",
+  "historyEmpty": "ยังไม่มีภารกิจที่เสร็จสิ้น",
   "historyDates": "{assigned} → {completed}",
   "historyGame": "{title}, {mins} นาที"
 }

@@ -23,7 +23,7 @@
   "questComeback": "o musi e musi pi musi ala lon tenpo suno {days}, lon tenpo {mins}",
   "questNewGame": "o musi e musi ni: sina musi ala e ona, lon tenpo {mins}",
   "history": "tenpo pini",
-  "historyEmpty": "ala li pini e ni: pali suli",
+  "historyEmpty": "tenpo pali pini li lon ala",
   "historyDates": "{assigned} → {completed}",
-  "historyGame": "{title}, {mins} tenpo"
+  "historyGame": "{title}, tenpo {mins}"
 }

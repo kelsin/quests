@@ -23,7 +23,7 @@
   "questComeback": "Spiele {mins} Min. ein Spiel, das du {days} Tage nicht gespielt hast",
   "questNewGame": "Spiele {mins} Min. ein Spiel, das du noch nie gespielt hast",
   "history": "Verlauf",
-  "historyEmpty": "Noch keine abgeschlossenen Quests",
+  "historyEmpty": "Noch keine abgeschlossenen Aufgaben",
   "historyDates": "{assigned} → {completed}",
   "historyGame": "{title}, {mins} Min."
 }
