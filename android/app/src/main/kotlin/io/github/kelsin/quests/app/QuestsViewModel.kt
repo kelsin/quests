@@ -22,8 +22,10 @@ class Loaded(val controller: QuestsController, val board: BoardState, val mediaR
 
 /** Blocking file IO: run on Dispatchers.IO. */
 private suspend fun loadLibrary(context: Context, esDeDir: File): Loaded {
-    val config = parseSettings(readIfFile(File(esDeDir, "settings/es_settings.xml")), esDeDir.path)
-    val systems = parseSystemTable(context.assets.open("esde-systems.json").bufferedReader().use { it.readText() })
+    val config = timed("settings") { parseSettings(readIfFile(File(esDeDir, "settings/es_settings.xml")), esDeDir.path) }
+    val systems = timed("system table") {
+        parseSystemTable(context.assets.open("esde-systems.json").bufferedReader().use { it.readText() })
+    }
     val catalog = Catalog(esDeDir, config, systems)
     val controller = QuestsController(
         File(context.filesDir, "quests.json"),
@@ -32,7 +34,7 @@ private suspend fun loadLibrary(context: Context, esDeDir: File): Loaded {
         EmptyPlayLog,
         Random.Default,
     ) { System.currentTimeMillis() / 1000 }
-    val board = controller.open()
+    val board = timed("open") { controller.open() }
     return Loaded(controller, board, catalog.mediaRoot(), catalog.games().isEmpty())
 }
 
@@ -68,7 +70,7 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
         val dir = esDeDir ?: return
         if (loading != null) return
         loading = viewModelScope.launch {
-            val data = withContext(Dispatchers.IO) { loadLibrary(getApplication(), dir) }
+            val data = timed("load") { withContext(Dispatchers.IO) { loadLibrary(getApplication(), dir) } }
             loaded = data
             screen = afterLoad(data.board.completions.size)
         }

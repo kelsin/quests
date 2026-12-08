@@ -1,5 +1,6 @@
 package io.github.kelsin.quests.esde
 
+import io.github.kelsin.quests.app.timed
 import io.github.kelsin.quests.core.Game
 import java.io.File
 
@@ -31,7 +32,7 @@ class Catalog(
             val root = custom[info.name]?.let(::File) ?: File(romDir, folder)
             if (!root.isDirectory) continue
             val entries = parseGamelist(readText(File(esDeDir, "gamelists/${info.name}/gamelist.xml")))
-            Scan(info, entries.associateBy { it.path }, out).walk(root, "", emptySet())
+            timed("scan ${info.name}") { Scan(info, entries.associateBy { it.path }, out).walk(root, "", emptySet()) }
         }
         return out.sorted()
     }
