@@ -5,7 +5,7 @@ Language-neutral cases for the quest rules in `rules/rules.json`. The Python tes
 
 Layout: `rules/cases/<area>/<topic>.json`, each `{"cases": [ ... ]}`. Every case has a `name`
 (snake_case, unique within its area). Areas: `progress`, `assign`, `board`, `folding`,
-`describe`, `suggest`, `finish`.
+`describe`, `suggest`, `finish`, `history`.
 
 ## Shared encodings
 
@@ -45,6 +45,7 @@ Layout: `rules/cases/<area>/<topic>.json`, each `{"cases": [ ... ]}`. Every case
   `expect: {title: {key, args}, status: {key, args}}`.
 - `suggest`: `quest`, `intervals`, `catalog`, `now`, `exclude: [str]`,
   `expect: {in_progress: str|null, candidates: [str]}` (game ids).
+- `history`: `card: str`, `slot: str`, `assigned_at: int`, `expect: str` (the record `id`).
 
 ## Order
 

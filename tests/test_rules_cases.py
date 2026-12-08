@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from quests.core import assign, board, model, suggest
+from quests.core import assign, board, history, model, suggest
 from quests.core.activity import Interval
 from quests.core.model import Game, Quest
 from quests.core.progress import Progress, evaluate, finished_at
@@ -39,6 +39,7 @@ REQUIRED = {
         variety_plural sampler_singular""",
     "suggest": """in_progress_preferred sampler_skips_done_systems exclude_respected
         game_time_single_candidate""",
+    "history": "id_basic id_differs_by_assigned_at id_differs_by_slot",
 }
 
 
@@ -132,9 +133,14 @@ def run_suggest(c):
     assert sorted(g.game for g in got.candidates) == sorted(ex["candidates"])
 
 
+def run_history(c):
+    assert history.record_id(c["card"], c["slot"], c["assigned_at"]) == c["expect"]
+
+
 RUNNERS = {
     "progress": run_progress, "assign": run_assign, "board": run_board,
     "folding": run_folding, "finish": run_finish, "describe": run_describe, "suggest": run_suggest,
+    "history": run_history,
 }
 
 

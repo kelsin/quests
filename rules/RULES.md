@@ -241,6 +241,14 @@ Cases: `play_time`, `play_time_rounds_up`, `play_time_exact_minute`, `system_tim
 `system_time_label_falls_back_to_system`, `game_time`, `variety`, `variety_plural`,
 `variety_singular`, `sampler`, `sampler_singular`, `comeback`, `new_game`, `done`.
 
+## History record id
+
+Apps stamp each saved history record with `v: 2`, `card`, `device` and `id` (the eight rules
+record keys are unchanged). `id` is the first 32 hex characters of the SHA-256 of the UTF-8 string
+`<card>:<slot>:<assigned_at>`, so the same quest always has the same id.
+
+Cases: `id_basic`, `id_differs_by_assigned_at`, `id_differs_by_slot`.
+
 ## Changing a rule
 
 Change this file, `rules.json` (constants) and `cases/` together, then update each app to pass:

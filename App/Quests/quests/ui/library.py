@@ -18,14 +18,15 @@ from .timing import timed
 _DEFAULT_ACTIVITY_LOG = "/mnt/SDCARD/Saves/spruce/activity.jsonl"
 
 
-def paths() -> "tuple[str, str, str]":
-    """(activity log, state file, history file)."""
+def paths() -> "tuple[str, str, str, str]":
+    """(activity log, state file, history file, card file)."""
     activity = PyUiConfig.get_activity_log_path() or _DEFAULT_ACTIVITY_LOG
     saves = os.path.dirname(os.path.dirname(activity))
     return (
         activity,
         os.path.join(saves, "quests.json"),
         os.path.join(saves, "quests-history.jsonl"),
+        os.path.join(saves, "quests-card.json"),
     )
 
 
