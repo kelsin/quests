@@ -24,6 +24,13 @@ import kotlinx.coroutines.withContext
 
 class Loaded(val controller: QuestsController, val board: BoardState, val mediaRoot: File, val libraryEmpty: Boolean)
 
+/** Where adb can pull the history from on release builds; null when external storage is unavailable. */
+private fun externalHistory(context: Context): File? = try {
+    context.getExternalFilesDir(null)?.let { File(it, "history.jsonl") }
+} catch (e: SecurityException) {
+    null
+}
+
 /** Blocking file IO: run on Dispatchers.IO. */
 private suspend fun loadLibrary(context: Context, esDeDir: File): Loaded {
     val config = timed("settings") { parseSettings(readIfFile(File(esDeDir, "settings/es_settings.xml")), esDeDir.path) }
@@ -39,7 +46,9 @@ private suspend fun loadLibrary(context: Context, esDeDir: File): Loaded {
         catalog,
         EmptyPlayLog,
         Random.Default,
-    ) { System.currentTimeMillis() / 1000 }
+        { System.currentTimeMillis() / 1000 },
+        externalHistory(context),
+    )
     val board = timed("open") { controller.open() }
     return Loaded(controller, board, catalog.mediaRoot(), catalog.games().isEmpty())
 }

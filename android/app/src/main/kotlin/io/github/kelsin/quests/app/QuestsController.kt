@@ -16,6 +16,7 @@ import io.github.kelsin.quests.core.readHistory
 import io.github.kelsin.quests.core.refresh
 import io.github.kelsin.quests.core.saveState
 import io.github.kelsin.quests.core.stamp
+import io.github.kelsin.quests.core.writeAtomic
 import io.github.kelsin.quests.core.suggest
 import io.github.kelsin.quests.esde.Catalog
 import kotlinx.coroutines.sync.Mutex
@@ -37,6 +38,8 @@ class QuestsController(
     private val playLog: PlayLog,
     private val random: Random,
     private val clock: () -> Long,
+    /** Best-effort copy of [historyFile] that adb can pull (external files dir); null disables it. */
+    private val historyMirror: File? = null,
 ) {
     private val lock = Mutex()
     private var slots: Map<String, Quest> = emptyMap()
@@ -58,15 +61,18 @@ class QuestsController(
         slots = fresh
         // State first: if it can't be saved, skip history so the completion isn't appended again on every open.
         saved = save()
+        var appended = false
         if (saved) {
             for (c in completions) {
                 try {
                     appendHistory(historyFile, stamp(c.record, c.slot, card, device))
+                    appended = true
                 } catch (e: IOException) {
                     // History is best-effort; the quest is already replaced in saved state.
                 }
             }
         }
+        mirrorHistory(appended)
         BoardState(rows(), completions)
     }
 
@@ -77,6 +83,20 @@ class QuestsController(
 
     suspend fun beforeLaunch() = lock.withLock {
         if (saved) save()
+    }
+
+    /** Copies the private history to [historyMirror] after an append, or when the mirror is missing or shorter. */
+    private fun mirrorHistory(appended: Boolean) {
+        val mirror = historyMirror ?: return
+        try {
+            if (!historyFile.isFile) return
+            if (appended || !mirror.isFile || mirror.length() < historyFile.length()) {
+                writeAtomic(mirror, historyFile.readBytes())
+            }
+        } catch (e: IOException) {
+            // The private file is the source of truth; the mirror must never break the app.
+        } catch (e: SecurityException) {
+        }
     }
 
     private fun save(): Boolean = try {

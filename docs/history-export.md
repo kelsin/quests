@@ -9,16 +9,17 @@ append-only JSONL file of completed quests; the site merges the files from all d
 over SSH/the file share sync-roms already uses for `Saves/`). `Saves/quests-card.json` holds
 `{"card": "<uuid>", "name": ...}` for this device; not needed for the merge.
 
-**Android**: app-private file `/data/data/io.github.kelsin.quests/files/history.jsonl`.
+**Android**: the app mirrors its history to its external files dir after each completion (and
+at startup if the mirror is missing or shorter), so it can be pulled on **release builds**:
 
 ```sh
-adb exec-out run-as io.github.kelsin.quests cat files/history.jsonl > android-history.jsonl
+adb pull /sdcard/Android/data/io.github.kelsin.quests/files/history.jsonl android-history.jsonl
 ```
 
-`run-as` only works on a **debuggable build** (`assembleDebug`). A debug APK has a different
-signature than the release APK, so installing it means uninstalling the release app first
-(which deletes its history). The signed release APK is not debuggable and sets `allowBackup="false"`, so adb cannot read its file.
-Use a debug build on that device, or add an in-app export before relying on this.
+Works on Android 11+ (minSdk 30). Untested on vendor ROMs that restrict `Android/data`. The
+private copy (`filesDir/history.jsonl`) remains the source of truth; the mirror is a
+best-effort whole-file copy. sync-roms `config apply` can run this pull while the device is
+connected.
 
 ## 2. Merge
 
