@@ -13,6 +13,7 @@ from .core.store import append_history, load_state, save_state
 from .core.suggest import suggest
 from .ui import screens
 from .ui.library import Library, paths
+from .ui.timing import timed
 
 
 def _log():
@@ -56,7 +57,8 @@ def _pick_game(quest, intervals, library, now, rng, strings):
     exclude = frozenset()
     asked_other = False
     while True:
-        suggestion = suggest(quest, intervals, library.catalog(), now, rng, exclude)
+        with timed("suggest"):
+            suggestion = suggest(quest, intervals, library.catalog(), now, rng, exclude)
         if suggestion is None:
             return None
         game = suggestion.game
@@ -74,16 +76,21 @@ def _pick_game(quest, intervals, library, now, rng, strings):
 
 def run():
     _log().info("Quests: opened")
+    opened = time.monotonic()
     rng = random.Random()
     library = Library()
-    strings = _strings()
+    with timed("strings"):
+        strings = _strings()
     activity_path, state_path, history_path = paths()
 
     now = int(time.time())
-    intervals = fold_intervals(read_intervals(activity_path), library.launch_files())
-    launch_files = library.launch_files()
+    with timed("launch_files"):
+        launch_files = library.launch_files()
+    with timed("activity"):
+        intervals = fold_intervals(read_intervals(activity_path), launch_files)
     loaded = {slot: fold_quest(q, launch_files) for slot, q in load_state(state_path).items()}
-    slots, completions = refresh(loaded, intervals, library.catalog, library.recents, now, rng, library.systems)
+    with timed("refresh"):
+        slots, completions = refresh(loaded, intervals, library.catalog, library.recents, now, rng, library.systems)
     # State first: if it can't be saved, skip history so the completion isn't appended
     # again on every open.
     saved = _save(state_path, slots)
@@ -95,6 +102,7 @@ def run():
         title, _ = describe(completion.quest, completion.progress, strings)
         screens.confirm_completion(strings, strings.get("questComplete"), title)
 
+    _log().info(f"Quests: time to board {(time.monotonic() - opened) * 1000:.0f}ms")
     index = 0
     while True:
         _log().info(f"Quests: board {len(slots)}")

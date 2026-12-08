@@ -13,6 +13,7 @@ from utils.logger import PyUiLogger
 from utils.py_ui_config import PyUiConfig
 
 from ..core.model import Game, fold_id, game_id
+from .timing import timed
 
 _DEFAULT_ACTIVITY_LOG = "/mnt/SDCARD/Saves/spruce/activity.jsonl"
 
@@ -61,7 +62,9 @@ class Library:
         for system in Device.get_device().get_game_system_utils().get_active_systems():
             if names is not None and not any(os.path.basename(p) in names for p in system.folder_paths):
                 continue
-            for rom in self._collect(system):
+            with timed(f"scan {system.display_name}"):
+                roms = self._collect(system)
+            for rom in roms:
                 gid = game_id(rom.rom_file_path)
                 if gid is None or gid.count("/") < 2:
                     continue
@@ -71,12 +74,14 @@ class Library:
 
     def catalog(self) -> "list[Game]":
         if self._games is None:
-            self._games = self._scan()
+            with timed("catalog"):
+                self._games = self._scan()
         return self._games
 
     def systems(self, names) -> "list[Game]":
         """Games of just the named ROM folders (not cached)."""
-        return self._scan(frozenset(names))
+        with timed("systems"):
+            return self._scan(frozenset(names))
 
     def launch_files(self) -> "dict[str, str]":
         """ROM folder name -> launch file, for active systems that launch a folder."""
