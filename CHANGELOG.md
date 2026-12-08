@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0](https://github.com/kelsin/quests/compare/v0.2.0...v0.3.0) (2026-12-08)
+
+
+### :video_game: Features
+
+* loading and launching screens ([#16](https://github.com/kelsin/quests/issues/16)) ([ba6f28a](https://github.com/kelsin/quests/commit/ba6f28a858f53f911473c8b33b94dd0dd8f2defd))
+* quest History screen and mergeable export ([#20](https://github.com/kelsin/quests/issues/20)) ([72fb45c](https://github.com/kelsin/quests/commit/72fb45c350a535bc82c7eb6aca3d3ec0067a92ca))
+
+
+### :broom: Chores
+
+* log launch timings ([#17](https://github.com/kelsin/quests/issues/17)) ([5b75d07](https://github.com/kelsin/quests/commit/5b75d07bbd9ad7585d26d8f4ad1fad1394d6b7e8))
+
+
+### :gear: Continuous Integration
+
+* run the android build in ci.yml as a parallel job ([#19](https://github.com/kelsin/quests/issues/19)) ([5951c5a](https://github.com/kelsin/quests/commit/5951c5a10c66dc4f6284fa1e72d324b31dc68cc0))
+
 ## [0.2.0](https://github.com/kelsin/quests/compare/v0.1.3...v0.2.0) (2026-12-06)
 
 
