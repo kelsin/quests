@@ -51,8 +51,8 @@ private fun title(e: HistoryEntry): Ref {
  * then the screen.
  */
 @Composable
-fun HistoryScreen(entries: List<HistoryEntry>, onBack: () -> Unit) {
-    val shown = remember(entries) { entries.filter { it.type in QUEST_TYPES } }
+fun HistoryScreen(entries: List<HistoryEntry>?, onBack: () -> Unit) {
+    val shown = remember(entries) { entries.orEmpty().filter { it.type in QUEST_TYPES } }
     var selected by remember { mutableStateOf<Int?>(null) }
     var last by remember { mutableStateOf(0) }
     val focus = remember { FocusRequester() }
@@ -82,11 +82,12 @@ fun HistoryScreen(entries: List<HistoryEntry>, onBack: () -> Unit) {
         LaunchedEffect(open) { focus.requestFocus() }
     } else {
         Column(
-            Modifier.fillMaxSize().gamepad(onB = onBack).verticalScroll(rememberScrollState()).padding(16.dp),
+            Modifier.fillMaxSize().gamepad(onB = onBack).let { if (shown.isEmpty()) it.focusRequester(focus).focusable() else it }
+                .verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(text("history"), style = MaterialTheme.typography.headlineSmall)
-            if (shown.isEmpty()) Text(text("historyEmpty"), style = MaterialTheme.typography.bodyMedium)
+            if (entries != null && shown.isEmpty()) Text(text("historyEmpty"), style = MaterialTheme.typography.bodyMedium)
             shown.forEachIndexed { i, e ->
                 val modifier = Modifier.fillMaxWidth().let { if (i == last) it.focusRequester(focus) else it }
                 Pressable(onClick = { last = i; selected = i }, modifier = modifier) {
@@ -97,6 +98,6 @@ fun HistoryScreen(entries: List<HistoryEntry>, onBack: () -> Unit) {
                 }
             }
         }
-        LaunchedEffect(shown.size, open) { if (shown.isNotEmpty()) focus.requestFocus() }
+        LaunchedEffect(shown.size, open) { focus.requestFocus() }
     }
 }

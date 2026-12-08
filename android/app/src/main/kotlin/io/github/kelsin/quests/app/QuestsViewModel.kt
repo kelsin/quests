@@ -61,8 +61,8 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
     var notice: Ref? by mutableStateOf(null)
         private set
 
-    /** The completed quests shown by History; empty until read (and while the screen is closed). */
-    var history: List<HistoryEntry> by mutableStateOf(emptyList())
+    /** The completed quests shown by History; null until read (and while the screen is closed). */
+    var history: List<HistoryEntry>? by mutableStateOf(null)
         private set
 
     /** True once ES-DE is open: Quests closes, so its next open evaluates the play that happened meanwhile. */
@@ -70,6 +70,7 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
         private set
 
     private var loading: Job? = null
+    private var loadingHistory: Job? = null
     private var launching = false
 
     init {
@@ -103,13 +104,15 @@ class QuestsViewModel(application: Application) : AndroidViewModel(application) 
     fun openHistory() {
         val data = loaded ?: return
         screen = openHistory(screen) ?: return
-        viewModelScope.launch { history = withContext(Dispatchers.IO) { data.controller.history() } }
+        loadingHistory = viewModelScope.launch { history = withContext(Dispatchers.IO) { data.controller.history() } }
     }
 
     fun closeHistory() {
         (screen as? Screen.History)?.let {
             screen = closeHistory(it)
-            history = emptyList()
+            loadingHistory?.cancel()
+            loadingHistory = null
+            history = null
         }
     }
 
