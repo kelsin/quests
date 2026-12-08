@@ -2,12 +2,15 @@ package io.github.kelsin.quests.app
 
 import android.app.Application
 import android.content.Context
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.kelsin.quests.core.Ref
+import io.github.kelsin.quests.core.loadCard
 import io.github.kelsin.quests.esde.Catalog
 import io.github.kelsin.quests.esde.parseSettings
 import io.github.kelsin.quests.esde.parseSystemTable
@@ -30,6 +33,8 @@ private suspend fun loadLibrary(context: Context, esDeDir: File): Loaded {
     val controller = QuestsController(
         File(context.filesDir, "quests.json"),
         File(context.filesDir, "history.jsonl"),
+        loadCard(File(context.filesDir, "card.json")),
+        deviceName(Settings.Global.getString(context.contentResolver, "device_name"), Build.MODEL),
         catalog,
         EmptyPlayLog,
         Random.Default,

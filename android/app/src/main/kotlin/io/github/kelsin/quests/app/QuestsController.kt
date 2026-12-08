@@ -13,6 +13,7 @@ import io.github.kelsin.quests.core.evaluate
 import io.github.kelsin.quests.core.loadState
 import io.github.kelsin.quests.core.refresh
 import io.github.kelsin.quests.core.saveState
+import io.github.kelsin.quests.core.stamp
 import io.github.kelsin.quests.core.suggest
 import io.github.kelsin.quests.esde.Catalog
 import kotlinx.coroutines.sync.Mutex
@@ -28,6 +29,8 @@ data class BoardState(val rows: List<Row>, val completions: List<Completion>)
 class QuestsController(
     private val stateFile: File,
     private val historyFile: File,
+    private val card: String,
+    private val device: String,
     private val catalog: Catalog,
     private val playLog: PlayLog,
     private val random: Random,
@@ -53,7 +56,7 @@ class QuestsController(
         if (saved) {
             for (c in completions) {
                 try {
-                    appendHistory(historyFile, c.record)
+                    appendHistory(historyFile, stamp(c.record, c.slot, card, device))
                 } catch (e: IOException) {
                     // History is best-effort; the quest is already replaced in saved state.
                 }

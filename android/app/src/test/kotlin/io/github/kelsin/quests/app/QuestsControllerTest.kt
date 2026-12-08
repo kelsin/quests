@@ -8,7 +8,9 @@ import io.github.kelsin.quests.core.saveState
 import io.github.kelsin.quests.esde.Catalog
 import io.github.kelsin.quests.esde.EsDeConfig
 import io.github.kelsin.quests.esde.SystemInfo
+import io.github.kelsin.quests.core.recordId
 import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -37,7 +39,7 @@ class QuestsControllerTest {
     private fun catalog() = Catalog(File(tmp.root, "ES-DE"), EsDeConfig(File(tmp.root, "ROMs").path, null, false, null), table)
 
     private fun controller(log: PlayLog = EmptyPlayLog, clock: () -> Long = { 5000L }) =
-        QuestsController(state, history, catalog(), log, Random(1), clock)
+        QuestsController(state, history, "card-1", "dev-1", catalog(), log, Random(1), clock)
 
     private fun historyLines() = if (history.exists()) history.readLines() else emptyList()
 
@@ -75,6 +77,11 @@ class QuestsControllerTest {
         val first = controller(log).open()
         assertEquals(listOf("play_time"), first.completions.map { it.slot })
         assertEquals(1, historyLines().size)
+        val line = JSONObject(historyLines().single())
+        assertEquals(2, line.getInt("v"))
+        assertEquals("card-1", line.getString("card"))
+        assertEquals("dev-1", line.getString("device"))
+        assertEquals(recordId("card-1", "play_time", 1000L), line.getString("id"))
         val second = controller(log).open()
         assertTrue(second.completions.isEmpty())
         assertEquals(1, historyLines().size)

@@ -40,7 +40,7 @@ class RulesCasesTest(private val area: String, private val case: JSONObject, @Su
     fun run() = runCase(area, case)
 }
 
-private val AREAS = setOf("progress", "assign", "board", "folding", "finish", "describe", "suggest")
+private val AREAS = setOf("progress", "assign", "board", "folding", "finish", "describe", "suggest", "history")
 
 class RulesDispatchTest {
     @Test
@@ -63,6 +63,7 @@ private fun runCase(area: String, case: JSONObject) {
         "finish" -> runFinish(case)
         "describe" -> runDescribe(case)
         "suggest" -> runSuggest(case)
+        "history" -> runHistory(case)
         else -> fail("unknown area $area")
     }
 }
@@ -171,4 +172,8 @@ private fun canon(v: Any?): Any? = when (v) {
     is Number -> v.toLong()
     JSONObject.NULL -> null
     else -> v
+}
+
+private fun runHistory(c: JSONObject) {
+    assertEquals(c.getString("expect"), recordId(c.getString("card"), c.getString("slot"), c.getLong("assigned_at")))
 }
