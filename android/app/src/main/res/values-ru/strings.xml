@@ -24,6 +24,10 @@
     <string name="questSampler">Сыграйте на %1$s системах по %2$s мин</string>
     <string name="questComeback">Играйте %2$s мин в игру, не запускавшуюся %1$s дн.</string>
     <string name="questNewGame">Играйте %1$s мин в игру, в которую ещё не играли</string>
+    <string name="history">История</string>
+    <string name="historyEmpty">Завершённых заданий пока нет</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s мин</string>
     <string name="setupTitle">Настройка</string>
     <string name="setupFilesAccess">Доступ ко всем файлам</string>
     <string name="setupUsageAccess">Доступ к данным об использовании</string>

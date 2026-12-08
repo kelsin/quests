@@ -21,5 +21,9 @@
   "questVariety": "Сыграйте в {count} игр по {mins} мин",
   "questSampler": "Сыграйте на {count} системах по {mins} мин",
   "questComeback": "Играйте {mins} мин в игру, не запускавшуюся {days} дн.",
-  "questNewGame": "Играйте {mins} мин в игру, в которую ещё не играли"
+  "questNewGame": "Играйте {mins} мин в игру, в которую ещё не играли",
+  "history": "История",
+  "historyEmpty": "Завершённых заданий пока нет",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} мин"
 }

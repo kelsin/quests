@@ -1,3 +1,4 @@
+import os
 import random
 import time
 
@@ -5,9 +6,9 @@ from utils.logger import PyUiLogger
 from utils.py_ui_config import PyUiConfig
 
 from .core.activity import read_intervals
-from .core.board import describe, refresh
-from .core.history import load_card, stamp
-from .core.model import SLOTS, fold_intervals, fold_quest
+from .core.board import describe, describe_refs, refresh
+from .core.history import entry_quest, load_card, read_history, stamp
+from .core.model import QUEST_TYPES, SLOTS, fold_intervals, fold_quest
 from .core.progress import evaluate
 from .core.strings import Strings
 from .core.store import append_history, load_state, save_state
@@ -52,6 +53,32 @@ def _rows(slots, intervals, now, strings):
         quest = slots.get(slot)
         rows.append(describe(quest, evaluate(quest, intervals, now), strings) if quest else (strings.get("noQuest"), ""))
     return rows
+
+
+def _game_name(game_id):
+    return os.path.splitext(game_id.replace("\\", "/").rstrip("/").rsplit("/", 1)[-1])[0]
+
+
+def _when(ts):
+    return time.strftime("%Y-%m-%d %H:%M", time.localtime(ts))
+
+
+def _history(history_path, strings):
+    rows, details = [], []
+    for e in read_history(history_path):
+        if e.type not in QUEST_TYPES:
+            continue
+        quest = entry_quest(e)
+        title, _ = describe_refs(quest, evaluate(quest, [], e.completed_at))
+        title = strings.get(title.key, **title.args)
+        rows.append((title, _when(e.completed_at)))
+        lines = [title]
+        if e.device:
+            lines.append(e.device)
+        lines.append(strings.get("historyDates", assigned=_when(e.assigned_at), completed=_when(e.completed_at)))
+        lines += [strings.get("historyGame", title=_game_name(g), mins=secs // 60) for g, secs in e.credited]
+        details.append(lines)
+    return rows, details
 
 
 def _pick_game(quest, intervals, library, now, rng, strings):
@@ -112,9 +139,12 @@ def run():
     index = 0
     while True:
         _log().info(f"Quests: board {len(slots)}")
-        index = screens.show_board(strings, _rows(slots, intervals, now, strings), index)
-        if index is None:
+        action, index = screens.show_board(strings, _rows(slots, intervals, now, strings), index)
+        if action == "back":
             break
+        if action == "history":
+            screens.show_history(strings, *_history(history_path, strings))
+            continue
         quest = slots.get(SLOTS[index])
         if quest is None:
             continue

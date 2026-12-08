@@ -24,6 +24,10 @@
     <string name="questSampler">%1$s सिस्टम खेलें, हर एक %2$s मिनट</string>
     <string name="questComeback">%1$s दिन से न खेला गया गेम %2$s मिनट खेलें</string>
     <string name="questNewGame">कभी न खेला गया गेम %1$s मिनट खेलें</string>
+    <string name="history">इतिहास</string>
+    <string name="historyEmpty">अभी तक कोई पूरा किया गया क्वेस्ट नहीं</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s मिनट</string>
     <string name="setupTitle">सेटअप</string>
     <string name="setupFilesAccess">सभी फ़ाइलों का एक्सेस</string>
     <string name="setupUsageAccess">उपयोग एक्सेस</string>

@@ -24,6 +24,10 @@
     <string name="questSampler">玩 %1$s 個系統，每個 %2$s 分鐘</string>
     <string name="questComeback">玩一個 %1$s 天沒玩過的遊戲 %2$s 分鐘</string>
     <string name="questNewGame">玩一個從未玩過的遊戲 %1$s 分鐘</string>
+    <string name="history">歷史</string>
+    <string name="historyEmpty">尚無已完成的任務</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s 分鐘</string>
     <string name="setupTitle">設定</string>
     <string name="setupFilesAccess">所有檔案存取權限</string>
     <string name="setupUsageAccess">使用情況存取權限</string>

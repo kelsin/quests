@@ -21,5 +21,9 @@
   "questVariety": "{count} oyun oyna, hər biri {mins} dəq",
   "questSampler": "{count} sistem oyna, hər biri {mins} dəq",
   "questComeback": "{days} gündür oynamadığın oyunu {mins} dəq oyna",
-  "questNewGame": "Heç oynamadığın oyunu {mins} dəq oyna"
+  "questNewGame": "Heç oynamadığın oyunu {mins} dəq oyna",
+  "history": "Tarixçə",
+  "historyEmpty": "Hələ tamamlanmış tapşırıq yoxdur",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} dəq"
 }

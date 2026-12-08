@@ -21,5 +21,9 @@
   "questVariety": "Odigraj {count} igara, po {mins} min",
   "questSampler": "Odigraj {count} sustava, po {mins} min",
   "questComeback": "Igraj igru koju nisi igrao/la {days} dana, {mins} min",
-  "questNewGame": "Igraj igru koju još nisi igrao/la, {mins} min"
+  "questNewGame": "Igraj igru koju još nisi igrao/la, {mins} min",
+  "history": "Povijest",
+  "historyEmpty": "Još nema dovršenih zadataka",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} min"
 }

@@ -24,6 +24,10 @@
     <string name="questSampler">Spiele %1$s Systeme, je %2$s Min.</string>
     <string name="questComeback">Spiele %2$s Min. ein Spiel, das du %1$s Tage nicht gespielt hast</string>
     <string name="questNewGame">Spiele %1$s Min. ein Spiel, das du noch nie gespielt hast</string>
+    <string name="history">Verlauf</string>
+    <string name="historyEmpty">Noch keine abgeschlossenen Quests</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s Min.</string>
     <string name="setupTitle">Einrichtung</string>
     <string name="setupFilesAccess">Zugriff auf alle Dateien</string>
     <string name="setupUsageAccess">Nutzungszugriff</string>

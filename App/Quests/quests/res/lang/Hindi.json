@@ -21,5 +21,9 @@
   "questVariety": "{count} गेम खेलें, हर एक {mins} मिनट",
   "questSampler": "{count} सिस्टम खेलें, हर एक {mins} मिनट",
   "questComeback": "{days} दिन से न खेला गया गेम {mins} मिनट खेलें",
-  "questNewGame": "कभी न खेला गया गेम {mins} मिनट खेलें"
+  "questNewGame": "कभी न खेला गया गेम {mins} मिनट खेलें",
+  "history": "इतिहास",
+  "historyEmpty": "अभी तक कोई पूरा किया गया क्वेस्ट नहीं",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} मिनट"
 }

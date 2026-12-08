@@ -21,5 +21,9 @@
   "questVariety": "ຫຼິ້ນ {count} ເກມ ເກມລະ {mins} ນາທີ",
   "questSampler": "ຫຼິ້ນ {count} ລະບົບ ລະບົບລະ {mins} ນາທີ",
   "questComeback": "ຫຼິ້ນເກມທີ່ບໍ່ໄດ້ຫຼິ້ນ {days} ມື້ {mins} ນາທີ",
-  "questNewGame": "ຫຼິ້ນເກມທີ່ບໍ່ເຄີຍຫຼິ້ນ {mins} ນາທີ"
+  "questNewGame": "ຫຼິ້ນເກມທີ່ບໍ່ເຄີຍຫຼິ້ນ {mins} ນາທີ",
+  "history": "ປະຫວັດ",
+  "historyEmpty": "ຍັງບໍ່ມີພາລະກິດທີ່ສຳເລັດ",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} ນາທີ"
 }

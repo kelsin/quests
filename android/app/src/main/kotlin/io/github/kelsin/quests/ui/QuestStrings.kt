@@ -28,6 +28,10 @@ object QuestStrings {
         "questSampler" -> R.string.questSampler
         "questComeback" -> R.string.questComeback
         "questNewGame" -> R.string.questNewGame
+        "history" -> R.string.history
+        "historyEmpty" -> R.string.historyEmpty
+        "historyDates" -> R.string.historyDates
+        "historyGame" -> R.string.historyGame
         "setupTitle" -> R.string.setupTitle
         "setupFilesAccess" -> R.string.setupFilesAccess
         "setupUsageAccess" -> R.string.setupUsageAccess
@@ -62,5 +66,7 @@ object QuestStrings {
         "questSampler" to listOf("count", "mins"),
         "questComeback" to listOf("days", "mins"),
         "questNewGame" to listOf("mins"),
+        "historyDates" to listOf("assigned", "completed"),
+        "historyGame" to listOf("title", "mins"),
     )
 }

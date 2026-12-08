@@ -24,6 +24,10 @@
     <string name="questSampler">시스템 %1$s개를 각 %2$s분씩 플레이</string>
     <string name="questComeback">%1$s일간 안 한 게임을 %2$s분 플레이</string>
     <string name="questNewGame">한 번도 안 한 게임을 %1$s분 플레이</string>
+    <string name="history">기록</string>
+    <string name="historyEmpty">완료한 퀘스트가 아직 없습니다</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s 분</string>
     <string name="setupTitle">설정</string>
     <string name="setupFilesAccess">모든 파일 접근</string>
     <string name="setupUsageAccess">사용 기록 접근</string>

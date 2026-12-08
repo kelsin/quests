@@ -24,6 +24,10 @@
     <string name="questSampler">Play %1$s systems, %2$s min each</string>
     <string name="questComeback">Play a game you haven\'t in %1$s days for %2$s min</string>
     <string name="questNewGame">Play a game you\'ve never played for %1$s min</string>
+    <string name="history">History</string>
+    <string name="historyEmpty">No completed quests yet</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s min</string>
     <string name="setupTitle">Setup</string>
     <string name="setupFilesAccess">All files access</string>
     <string name="setupUsageAccess">Usage access</string>

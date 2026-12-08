@@ -24,6 +24,10 @@
     <string name="questSampler">o musi e ilo musi %1$s, tenpo %2$s lon ilo ale</string>
     <string name="questComeback">o musi e musi pi musi ala lon tenpo suno %1$s, lon tenpo %2$s</string>
     <string name="questNewGame">o musi e musi ni: sina musi ala e ona, lon tenpo %1$s</string>
+    <string name="history">tenpo pini</string>
+    <string name="historyEmpty">ala li pini e ni: pali suli</string>
+    <string name="historyDates">%1$s → %2$s</string>
+    <string name="historyGame">%1$s, %2$s tenpo</string>
     <string name="setupTitle">ante lawa</string>
     <string name="setupFilesAccess">ken ale pi lipu</string>
     <string name="setupUsageAccess">ken pi lukin kepeken</string>

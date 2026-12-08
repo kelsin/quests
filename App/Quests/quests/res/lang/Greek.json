@@ -21,5 +21,9 @@
   "questVariety": "Παίξε {count} παιχνίδια, {mins} λεπτά το καθένα",
   "questSampler": "Παίξε {count} συστήματα, {mins} λεπτά το καθένα",
   "questComeback": "Παίξε για {mins} λεπτά ένα παιχνίδι που δεν έπαιξες για {days} μέρες",
-  "questNewGame": "Παίξε για {mins} λεπτά ένα παιχνίδι που δεν έχεις ξαναπαίξει"
+  "questNewGame": "Παίξε για {mins} λεπτά ένα παιχνίδι που δεν έχεις ξαναπαίξει",
+  "history": "Ιστορικό",
+  "historyEmpty": "Δεν υπάρχουν ακόμη ολοκληρωμένες αποστολές",
+  "historyDates": "{assigned} → {completed}",
+  "historyGame": "{title}, {mins} λεπτά"
 }
