@@ -6,6 +6,8 @@
   "another": "Un altre joc",
   "back": "Enrere",
   "promptHint": "A: Comença  X: Un altre joc  B: Enrere",
+  "loading": "S'està carregant…",
+  "launching": "S'està iniciant {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Fet",
   "minLeft": "Queden {mins} min",

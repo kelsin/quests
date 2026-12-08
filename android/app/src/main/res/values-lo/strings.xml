@@ -8,6 +8,8 @@
     <string name="another">ເກມອື່ນ</string>
     <string name="back">ກັບຄືນ</string>
     <string name="promptHint">A: ເລີ່ມ  X: ເກມອື່ນ  B: ກັບຄືນ</string>
+    <string name="loading">ກຳລັງໂຫຼດ…</string>
+    <string name="launching">ກຳລັງເປີດ %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">ສຳເລັດ</string>
     <string name="minLeft">ເຫຼືອ %1$s ນາທີ</string>

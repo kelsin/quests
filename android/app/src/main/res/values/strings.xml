@@ -8,6 +8,8 @@
     <string name="another">Another</string>
     <string name="back">Back</string>
     <string name="promptHint">A: Start  X: Another  B: Back</string>
+    <string name="loading">Loading…</string>
+    <string name="launching">Launching %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Done</string>
     <string name="minLeft">%1$s min left</string>

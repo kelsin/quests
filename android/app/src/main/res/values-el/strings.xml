@@ -8,6 +8,8 @@
     <string name="another">Άλλο παιχνίδι</string>
     <string name="back">Πίσω</string>
     <string name="promptHint">A: Έναρξη  X: Άλλο παιχνίδι  B: Πίσω</string>
+    <string name="loading">Φόρτωση…</string>
+    <string name="launching">Εκκίνηση %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Ολοκληρώθηκε</string>
     <string name="minLeft">Απομένουν %1$s λεπτά</string>

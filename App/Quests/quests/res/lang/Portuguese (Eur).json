@@ -6,6 +6,8 @@
   "another": "Outro jogo",
   "back": "Voltar",
   "promptHint": "A: Iniciar  X: Outro jogo  B: Voltar",
+  "loading": "A carregar…",
+  "launching": "A iniciar {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Concluído",
   "minLeft": "Faltam {mins} min",

@@ -6,6 +6,8 @@
   "another": "เกมอื่น",
   "back": "กลับ",
   "promptHint": "A: เริ่ม  X: เกมอื่น  B: กลับ",
+  "loading": "กำลังโหลด…",
+  "launching": "กำลังเปิด {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "เสร็จสิ้น",
   "minLeft": "เหลือ {mins} นาที",

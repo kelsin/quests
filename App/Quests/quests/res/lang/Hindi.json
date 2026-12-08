@@ -6,6 +6,8 @@
   "another": "दूसरा गेम",
   "back": "वापस",
   "promptHint": "A: शुरू करें  X: दूसरा गेम  B: वापस",
+  "loading": "लोड हो रहा है…",
+  "launching": "{game} शुरू हो रहा है",
   "promptDesc": "{system}  |  {hint}",
   "done": "हो गया",
   "minLeft": "{mins} मिनट बाकी",

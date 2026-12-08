@@ -8,6 +8,8 @@
     <string name="another">Trò khác</string>
     <string name="back">Quay lại</string>
     <string name="promptHint">A: Bắt đầu  X: Trò khác  B: Quay lại</string>
+    <string name="loading">Đang tải…</string>
+    <string name="launching">Đang khởi chạy %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Xong</string>
     <string name="minLeft">Còn %1$s phút</string>

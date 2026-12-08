@@ -6,6 +6,8 @@
   "another": "Druga igra",
   "back": "Natrag",
   "promptHint": "A: Započni  X: Druga igra  B: Natrag",
+  "loading": "Učitavanje…",
+  "launching": "Pokretanje {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Gotovo",
   "minLeft": "Preostalo: {mins} min",

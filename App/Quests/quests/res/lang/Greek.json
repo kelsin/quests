@@ -6,6 +6,8 @@
   "another": "Άλλο παιχνίδι",
   "back": "Πίσω",
   "promptHint": "A: Έναρξη  X: Άλλο παιχνίδι  B: Πίσω",
+  "loading": "Φόρτωση…",
+  "launching": "Εκκίνηση {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "Ολοκληρώθηκε",
   "minLeft": "Απομένουν {mins} λεπτά",

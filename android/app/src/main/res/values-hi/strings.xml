@@ -8,6 +8,8 @@
     <string name="another">दूसरा गेम</string>
     <string name="back">वापस</string>
     <string name="promptHint">A: शुरू करें  X: दूसरा गेम  B: वापस</string>
+    <string name="loading">लोड हो रहा है…</string>
+    <string name="launching">%1$s शुरू हो रहा है</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">हो गया</string>
     <string name="minLeft">%1$s मिनट बाकी</string>

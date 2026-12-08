@@ -8,6 +8,8 @@
     <string name="another">musi ante</string>
     <string name="back">tawa monsi</string>
     <string name="promptHint">A: open  X: musi ante  B: tawa monsi</string>
+    <string name="loading">ilo li kama…</string>
+    <string name="launching">mi open e %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">pini</string>
     <string name="minLeft">tenpo %1$s li lon</string>

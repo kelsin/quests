@@ -8,6 +8,8 @@
     <string name="another">Un altre joc</string>
     <string name="back">Enrere</string>
     <string name="promptHint">A: Comença  X: Un altre joc  B: Enrere</string>
+    <string name="loading">S\'està carregant…</string>
+    <string name="launching">S\'està iniciant %1$s</string>
     <string name="promptDesc">%1$s  |  %2$s</string>
     <string name="done">Fet</string>
     <string name="minLeft">Queden %1$s min</string>

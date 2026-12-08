@@ -6,6 +6,8 @@
   "another": "ហ្គេមផ្សេង",
   "back": "ត្រឡប់ក្រោយ",
   "promptHint": "A: ចាប់ផ្តើម  X: ហ្គេមផ្សេង  B: ត្រឡប់ក្រោយ",
+  "loading": "កំពុងផ្ទុក…",
+  "launching": "កំពុងចាប់ផ្តើម {game}",
   "promptDesc": "{system}  |  {hint}",
   "done": "រួចរាល់",
   "minLeft": "នៅសល់ {mins} នាទី",
