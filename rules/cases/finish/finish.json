@@ -1,0 +1,171 @@
+{
+ "cases": [
+  {
+   "name": "single_interval_crosses_mid",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9003100
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9001900
+  },
+  {
+   "name": "sum_of_games_crosses_on_second_game",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000900
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9001000,
+     9002200
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9002000
+  },
+  {
+   "name": "interval_before_assignment_never_counts",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/b.gba",
+     8999000,
+     9003000
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001900
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9001900
+  },
+  {
+   "name": "not_done_is_null",
+   "quest": {
+    "type": "play_time",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9001000
+    ]
+   ],
+   "now": 10000000,
+   "expect": null
+  },
+  {
+   "name": "comeback_single_game_not_sum",
+   "quest": {
+    "type": "comeback",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     1000000,
+     1000100
+    ],
+    [
+     "Roms/GB/c.gb",
+     1000000,
+     1000100
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000800
+    ],
+    [
+     "Roms/GB/c.gb",
+     9000900,
+     9001600
+    ],
+    [
+     "Roms/GBA/a.gba",
+     9002000,
+     9002700
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9002500
+  },
+  {
+   "name": "variety_third_game_crossing",
+   "quest": {
+    "type": "variety",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000800
+    ],
+    [
+     "Roms/GBA/b.gba",
+     9000900,
+     9001600
+    ],
+    [
+     "Roms/GB/c.gb",
+     9001400,
+     9002100
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9002000
+  },
+  {
+   "name": "sampler_third_system_crossing",
+   "quest": {
+    "type": "sampler",
+    "assigned_at": 9000000
+   },
+   "intervals": [
+    [
+     "Roms/GBA/a.gba",
+     9000100,
+     9000800
+    ],
+    [
+     "Roms/GBA/a2.gba",
+     9000900,
+     9001500
+    ],
+    [
+     "Roms/GB/c.gb",
+     9001600,
+     9002200
+    ],
+    [
+     "Roms/SNES/d.sfc",
+     9002300,
+     9003000
+    ]
+   ],
+   "now": 10000000,
+   "expect": 9002900
+  }
+ ]
+}

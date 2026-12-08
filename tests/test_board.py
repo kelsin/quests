@@ -48,7 +48,7 @@ def test_completion_replaces_and_records():
     assert c.progress.done
     assert c.record == {
         "type": "play_time", "system": None, "game": None, "title": None,
-        "assigned_at": NOW - 4000, "completed_at": NOW, "target": 1800,
+        "assigned_at": NOW - 4000, "completed_at": NOW - 3000 + 1800, "target": 1800,
         "credited": [{"game": g, "system": "GBA", "seconds": 2000}],
     }
     assert slots["play_time"].assigned_at == NOW and slots["play_time"] != q

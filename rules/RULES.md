@@ -102,6 +102,17 @@ Cases: `game_id_absolute`, `game_id_relative`, `game_id_last_roms_wins`,
 `fold_psp_folder`, `fold_nested_easyrpg`, `fold_direct_child_untouched`,
 `fold_other_system_untouched`, `fold_plain_rom_untouched`, `fold_empty_table_noop`.
 
+## Finish time
+
+`finished_at(quest, intervals, now)` is the smallest integer `t` in `[assigned_at, now]` such
+that evaluating the quest at `now = t` is done; `null` when the quest is not done at `now`.
+It is well defined because credit never decreases as `t` grows. Board completion records use it
+as `completed_at`; their `credited` is still evaluated at `now`.
+
+Cases: `single_interval_crosses_mid`, `sum_of_games_crosses_on_second_game`,
+`interval_before_assignment_never_counts`, `not_done_is_null`, `comeback_single_game_not_sum`,
+`variety_third_game_crossing`, `sampler_third_system_crossing`.
+
 ## Comeback and new-game history
 
 History at time `t` looks only at intervals with `start < t` (with a game id), and records
@@ -160,7 +171,7 @@ Refresh takes the saved slots, intervals, catalog, recents and `now`, and return
 and the completions. Steps, each in slot order:
 
 1. **Completion**: evaluate each saved quest at `now`. A done quest produces a completion
-   (in slot order) with a record (shape: `cases/README.md`, `completed_at` = `now`) and its
+   (in slot order) with a record (shape: `cases/README.md`, `completed_at` = `finished_at`, below) and its
    slot is refilled with avoid-previous. Other quests are kept.
 2. **Vanished quests**: kept `game_time` and `system_time` quests are checked against the
    catalog. A `game_time` quest vanished when its `game` is not a catalog id; a `system_time`

@@ -273,7 +273,7 @@
       "game": null,
       "title": null,
       "assigned_at": 9996000,
-      "completed_at": 10000000,
+      "completed_at": 9998800,
       "target": 1800,
       "credited": [
        {
@@ -441,7 +441,7 @@
       "game": null,
       "title": null,
       "assigned_at": 9995000,
-      "completed_at": 10000000,
+      "completed_at": 9998000,
       "target": {
        "count": 3,
        "per_game_s": 600
@@ -620,7 +620,7 @@
       "game": null,
       "title": null,
       "assigned_at": 9996000,
-      "completed_at": 10000000,
+      "completed_at": 9998800,
       "target": 1800,
       "credited": [
        {
@@ -636,7 +636,7 @@
       "game": "Roms/GBA/g0.gba",
       "title": "G0",
       "assigned_at": 9996000,
-      "completed_at": 10000000,
+      "completed_at": 9997600,
       "target": 600,
       "credited": [
        {
