@@ -42,11 +42,11 @@ class QuestsController(
 
     suspend fun open(): BoardState = lock.withLock {
         now = clock()
-        intervals = playLog.intervals()
-        games = catalog.games()
-        val (fresh, completions) = refresh(
-            loadState(stateFile), intervals, catalog::games, catalog::recents, now, random, catalog::systems,
-        )
+        intervals = timed("activity") { playLog.intervals() }
+        games = timed("catalog") { catalog.games() }
+        val (fresh, completions) = timed("refresh") {
+            refresh(loadState(stateFile), intervals, catalog::games, catalog::recents, now, random, catalog::systems)
+        }
         slots = fresh
         // State first: if it can't be saved, skip history so the completion isn't appended again on every open.
         saved = save()
@@ -64,7 +64,7 @@ class QuestsController(
 
     fun suggestion(slot: String, exclude: Set<String>): Suggestion? {
         val quest = slots[slot] ?: return null
-        return suggest(quest, intervals, games, now, random, exclude)
+        return timed("suggest") { suggest(quest, intervals, games, now, random, exclude) }
     }
 
     suspend fun beforeLaunch() = lock.withLock {
