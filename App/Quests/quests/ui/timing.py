@@ -1,4 +1,7 @@
-"""Timing logs: `Quests: time <label> <ms>ms` in the PyUI log."""
+"""Timing logs: `Quests: time <label> <ms>ms` in the PyUI log.
+
+Logged as warnings: PyUI runs at WARNING on device, so INFO lines never reach the file.
+"""
 
 import time
 from contextlib import contextmanager
@@ -12,4 +15,4 @@ def timed(label):
     try:
         yield
     finally:
-        PyUiLogger.get_logger().info(f"Quests: time {label} {(time.monotonic() - start) * 1000:.0f}ms")
+        PyUiLogger.get_logger().warning(f"Quests: time {label} {(time.monotonic() - start) * 1000:.0f}ms")
