@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/kelsin/quests/compare/v0.3.0...v0.3.1) (2026-12-09)
+
+
+### :bug: Bug Fixes
+
+* show the loading screen before the game search on launch ([#21](https://github.com/kelsin/quests/issues/21)) ([dc4430d](https://github.com/kelsin/quests/commit/dc4430d4757ce483ae9732ea4ae1f5a0137b8c9d))
+
 ## [0.3.0](https://github.com/kelsin/quests/compare/v0.2.0...v0.3.0) (2026-12-08)
 
 
