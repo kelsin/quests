@@ -88,8 +88,8 @@ def run():
         strings = _strings()
     screens.show_loading(strings)
     rng = random.Random()
-    library = Library()
-    activity_path, state_path, history_path, card_path = paths()
+    activity_path, state_path, history_path, card_path, catalog_path = paths()
+    library = Library(catalog_path)
 
     now = int(time.time())
     with timed("launch_files"):
