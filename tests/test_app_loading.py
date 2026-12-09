@@ -36,6 +36,9 @@ def test_loading_and_launch_screens_precede_launch(monkeypatch):
     class Library:
         catalog = recents = systems = None
 
+        def __init__(self, cache_path=None):
+            pass
+
         def launch_files(self):
             return {}
 
@@ -44,7 +47,7 @@ def test_loading_and_launch_screens_precede_launch(monkeypatch):
             return True
 
     library_mod.Library = Library
-    library_mod.paths = lambda: ("/nonexistent/a.jsonl", "/nonexistent/q.json", "/nonexistent/h.jsonl", "/nonexistent/c.json")
+    library_mod.paths = lambda: ("/nonexistent/a.jsonl", "/nonexistent/q.json", "/nonexistent/h.jsonl", "/nonexistent/c.json", "/nonexistent/g.json")
     monkeypatch.setitem(sys.modules, "quests.ui.screens", screens)
     monkeypatch.setitem(sys.modules, "quests.ui.library", library_mod)
 

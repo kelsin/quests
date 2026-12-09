@@ -88,8 +88,8 @@ def run():
         strings = _strings()
     screens.show_loading(strings)
     rng = random.Random()
-    library = Library()
-    activity_path, state_path, history_path, card_path = paths()
+    activity_path, state_path, history_path, card_path, catalog_path = paths()
+    library = Library(catalog_path)
 
     now = int(time.time())
     with timed("launch_files"):
@@ -113,7 +113,7 @@ def run():
         title, _ = describe(completion.quest, completion.progress, strings)
         screens.confirm_completion(strings, strings.get("questComplete"), title)
 
-    _log().info(f"Quests: time to board {(time.monotonic() - opened) * 1000:.0f}ms")
+    _log().warning(f"Quests: time to board {(time.monotonic() - opened) * 1000:.0f}ms")
     index = 0
     while True:
         _log().info(f"Quests: board {len(slots)}")
