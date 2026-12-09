@@ -59,6 +59,7 @@ def _pick_game(quest, intervals, library, now, rng, strings):
     """Returns the game to launch, or None to go back to the board."""
     exclude = frozenset()
     asked_other = False
+    screens.show_loading(strings)  # the first catalog scan can take a while
     while True:
         with timed("suggest"):
             suggestion = suggest(quest, intervals, library.catalog(), now, rng, exclude)
