@@ -8,7 +8,7 @@ from .core.activity import read_intervals
 from .core.board import describe, refresh
 from .core.history import load_card, stamp
 from .core.history_view import history_view
-from .core.model import SLOTS, fold_intervals, fold_quest
+from .core.model import SLOTS, Game, fold_intervals, fold_quest
 from .core.progress import evaluate
 from .core.strings import Strings
 from .core.store import append_history, load_state, save_state
@@ -57,6 +57,9 @@ def _rows(slots, intervals, now, strings):
 
 def _pick_game(quest, intervals, library, now, rng, strings):
     """Returns the game to launch, or None to go back to the board."""
+    if quest.type == "game_time" and quest.game and quest.system and quest.title:
+        # The quest names its game and the open-time check already found it: no scan needed.
+        return Game(quest.game, quest.system, quest.title, quest.system_label or quest.system)
     exclude = frozenset()
     asked_other = False
     screens.show_loading(strings)  # the first catalog scan can take a while

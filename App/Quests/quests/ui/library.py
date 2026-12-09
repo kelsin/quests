@@ -103,7 +103,10 @@ class Library:
 
     def launch(self, game: Game) -> bool:
         """Launch the game; False (nothing launched) if a folder game's launch file is gone."""
-        self.catalog()
+        if game.game not in self._roms:
+            self.systems([game.system])  # just the game's system, not the whole library
+        if game.game not in self._roms:
+            self.catalog()
         rom = self._roms[game.game]
         if os.path.isdir(rom.rom_file_path):
             # Mirrors roms_menu_common.launched_via_special_case: run the folder's launch file.
