@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.2](https://github.com/kelsin/quests/compare/v0.3.1...v0.3.2) (2026-12-09)
+
+
+### :zap: Performance Improvements
+
+* cache the game catalog per system ([#25](https://github.com/kelsin/quests/issues/25)) ([6a6156b](https://github.com/kelsin/quests/commit/6a6156bc898d442527e68959cc8dc633bb82d18c))
+* launch a game_time quest's game without scanning the library ([#23](https://github.com/kelsin/quests/issues/23)) ([0b9ce27](https://github.com/kelsin/quests/commit/0b9ce273530f18dfa553553fe24932a9b11f635a))
+
 ## [0.3.1](https://github.com/kelsin/quests/compare/v0.3.0...v0.3.1) (2026-12-09)
 
 
