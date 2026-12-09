@@ -19,5 +19,6 @@
   "questVariety": "Joga {count} jogos, {mins} min cada",
   "questSampler": "Joga {count} sistemas, {mins} min cada",
   "questComeback": "Joga durante {mins} min um jogo que não jogas há {days} dias",
-  "questNewGame": "Joga durante {mins} min um jogo que nunca jogaste"
+  "questNewGame": "Joga durante {mins} min um jogo que nunca jogaste",
+  "loading": "A carregar..."
 }

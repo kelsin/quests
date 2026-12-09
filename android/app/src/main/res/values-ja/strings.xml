@@ -22,6 +22,7 @@
     <string name="questSampler">%1$s機種を各%2$s分遊ぶ</string>
     <string name="questComeback">%1$s日遊んでいないゲームを%2$s分遊ぶ</string>
     <string name="questNewGame">未プレイのゲームを%1$s分遊ぶ</string>
+    <string name="loading">読み込み中...</string>
     <string name="setupTitle">セットアップ</string>
     <string name="setupFilesAccess">すべてのファイルへのアクセス</string>
     <string name="setupUsageAccess">使用状況へのアクセス</string>

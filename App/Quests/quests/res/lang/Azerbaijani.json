@@ -19,5 +19,6 @@
   "questVariety": "{count} oyun oyna, hər biri {mins} dəq",
   "questSampler": "{count} sistem oyna, hər biri {mins} dəq",
   "questComeback": "{days} gündür oynamadığın oyunu {mins} dəq oyna",
-  "questNewGame": "Heç oynamadığın oyunu {mins} dəq oyna"
+  "questNewGame": "Heç oynamadığın oyunu {mins} dəq oyna",
+  "loading": "Yüklənir..."
 }

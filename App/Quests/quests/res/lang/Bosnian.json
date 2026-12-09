@@ -19,5 +19,6 @@
   "questVariety": "Odigraj {count} igara, po {mins} min",
   "questSampler": "Odigraj {count} sistema, po {mins} min",
   "questComeback": "Igraj igru koju nisi igrao/la {days} dana, {mins} min",
-  "questNewGame": "Igraj igru koju nikad nisi igrao/la, {mins} min"
+  "questNewGame": "Igraj igru koju nikad nisi igrao/la, {mins} min",
+  "loading": "Učitavanje..."
 }

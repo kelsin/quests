@@ -1,6 +1,10 @@
 """Quest screens built from PyUI views."""
 
+from contextlib import contextmanager
+
+from controller.controller import Controller
 from controller.controller_inputs import ControllerInput
+from display.display import Display
 from menus.common.bottom_bar import BottomBarHint
 from views.grid_or_list_entry import GridOrListEntry
 from views.view_creator import ViewCreator
@@ -22,6 +26,17 @@ def _wait(strings, options, inputs, selected_index=0, hints=None):
         selected = view.get_selection(inputs)
         if selected is not None and selected.get_input() in inputs:
             return selected
+
+
+@contextmanager
+def loading(strings):
+    """Show a loading message while a long scan blocks; keeps the screensaver off meanwhile."""
+    Display.display_message(strings.get("loading"))
+    Controller.hold_screensaver(True)
+    try:
+        yield
+    finally:
+        Controller.hold_screensaver(False)
 
 
 def confirm_completion(strings, title: str, summary: str) -> None:

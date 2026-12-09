@@ -19,5 +19,6 @@
   "questVariety": "លេង {count} ហ្គេម ហ្គេមនីមួយៗ {mins} នាទី",
   "questSampler": "លេង {count} ប្រព័ន្ធ ម្នាក់ {mins} នាទី",
   "questComeback": "លេងហ្គេមដែលមិនបានលេង {days} ថ្ងៃ រយៈពេល {mins} នាទី",
-  "questNewGame": "លេងហ្គេមដែលមិនធ្លាប់លេង {mins} នាទី"
+  "questNewGame": "លេងហ្គេមដែលមិនធ្លាប់លេង {mins} នាទី",
+  "loading": "កំពុងផ្ទុក..."
 }

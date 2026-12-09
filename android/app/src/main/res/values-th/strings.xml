@@ -22,6 +22,7 @@
     <string name="questSampler">เล่น %1$s ระบบ ระบบละ %2$s นาที</string>
     <string name="questComeback">เล่นเกมที่ไม่ได้เล่นมา %1$s วัน %2$s นาที</string>
     <string name="questNewGame">เล่นเกมที่ไม่เคยเล่น %1$s นาที</string>
+    <string name="loading">กำลังโหลด...</string>
     <string name="setupTitle">การตั้งค่า</string>
     <string name="setupFilesAccess">สิทธิ์เข้าถึงไฟล์ทั้งหมด</string>
     <string name="setupUsageAccess">สิทธิ์เข้าถึงการใช้งาน</string>

@@ -22,6 +22,7 @@
     <string name="questSampler">Jouez à %1$s systèmes, %2$s min chacun</string>
     <string name="questComeback">Jouez %2$s min à un jeu délaissé depuis %1$s jours</string>
     <string name="questNewGame">Jouez %1$s min à un jeu jamais lancé</string>
+    <string name="loading">Chargement...</string>
     <string name="setupTitle">Configuration</string>
     <string name="setupFilesAccess">Accès à tous les fichiers</string>
     <string name="setupUsageAccess">Accès aux données d\'utilisation</string>

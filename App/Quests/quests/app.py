@@ -78,10 +78,10 @@ def run():
     _log().info("Quests: opened")
     opened = time.monotonic()
     rng = random.Random()
-    library = Library()
     with timed("strings"):
         strings = _strings()
-    activity_path, state_path, history_path = paths()
+    activity_path, state_path, history_path, catalog_path = paths()
+    library = Library(catalog_path, lambda: screens.loading(strings))
 
     now = int(time.time())
     with timed("launch_files"):

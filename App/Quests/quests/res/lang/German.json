@@ -19,5 +19,6 @@
   "questVariety": "Spiele {count} Spiele, je {mins} Min.",
   "questSampler": "Spiele {count} Systeme, je {mins} Min.",
   "questComeback": "Spiele {mins} Min. ein Spiel, das du {days} Tage nicht gespielt hast",
-  "questNewGame": "Spiele {mins} Min. ein Spiel, das du noch nie gespielt hast"
+  "questNewGame": "Spiele {mins} Min. ein Spiel, das du noch nie gespielt hast",
+  "loading": "Wird geladen..."
 }

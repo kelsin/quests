@@ -19,5 +19,6 @@
   "questVariety": "게임 {count}개를 각 {mins}분씩 플레이",
   "questSampler": "시스템 {count}개를 각 {mins}분씩 플레이",
   "questComeback": "{days}일간 안 한 게임을 {mins}분 플레이",
-  "questNewGame": "한 번도 안 한 게임을 {mins}분 플레이"
+  "questNewGame": "한 번도 안 한 게임을 {mins}분 플레이",
+  "loading": "로딩 중..."
 }

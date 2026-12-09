@@ -19,5 +19,6 @@
   "questVariety": "Zagraj w {count} gier, po {mins} min",
   "questSampler": "Zagraj na {count} systemach, po {mins} min",
   "questComeback": "Zagraj {mins} min w grę, w którą nie grasz od {days} dni",
-  "questNewGame": "Zagraj {mins} min w nową dla siebie grę"
+  "questNewGame": "Zagraj {mins} min w nową dla siebie grę",
+  "loading": "Ładowanie..."
 }

@@ -19,5 +19,6 @@
   "questVariety": "Jouez à {count} jeux, {mins} min chacun",
   "questSampler": "Jouez à {count} systèmes, {mins} min chacun",
   "questComeback": "Jouez {mins} min à un jeu délaissé depuis {days} jours",
-  "questNewGame": "Jouez {mins} min à un jeu jamais lancé"
+  "questNewGame": "Jouez {mins} min à un jeu jamais lancé",
+  "loading": "Chargement..."
 }

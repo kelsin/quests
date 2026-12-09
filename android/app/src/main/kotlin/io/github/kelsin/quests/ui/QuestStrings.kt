@@ -26,6 +26,7 @@ object QuestStrings {
         "questSampler" -> R.string.questSampler
         "questComeback" -> R.string.questComeback
         "questNewGame" -> R.string.questNewGame
+        "loading" -> R.string.loading
         "setupTitle" -> R.string.setupTitle
         "setupFilesAccess" -> R.string.setupFilesAccess
         "setupUsageAccess" -> R.string.setupUsageAccess

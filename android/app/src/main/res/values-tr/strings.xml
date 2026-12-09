@@ -22,6 +22,7 @@
     <string name="questSampler">%1$s sistem oyna, her biri %2$s dk</string>
     <string name="questComeback">%1$s gündür oynamadığın bir oyunu %2$s dk oyna</string>
     <string name="questNewGame">Hiç oynamadığın bir oyunu %1$s dk oyna</string>
+    <string name="loading">Yükleniyor...</string>
     <string name="setupTitle">Kurulum</string>
     <string name="setupFilesAccess">Tüm dosyalara erişim</string>
     <string name="setupUsageAccess">Kullanım erişimi</string>

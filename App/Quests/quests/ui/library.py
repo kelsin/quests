@@ -1,6 +1,7 @@
 """The game library and file locations, read through PyUI."""
 
 import os
+from contextlib import nullcontext
 
 from controller.controller import Controller
 from devices.device import Device
@@ -12,27 +13,32 @@ from display.display import Display
 from utils.logger import PyUiLogger
 from utils.py_ui_config import PyUiConfig
 
+from ..core.catalog_cache import load_cache, save_cache, signature
 from ..core.model import Game, fold_id, game_id
 from .timing import timed
 
 _DEFAULT_ACTIVITY_LOG = "/mnt/SDCARD/Saves/spruce/activity.jsonl"
 
 
-def paths() -> "tuple[str, str, str]":
-    """(activity log, state file, history file)."""
+def paths() -> "tuple[str, str, str, str]":
+    """(activity log, state file, history file, catalog cache)."""
     activity = PyUiConfig.get_activity_log_path() or _DEFAULT_ACTIVITY_LOG
     saves = os.path.dirname(os.path.dirname(activity))
     return (
         activity,
         os.path.join(saves, "quests.json"),
         os.path.join(saves, "quests-history.jsonl"),
+        os.path.join(saves, "quests-catalog.json"),
     )
 
 
 class Library:
-    def __init__(self):
+    def __init__(self, cache_path=None, scanning=nullcontext):
+        """`scanning()` is a context manager entered around any scan that misses the cache."""
         self._games: "list[Game] | None" = None
-        self._roms: dict = {}
+        self._origin: dict = {}  # game id -> (game system, ROM path)
+        self._cache_path = cache_path
+        self._scanning = scanning
         self._launch_files: "dict[str, str] | None" = None
 
     @staticmethod
@@ -55,21 +61,54 @@ class Library:
                 out.append(rom)
         return out
 
-    def _scan(self, names=None) -> "list[Game]":
-        """Games of the active systems, or only those whose ROM folder is in `names`."""
-        builder = get_rom_select_options_builder()
-        games = []
-        for system in Device.get_device().get_game_system_utils().get_active_systems():
-            if names is not None and not any(os.path.basename(p) in names for p in system.folder_paths):
+    def _scan_system(self, builder, system) -> "list[tuple[Game, str]]":
+        found = []
+        for rom in self._collect(system):
+            gid = game_id(rom.rom_file_path)
+            if gid is None or gid.count("/") < 2:
                 continue
-            with timed(f"scan {system.display_name}"):
-                roms = self._collect(system)
-            for rom in roms:
-                gid = game_id(rom.rom_file_path)
-                if gid is None or gid.count("/") < 2:
-                    continue
-                self._roms[gid] = rom
-                games.append(Game(gid, gid.split("/")[1], builder.resolve_display_name(rom), system.display_name))
+            found.append((Game(gid, gid.split("/")[1], builder.resolve_display_name(rom), system.display_name), rom.rom_file_path))
+        return found
+
+    def _scan(self, names=None) -> "list[Game]":
+        """Games of the active systems, or only those whose ROM folder is in `names`.
+
+        A system whose folders are unchanged since the last scan comes from the cache.
+        """
+        wanted = [
+            system
+            for system in Device.get_device().get_game_system_utils().get_active_systems()
+            if names is None or any(os.path.basename(p) in names for p in system.folder_paths)
+        ]
+        cache = load_cache(self._cache_path) if self._cache_path else {}
+        games = []
+        pending = []
+        for system in wanted:
+            key = "|".join(system.folder_paths)
+            with timed(f"signature {system.display_name}"):
+                sig = signature(system.folder_paths)
+            entry = cache.get(key)
+            if entry is not None and entry["sig"] == sig:
+                for row in entry["games"]:
+                    games.append(Game(*row[:4]))
+                    self._origin[row[0]] = (system, row[4])
+            else:
+                pending.append((system, key, sig))
+        if pending:
+            builder = get_rom_select_options_builder()
+            with self._scanning():
+                for system, key, sig in pending:
+                    with timed(f"scan {system.display_name}"):
+                        found = self._scan_system(builder, system)
+                    for game, path in found:
+                        self._origin[game.game] = (system, path)
+                        games.append(game)
+                    cache[key] = {"sig": sig, "games": [[*g, p] for g, p in found]}
+            if self._cache_path:
+                try:
+                    save_cache(self._cache_path, cache)
+                except OSError as e:
+                    PyUiLogger.get_logger().warning(f"Quests: could not save catalog cache: {e}")
         return games
 
     def catalog(self) -> "list[Game]":
@@ -103,7 +142,11 @@ class Library:
     def launch(self, game: Game) -> bool:
         """Launch the game; False (nothing launched) if a folder game's launch file is gone."""
         self.catalog()
-        rom = self._roms[game.game]
+        system, path = self._origin[game.game]
+        if not os.path.exists(path):
+            PyUiLogger.get_logger().warning(f"Quests: ROM missing for {game.game}")
+            return False
+        rom = RomInfo(system, path)
         if os.path.isdir(rom.rom_file_path):
             # Mirrors roms_menu_common.launched_via_special_case: run the folder's launch file.
             launch_file = rom.game_system.game_system_config.subfolder_launch_file()

@@ -19,5 +19,6 @@
   "questVariety": "Chơi {count} trò, mỗi trò {mins} phút",
   "questSampler": "Chơi {count} hệ máy, mỗi hệ {mins} phút",
   "questComeback": "Chơi trò đã {days} ngày chưa chơi trong {mins} phút",
-  "questNewGame": "Chơi trò chưa từng chơi trong {mins} phút"
+  "questNewGame": "Chơi trò chưa từng chơi trong {mins} phút",
+  "loading": "Đang tải..."
 }

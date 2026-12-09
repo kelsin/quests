@@ -22,6 +22,7 @@
     <string name="questSampler">玩 %1$s 个系统，每个 %2$s 分钟</string>
     <string name="questComeback">玩一个 %1$s 天没玩过的游戏 %2$s 分钟</string>
     <string name="questNewGame">玩一个从未玩过的游戏 %1$s 分钟</string>
+    <string name="loading">加载中...</string>
     <string name="setupTitle">设置</string>
     <string name="setupFilesAccess">所有文件访问权限</string>
     <string name="setupUsageAccess">使用情况访问权限</string>

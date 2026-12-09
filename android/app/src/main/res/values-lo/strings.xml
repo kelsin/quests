@@ -22,6 +22,7 @@
     <string name="questSampler">ຫຼິ້ນ %1$s ລະບົບ ລະບົບລະ %2$s ນາທີ</string>
     <string name="questComeback">ຫຼິ້ນເກມທີ່ບໍ່ໄດ້ຫຼິ້ນ %1$s ມື້ %2$s ນາທີ</string>
     <string name="questNewGame">ຫຼິ້ນເກມທີ່ບໍ່ເຄີຍຫຼິ້ນ %1$s ນາທີ</string>
+    <string name="loading">ກຳລັງໂຫຼດ...</string>
     <string name="setupTitle">ການຕັ້ງຄ່າ</string>
     <string name="setupFilesAccess">ການເຂົ້າເຖິງໄຟລ໌ທັງໝົດ</string>
     <string name="setupUsageAccess">ການເຂົ້າເຖິງການນຳໃຊ້</string>

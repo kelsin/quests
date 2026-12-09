@@ -19,5 +19,6 @@
   "questVariety": "玩 {count} 個遊戲，每個 {mins} 分鐘",
   "questSampler": "玩 {count} 個系統，每個 {mins} 分鐘",
   "questComeback": "玩一個 {days} 天沒玩過的遊戲 {mins} 分鐘",
-  "questNewGame": "玩一個從未玩過的遊戲 {mins} 分鐘"
+  "questNewGame": "玩一個從未玩過的遊戲 {mins} 分鐘",
+  "loading": "載入中..."
 }

@@ -19,5 +19,6 @@
   "questVariety": "玩 {count} 个游戏，每个 {mins} 分钟",
   "questSampler": "玩 {count} 个系统，每个 {mins} 分钟",
   "questComeback": "玩一个 {days} 天没玩过的游戏 {mins} 分钟",
-  "questNewGame": "玩一个从未玩过的游戏 {mins} 分钟"
+  "questNewGame": "玩一个从未玩过的游戏 {mins} 分钟",
+  "loading": "加载中..."
 }

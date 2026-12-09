@@ -19,5 +19,6 @@
   "questVariety": "{count}ゲームを各{mins}分遊ぶ",
   "questSampler": "{count}機種を各{mins}分遊ぶ",
   "questComeback": "{days}日遊んでいないゲームを{mins}分遊ぶ",
-  "questNewGame": "未プレイのゲームを{mins}分遊ぶ"
+  "questNewGame": "未プレイのゲームを{mins}分遊ぶ",
+  "loading": "読み込み中..."
 }

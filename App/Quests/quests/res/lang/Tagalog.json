@@ -19,5 +19,6 @@
   "questVariety": "Maglaro ng {count} laro, {mins} min bawat isa",
   "questSampler": "Maglaro ng {count} sistema, {mins} min bawat isa",
   "questComeback": "Maglaro ng larong hindi mo nalaro sa loob ng {days} araw nang {mins} min",
-  "questNewGame": "Maglaro ng larong hindi mo pa nalalaro nang {mins} min"
+  "questNewGame": "Maglaro ng larong hindi mo pa nalalaro nang {mins} min",
+  "loading": "Naglo-load..."
 }

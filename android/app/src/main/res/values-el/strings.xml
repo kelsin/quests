@@ -22,6 +22,7 @@
     <string name="questSampler">Παίξε %1$s συστήματα, %2$s λεπτά το καθένα</string>
     <string name="questComeback">Παίξε για %2$s λεπτά ένα παιχνίδι που δεν έπαιξες για %1$s μέρες</string>
     <string name="questNewGame">Παίξε για %1$s λεπτά ένα παιχνίδι που δεν έχεις ξαναπαίξει</string>
+    <string name="loading">Φόρτωση...</string>
     <string name="setupTitle">Ρύθμιση</string>
     <string name="setupFilesAccess">Πρόσβαση σε όλα τα αρχεία</string>
     <string name="setupUsageAccess">Πρόσβαση χρήσης</string>

@@ -19,5 +19,6 @@
   "questVariety": "Зіграйте в {count} ігор по {mins} хв",
   "questSampler": "Зіграйте на {count} системах по {mins} хв",
   "questComeback": "Грайте {mins} хв у гру, у яку не грали {days} дн.",
-  "questNewGame": "Грайте {mins} хв у гру, у яку ще не грали"
+  "questNewGame": "Грайте {mins} хв у гру, у яку ще не грали",
+  "loading": "Завантаження..."
 }

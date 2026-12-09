@@ -19,5 +19,6 @@
   "questVariety": "Play {count} games, {mins} min each",
   "questSampler": "Play {count} systems, {mins} min each",
   "questComeback": "Play a game you haven't in {days} days for {mins} min",
-  "questNewGame": "Play a game you've never played for {mins} min"
+  "questNewGame": "Play a game you've never played for {mins} min",
+  "loading": "Loading..."
 }

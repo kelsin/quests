@@ -22,6 +22,7 @@
     <string name="questSampler">Chơi %1$s hệ máy, mỗi hệ %2$s phút</string>
     <string name="questComeback">Chơi trò đã %1$s ngày chưa chơi trong %2$s phút</string>
     <string name="questNewGame">Chơi trò chưa từng chơi trong %1$s phút</string>
+    <string name="loading">Đang tải...</string>
     <string name="setupTitle">Thiết lập</string>
     <string name="setupFilesAccess">Quyền truy cập mọi tệp</string>
     <string name="setupUsageAccess">Quyền truy cập mức sử dụng</string>
